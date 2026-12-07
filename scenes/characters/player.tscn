@@ -54,11 +54,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rp718"]
 radius = 8.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1719595815]
+[node name="Player" type="CharacterBody2D" unique_id=1766902594]
 collision_layer = 2
 floor_stop_on_slope = false
 floor_snap_length = 5.0
 script = ExtResource("1_yewv4")
+metadata/_custom_type_script = "uid://c4fiflltc7hif"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=861038214]
 unique_name_in_owner = true
