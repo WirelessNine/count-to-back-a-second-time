@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://chwkux7cf34ea"]
+
+[ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="1_rp718"]
+[ext_resource type="Script" uid="uid://c4fiflltc7hif" path="res://scenes/characters/player.gd" id="1_yewv4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
+atlas = ExtResource("1_rp718")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76oj4"]
+atlas = ExtResource("1_rp718")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyp2m"]
+atlas = ExtResource("1_rp718")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_atpat"]
+atlas = ExtResource("1_rp718")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqtwu"]
+atlas = ExtResource("1_rp718")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6eyoc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yewv4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76oj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyp2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atpat")
+}],
+"loop": 0,
+"name": &"blink",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqtwu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rp718"]
+radius = 8.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1719595815]
+collision_layer = 2
+floor_stop_on_slope = false
+floor_snap_length = 5.0
+script = ExtResource("1_yewv4")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=861038214]
+unique_name_in_owner = true
+sprite_frames = SubResource("SpriteFrames_6eyoc")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485832211]
+shape = SubResource("CircleShape2D_rp718")
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=382122123]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]

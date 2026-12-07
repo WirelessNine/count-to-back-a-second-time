@@ -10,7 +10,20 @@
 		{
 			"uuid": "637dac13-ee77-4ca1-83a9-bcf4ef3b2073",
 			"title": "Todo",
-			"tasks": []
+			"tasks": [
+				"95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
+				"2722bd92-4a65-4893-b278-ade882993d20",
+				"8557a222-d152-4ce2-804f-633be37b687d",
+				"9ebe218d-b2ef-4a9a-bb2a-ba070ee75189",
+				"e5d3e36a-73b9-4d47-a1f7-da79d922c036",
+				"eba94a17-6392-4d4f-98a0-d933366b411e",
+				"61f9864b-62fb-4766-83e3-bb9a460a72a4",
+				"4901ab66-3170-4d9c-afec-2776d902eb8a",
+				"11c233ff-62e4-4542-b71f-a6682f37348b",
+				"c37bebd0-478d-4c1d-be38-c1a8223030aa",
+				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
+				"8929fd2f-1f3b-45a7-8474-d1f654669f73"
+			]
 		},
 		{
 			"uuid": "515098f2-c34b-466a-b1a3-9b6644581e28",
@@ -20,10 +33,104 @@
 		{
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
-			"tasks": []
+			"tasks": [
+				"385005aa-181e-4eaa-921d-0518b29d0c7d"
+			]
 		}
 	],
-	"tasks": [],
+	"tasks": [
+		{
+			"uuid": "385005aa-181e-4eaa-921d-0518b29d0c7d",
+			"title": "Add the player controller",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
+			"title": "Add phasing tiles",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "2722bd92-4a65-4893-b278-ade882993d20",
+			"title": "Add the teleporting mechanic",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "8557a222-d152-4ce2-804f-633be37b687d",
+			"title": "Add killing obstacles",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "9ebe218d-b2ef-4a9a-bb2a-ba070ee75189",
+			"title": "Add jump pad",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "e5d3e36a-73b9-4d47-a1f7-da79d922c036",
+			"title": "Add pressure buttons",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "eba94a17-6392-4d4f-98a0-d933366b411e",
+			"title": "Add gates",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "61f9864b-62fb-4766-83e3-bb9a460a72a4",
+			"title": "Add star collectible",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "4901ab66-3170-4d9c-afec-2776d902eb8a",
+			"title": "Add slippery tiles",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "11c233ff-62e4-4542-b71f-a6682f37348b",
+			"title": "Add the win teleporter",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "c37bebd0-478d-4c1d-be38-c1a8223030aa",
+			"title": "Add title screen",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
+			"title": "Add background details",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "8929fd2f-1f3b-45a7-8474-d1f654669f73",
+			"title": "Add interactable physics body",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		}
+	],
 	"layout": {
 		"columns": [
 			[

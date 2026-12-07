@@ -1,0 +1,134 @@
+extends CharacterBody2D
+
+const SPEED: float = 120.0
+const JUMP_FORCE: float = -300.0
+const JUMP_REDUCTION: float = 0.5
+
+const SLOPE_UP_BOOST: float = 0.5
+const SLOPE_DOWN_BOOST: float = 0.8
+
+const SPIN_SPEED: float = 5.0
+const SPIN_LAND_SPEED: float = 20.0
+
+const GROUND_ACCELERATION: float = 18.0
+const GROUND_FRICTION: float = 18.0
+
+const AIR_ACCELERATION: float = 3.0
+const AIR_FRICTION: float = 0.5
+
+const GRAVITY: float = 900.0
+
+var look_direction: float = 1.0
+var axis_direction: float = 0.0
+
+var is_jumping: bool = false
+var can_jump: bool = true
+
+var is_in_phase_mode: bool = false
+
+@onready var sprite: AnimatedSprite2D = %Sprite
+@onready var coyote_timer: Timer = %CoyoteTimer
+
+
+func _physics_process(delta: float) -> void:
+	_handle_movement(delta)
+	_handle_jumping(delta)
+	_handle_visuals(delta)
+
+	move_and_slide()
+
+
+func get_acceleration() -> float:
+	return GROUND_ACCELERATION if is_on_floor() else AIR_ACCELERATION
+
+
+func get_friction() -> float:
+	return GROUND_FRICTION if is_on_floor() else AIR_FRICTION
+
+
+func _handle_movement(delta: float) -> void:
+	axis_direction = Input.get_axis(&"left", &"right")
+
+	var applied_force: float = get_acceleration() if axis_direction else get_friction()
+	var movement_weight: float = 1.0 - exp(-applied_force * delta)
+
+	if not is_on_floor():
+		var max_speed: float = maxf(SPEED, abs(velocity.x)) * axis_direction
+		velocity.x = lerpf(velocity.x, max_speed, movement_weight)
+		return
+
+	var floor_normal: Vector2 = get_floor_normal()
+
+	if absf(floor_normal.x) < 0.1:
+		floor_normal.x = 0.0
+	floor_normal = floor_normal.normalized()
+
+	var axis_vector := Vector2(axis_direction, 0.0)
+
+	var slope_slide: Vector2 = axis_vector.slide(floor_normal).normalized()
+	var slope_steepness: float = absf(floor_normal.x)
+	var speed: float = SPEED
+
+	var moving_down: bool = (
+		(axis_direction > 0.0 and floor_normal.x > 0.0)
+		or (axis_direction < 0.0 and floor_normal.x < 0.0)
+	)
+
+	if moving_down:
+		speed *= 1.0 + SLOPE_DOWN_BOOST * slope_steepness
+	else:
+		speed *= 1.0 + SLOPE_UP_BOOST * slope_steepness
+
+	var target_velocity: Vector2 = slope_slide * speed
+	velocity.x = lerpf(velocity.x, target_velocity.x, movement_weight)
+
+
+func _handle_jumping(delta: float) -> void:
+	if not is_on_floor():
+		if coyote_timer.is_stopped():
+			coyote_timer.start()
+	else:
+		can_jump = true
+
+		if not coyote_timer.is_stopped():
+			coyote_timer.stop()
+
+	velocity.y += GRAVITY * delta
+
+	is_jumping = Input.is_action_pressed(&"jump")
+
+	if is_jumping and can_jump:
+		can_jump = false
+		velocity.y = JUMP_FORCE
+
+	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
+		velocity.y *= JUMP_REDUCTION
+
+
+func _handle_visuals(delta: float) -> void:
+	if axis_direction > 0.0:
+		look_direction = 1.0
+	elif axis_direction < 0.0:
+		look_direction = -1.0
+
+	sprite.flip_h = look_direction < 0.0
+
+	if not is_on_floor():
+		var rotation_weight: float = 1.0 - exp(-SPIN_SPEED * delta)
+		sprite.rotation += rotation_weight * look_direction
+	else:
+		var floor_normal: Vector2 = get_floor_normal()
+		var half_pi: float = PI / 2.0
+
+		var floor_angle: float = floor_normal.angle() + half_pi
+		var relative_rotation: float = sprite.rotation - floor_angle
+		var rounded_rotation: float = roundf(relative_rotation / half_pi) * half_pi
+
+		var target_rotation: float = floor_angle + rounded_rotation
+		var rotation_weight: float = 1.0 - exp(-SPIN_LAND_SPEED * delta)
+
+		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, rotation_weight)
+
+
+func _on_coyote_timer_timeout() -> void:
+	can_jump = false
