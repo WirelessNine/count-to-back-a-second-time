@@ -1,0 +1,40 @@
+{
+	"categories": [
+		{
+			"uuid": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"title": "Task",
+			"color": "ff79c6"
+		}
+	],
+	"stages": [
+		{
+			"uuid": "637dac13-ee77-4ca1-83a9-bcf4ef3b2073",
+			"title": "Todo",
+			"tasks": []
+		},
+		{
+			"uuid": "515098f2-c34b-466a-b1a3-9b6644581e28",
+			"title": "Doing",
+			"tasks": []
+		},
+		{
+			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
+			"title": "Done",
+			"tasks": []
+		}
+	],
+	"tasks": [],
+	"layout": {
+		"columns": [
+			[
+				"637dac13-ee77-4ca1-83a9-bcf4ef3b2073"
+			],
+			[
+				"515098f2-c34b-466a-b1a3-9b6644581e28"
+			],
+			[
+				"31e80607-dfce-4445-8e66-234291cbf789"
+			]
+		]
+	}
+}
