@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://pdmlusl411tw"]
+
+[ext_resource type="Texture2D" uid="uid://whsd0be6l4xn" path="res://resources/textures/obstacles/platform_large_off.tres" id="1_tyoxc"]
+[ext_resource type="Texture2D" uid="uid://bp61q125exmsw" path="res://resources/textures/obstacles/platform_large_on.tres" id="2_g72yi"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tyoxc")
+}],
+"loop": 1,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g72yi")
+}],
+"loop": 1,
+"name": &"on",
+"speed": 5.0
+}]

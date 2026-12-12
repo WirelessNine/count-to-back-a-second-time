@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bicl6eg0vro1e"]
+
+[ext_resource type="Script" uid="uid://p8k01oxwlxtq" path="res://moving_platform_2d.gd" id="1_gk7of"]
+[ext_resource type="SpriteFrames" uid="uid://cvrdi8gg7rowx" path="res://resources/sprite_frames/platform_small.tres" id="2_n6gqq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mlgjn"]
+size = Vector2(32, 5)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=1572910737]
+collision_mask = 0
+script = ExtResource("1_gk7of")
+metadata/_edit_group_ = true
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1743084973]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2_n6gqq")
+animation = &"off"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1225370671]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_mlgjn")
+one_way_collision = true
+debug_color = Color(0, 0.5950001, 0.7, 0)
