@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://pon4yr3axfnu"]
+
+[ext_resource type="Script" uid="uid://wdb73i5x1d11" path="res://scenes/obstacles/gate_2d.gd" id="1_s23py"]
+[ext_resource type="SpriteFrames" uid="uid://ctsx8lmgjshhs" path="res://resources/sprite_frames/gate.tres" id="2_k458u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k458u"]
+size = Vector2(14, 48)
+
+[node name="Gate" type="StaticBody2D" unique_id=1247423640]
+script = ExtResource("1_s23py")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=225164249]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2_k458u")
+animation = &"close"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=2027440705]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_k458u")
+
+[node name="OpenTimer" type="Timer" parent="." unique_id=1532830701]
+unique_name_in_owner = true
+process_callback = 0
+one_shot = true

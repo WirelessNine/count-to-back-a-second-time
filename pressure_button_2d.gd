@@ -1,4 +1,3 @@
-class_name PressureButton2D
 extends Area2D
 
 ##The target nodes that the button activates.
@@ -16,19 +15,17 @@ func _init() -> void:
 	body_exited.connect(_on_body_exited.unbind(1))
 
 
-func activate_targets() -> void:
+func activate_targets(entered: bool) -> void:
 	for x: Node2D in targets:
-		if not x.has_method(&"activate"):
-			continue
-
-		x.activate()
+		if x.has_method(&"activate") and (entered or x.has_meta(&"deactivate")):
+			x.activate()
 
 
 func _on_body_entered() -> void:
 	if get_overlapping_bodies().size() > 0 and not pressed:
 		pressed = true
 
-		activate_targets()
+		activate_targets(true)
 		sprite.play(&"pressed")
 
 
@@ -39,4 +36,5 @@ func _on_body_exited() -> void:
 	if get_overlapping_bodies().size() == 0 and pressed:
 		pressed = false
 
+		activate_targets(false)
 		sprite.play(&"unpressed")

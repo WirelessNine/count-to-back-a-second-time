@@ -1,5 +1,4 @@
 @tool
-class_name MovingPlatform2D
 extends AnimatableBody2D
 
 ##Represents the position where the paltform starts.

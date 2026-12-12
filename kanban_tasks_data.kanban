@@ -33,6 +33,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"250b6f89-7840-4b50-9327-e7db68b5f317",
 				"e5d3e36a-73b9-4d47-a1f7-da79d922c036",
 				"ed96003a-ec22-4a9b-b50e-55d4c62b6315",
 				"ffdaeb1b-efe7-4a78-aaf5-7c89bfa7b0de",
@@ -157,6 +158,13 @@
 		{
 			"uuid": "ffdaeb1b-efe7-4a78-aaf5-7c89bfa7b0de",
 			"title": "Add FollowCamera2D",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "250b6f89-7840-4b50-9327-e7db68b5f317",
+			"title": "Add gates",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
