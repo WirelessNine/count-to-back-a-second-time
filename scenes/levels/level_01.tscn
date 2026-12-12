@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://crpqkkf5w2x7d" path="res://scenes/obstacles/moving_platform_large.tscn" id="7_1ey3t"]
 [ext_resource type="PackedScene" uid="uid://p67wj3crvnu4" path="res://scenes/obstacles/pressure_button.tscn" id="8_t0hvh"]
 [ext_resource type="PackedScene" uid="uid://pon4yr3axfnu" path="res://scenes/obstacles/gate.tscn" id="9_kfebt"]
+[ext_resource type="PackedScene" uid="uid://teclwnu05mp3" path="res://scenes/obstacles/jump_pad.tscn" id="10_r72dd"]
 
 [node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("player", "tp_point_visual")]
 script = ExtResource("1_2djvx")
@@ -61,3 +62,12 @@ targets = [NodePath("../Gate")]
 [node name="Gate" parent="." unique_id=1247423640 instance=ExtResource("9_kfebt")]
 position = Vector2(-85, -8)
 remain_open = false
+
+[node name="JumpPad" parent="." unique_id=328994838 instance=ExtResource("10_r72dd")]
+position = Vector2(-307, 8)
+force = 500.0
+
+[node name="JumpPad2" parent="." unique_id=2001389694 instance=ExtResource("10_r72dd")]
+position = Vector2(-344, -26)
+rotation = 1.5707964
+force = 500.0
