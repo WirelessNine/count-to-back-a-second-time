@@ -11,6 +11,8 @@
 			"uuid": "637dac13-ee77-4ca1-83a9-bcf4ef3b2073",
 			"title": "Todo",
 			"tasks": [
+				"ed96003a-ec22-4a9b-b50e-55d4c62b6315",
+				"1b52736f-42a6-4f5f-aa02-353b7a5d646c",
 				"95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
 				"8557a222-d152-4ce2-804f-633be37b687d",
 				"9ebe218d-b2ef-4a9a-bb2a-ba070ee75189",
@@ -33,6 +35,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"ffdaeb1b-efe7-4a78-aaf5-7c89bfa7b0de",
 				"2722bd92-4a65-4893-b278-ade882993d20",
 				"385005aa-181e-4eaa-921d-0518b29d0c7d"
 			]
@@ -126,6 +129,34 @@
 		{
 			"uuid": "8929fd2f-1f3b-45a7-8474-d1f654669f73",
 			"title": "Add interactable physics body",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "1b52736f-42a6-4f5f-aa02-353b7a5d646c",
+			"title": "Add death and restarting",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "ed96003a-ec22-4a9b-b50e-55d4c62b6315",
+			"title": "Add moving platform",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "68915d90-111e-4d76-9ddd-086738589703",
+			"title": "New task",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "ffdaeb1b-efe7-4a78-aaf5-7c89bfa7b0de",
+			"title": "Add FollowCamera2D",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
