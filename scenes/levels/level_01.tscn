@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cg5fwr4omjj0h" path="res://scenes/components/teleport_point.tscn" id="4_uvc87"]
 [ext_resource type="PackedScene" uid="uid://bicl6eg0vro1e" path="res://scenes/obstacles/moving_platform_small.tscn" id="6_50wog"]
 [ext_resource type="PackedScene" uid="uid://crpqkkf5w2x7d" path="res://scenes/obstacles/moving_platform_large.tscn" id="7_1ey3t"]
+[ext_resource type="PackedScene" uid="uid://p67wj3crvnu4" path="res://scenes/obstacles/pressure_button.tscn" id="8_t0hvh"]
 
 [node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("player", "tp_point_visual")]
 script = ExtResource("1_2djvx")
@@ -47,5 +48,11 @@ end_position = Vector2i(319, -44)
 
 [node name="MovingPlatform2" parent="." unique_id=1745011503 instance=ExtResource("7_1ey3t")]
 position = Vector2(-42, -81)
+require_activation = true
+activate_once = false
 start_position = Vector2i(-40, 13)
 end_position = Vector2i(-40, -161)
+
+[node name="PressureButton" parent="." unique_id=1987944012 node_paths=PackedStringArray("targets") instance=ExtResource("8_t0hvh")]
+position = Vector2(49, 32)
+targets = [NodePath("../MovingPlatform2")]
