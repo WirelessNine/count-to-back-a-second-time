@@ -1,0 +1,29 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://cayg6wxx5kyv"]
+
+[sub_resource type="Curve" id="Curve_8hddv"]
+_data = [Vector2(0, 0), 0.0, 9.887642, 0, 0, Vector2(0.10389611, 1), 0.0, 0.0, 0, 0, Vector2(0.6038961, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -6.921347, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_t2qd2"]
+curve = SubResource("Curve_8hddv")
+
+[sub_resource type="Curve" id="Curve_t2qd2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5519481, 0.764045), -0.72562504, -0.72562504, 0, 0, Vector2(0.987013, 0.022471905), -4.573033, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8hddv"]
+curve = SubResource("Curve_t2qd2")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(8, 8, 1)
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+scale_min = 0.79999995
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_8hddv")
+color = Color(0, 1, 0.9666667, 0.6509804)
+alpha_curve = SubResource("CurveTexture_t2qd2")
+hue_variation_min = -0.020000022
+hue_variation_max = 0.049999975

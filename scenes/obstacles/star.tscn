@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://by2tctxofuxaa"]
+
+[ext_resource type="Script" uid="uid://d1ffkxerks3bi" path="res://scenes/obstacles/star_2d.gd" id="1_r7q11"]
+[ext_resource type="SpriteFrames" uid="uid://dwr44jn10omso" path="res://resources/sprite_frames/star.tres" id="2_srm75"]
+[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://resources/materials/star_particles.tres" id="3_srm75"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i7l3i"]
+radius = 7.0
+
+[node name="Star" type="Area2D" unique_id=866362373]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_r7q11")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1575659152]
+unique_name_in_owner = true
+sprite_frames = ExtResource("2_srm75")
+animation = &"float"
+autoplay = "float"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1880910290]
+shape = SubResource("CircleShape2D_i7l3i")
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=823270158]
+unique_name_in_owner = true
+process_material = ExtResource("3_srm75")

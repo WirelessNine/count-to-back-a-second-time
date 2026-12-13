@@ -3,6 +3,7 @@ extends Node2D
 
 @export var player: Player2D
 @export var tp_point_visual: Sprite2D
+@export var star: Area2D
 @export var teleport_time: float = 5.0
 @export var teleport_uses: int = 3
 
@@ -19,7 +20,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed(&"teleport"):
+	if event.is_action_pressed(&"teleport", false, true):
 		if not is_teleporting:
 			start_teleporting()
 		else:

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://pon4yr3axfnu" path="res://scenes/obstacles/gate.tscn" id="9_kfebt"]
 [ext_resource type="PackedScene" uid="uid://teclwnu05mp3" path="res://scenes/obstacles/jump_pad.tscn" id="10_r72dd"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="11_ijn0p"]
+[ext_resource type="PackedScene" uid="uid://by2tctxofuxaa" path="res://scenes/obstacles/star.tscn" id="12_jmes4"]
 
 [node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("player", "tp_point_visual")]
 script = ExtResource("1_2djvx")
@@ -73,3 +74,6 @@ rotation = 1.5707964
 force = 500.0
 
 [node name="InterfaceLayer" parent="." unique_id=1322947695 instance=ExtResource("11_ijn0p")]
+
+[node name="Star" parent="." unique_id=866362373 instance=ExtResource("12_jmes4")]
+position = Vector2(-62, -5)
