@@ -29,6 +29,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"b435aba0-0999-49eb-8e9a-175cf84ff27d",
 				"4310e7e5-6a7d-4408-b566-7c94f222ea7a",
 				"88837bba-8a00-4d93-be35-c30d370a4405",
 				"61f9864b-62fb-4766-83e3-bb9a460a72a4",
@@ -188,6 +189,13 @@
 		{
 			"uuid": "4310e7e5-6a7d-4408-b566-7c94f222ea7a",
 			"title": "Add test level",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "b435aba0-0999-49eb-8e9a-175cf84ff27d",
+			"title": "Improve death particle texture",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

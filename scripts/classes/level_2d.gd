@@ -10,6 +10,7 @@ extends Node2D
 var teleport_point: Vector2
 
 var is_teleporting: bool = false
+var is_restarting: bool = false
 
 
 func _ready() -> void:
@@ -33,6 +34,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func restart() -> void:
+	if is_restarting:
+		return
+
+	is_restarting = true
+
 	player.kill()
 
 	await get_tree().create_timer(0.5).timeout
