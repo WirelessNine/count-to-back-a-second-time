@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crpqkkf5w2x7d"]
 
-[ext_resource type="Script" uid="uid://p8k01oxwlxtq" path="res://moving_platform_2d.gd" id="1_ijbxt"]
+[ext_resource type="Script" uid="uid://p8k01oxwlxtq" path="res://scenes/obstacles/moving_platform_2d.gd" id="1_ijbxt"]
 [ext_resource type="SpriteFrames" uid="uid://pdmlusl411tw" path="res://resources/sprite_frames/platform_large.tres" id="2_ijbxt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mlgjn"]

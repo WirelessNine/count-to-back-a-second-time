@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="1_rp718"]
 [ext_resource type="Script" uid="uid://c4fiflltc7hif" path="res://scenes/characters/player.gd" id="1_yewv4"]
+[ext_resource type="Material" uid="uid://bcwn8jfhqxji5" path="res://resources/materials/color_replace_material.tres" id="2_atpat"]
+[ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/death_particles.png" id="3_dyp2m"]
+[ext_resource type="Material" uid="uid://dlppoogwxe2eo" path="res://resources/materials/death_particles.tres" id="4_atpat"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
 atlas = ExtResource("1_rp718")
@@ -54,21 +57,41 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_rp718"]
 radius = 8.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_381pd"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
 [node name="Player" type="CharacterBody2D" unique_id=1766902594]
 collision_layer = 2
 floor_stop_on_slope = false
 floor_snap_length = 5.0
-platform_on_leave = 2
+platform_on_leave = 1
 script = ExtResource("1_yewv4")
 metadata/_custom_type_script = "uid://c4fiflltc7hif"
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=861038214]
 unique_name_in_owner = true
+material = ExtResource("2_atpat")
+instance_shader_parameters/flash = false
 sprite_frames = SubResource("SpriteFrames_6eyoc")
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485832211]
 shape = SubResource("CircleShape2D_rp718")
+
+[node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1985428945]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_381pd")
+emitting = false
+amount = 16
+texture = ExtResource("3_dyp2m")
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+draw_order = 0
+process_material = ExtResource("4_atpat")
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=382122123]
 unique_name_in_owner = true

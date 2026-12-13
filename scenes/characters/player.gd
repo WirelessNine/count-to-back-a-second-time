@@ -28,6 +28,7 @@ var can_jump: bool = true
 var is_in_phase_mode: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
+@onready var death_particles: GPUParticles2D = %DeathParticles
 @onready var coyote_timer: Timer = %CoyoteTimer
 
 
@@ -37,6 +38,17 @@ func _physics_process(delta: float) -> void:
 	_handle_visuals(delta)
 
 	move_and_slide()
+
+
+##The player is peacefully put to sleep.
+func kill() -> void:
+	set_physics_process(false)
+	sprite.set_instance_shader_parameter(&"flash", true)
+
+	await get_tree().create_timer(0.1).timeout
+
+	sprite.hide()
+	death_particles.emitting = true
 
 
 func get_acceleration() -> float:

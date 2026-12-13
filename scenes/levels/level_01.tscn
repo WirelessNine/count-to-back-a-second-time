@@ -39,7 +39,6 @@ tile_set = ExtResource("1_i2aat")
 
 [node name="Player" parent="." unique_id=1719595815 instance=ExtResource("2_i2aat")]
 position = Vector2(9, 24)
-platform_on_leave = 1
 
 [node name="TeleportPoint" parent="." unique_id=1100594014 instance=ExtResource("4_uvc87")]
 
@@ -65,7 +64,7 @@ position = Vector2(-85, -8)
 remain_open = false
 
 [node name="JumpPad" parent="." unique_id=328994838 instance=ExtResource("10_r72dd")]
-position = Vector2(-307, 8)
+position = Vector2(-342, 8)
 force = 500.0
 
 [node name="JumpPad2" parent="." unique_id=2001389694 instance=ExtResource("10_r72dd")]

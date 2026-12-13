@@ -21,6 +21,7 @@ func _on_body_entered(body: Node2D) -> void:
 	var directional_force: Vector2 = direction * force
 
 	player.velocity.x += directional_force.x
-	player.velocity.y = directional_force.y
+	if abs(directional_force.y) > 0.1:
+		player.velocity.y = directional_force.y
 
 	sprite.play(&"launch")

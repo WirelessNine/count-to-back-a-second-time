@@ -12,7 +12,10 @@ var is_teleporting: bool = false
 
 
 func _ready() -> void:
+	Transition.fade_out()
+
 	Globals.set_teleport_uses(teleport_uses)
+	Globals.teleport_timer.timeout.connect(restart)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -22,7 +25,22 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			stop_teleporting()
 
+	if event.is_action_pressed(&"reset"):
+		restart()
+
 	get_viewport().set_input_as_handled()
+
+
+func restart() -> void:
+	player.kill()
+
+	await get_tree().create_timer(0.5).timeout
+
+	Transition.fade_in()
+
+	await Transition.transition_finished
+
+	get_tree().reload_current_scene()
 
 
 func start_teleporting() -> void:

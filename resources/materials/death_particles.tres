@@ -1,0 +1,33 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://dlppoogwxe2eo"]
+
+[sub_resource type="Curve" id="Curve_381pd"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5064935, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -1.6285524, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wf5sg"]
+curve = SubResource("Curve_381pd")
+
+[sub_resource type="Curve" id="Curve_0i1gm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5584416, 0.84269667), -1.1721637, -1.1721637, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_0i1gm"]
+curve = SubResource("Curve_0i1gm")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(7, 7.5, 1)
+direction = Vector3(0, -1, 0)
+spread = 120.0
+initial_velocity_min = 30.0
+initial_velocity_max = 100.0
+angular_velocity_min = -270.0
+angular_velocity_max = 269.99997
+gravity = Vector3(0, 150, 0)
+damping_min = 30.000002
+damping_max = 100.00001
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_0i1gm")
+alpha_curve = SubResource("CurveTexture_wf5sg")
+anim_offset_max = 1.0

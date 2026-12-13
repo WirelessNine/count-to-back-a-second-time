@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://p67wj3crvnu4"]
 
-[ext_resource type="Script" uid="uid://duosw1eraw8ic" path="res://pressure_button_2d.gd" id="1_rkduk"]
+[ext_resource type="Script" uid="uid://duosw1eraw8ic" path="res://scenes/obstacles/pressure_button_2d.gd" id="1_rkduk"]
 [ext_resource type="SpriteFrames" uid="uid://bnm0u4758xv3v" path="res://resources/sprite_frames/pressure_button.tres" id="2_npoxv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_npoxv"]

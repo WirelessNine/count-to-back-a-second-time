@@ -1,10 +1,12 @@
-extends ColorRect
+extends CanvasLayer
 
 signal transition_finished
 
 const TIME: float = 0.4
 
 var tween: Tween
+
+@onready var rect: ColorRect = %Rect
 
 
 func _ready() -> void:
@@ -13,9 +15,9 @@ func _ready() -> void:
 
 func set_state(on: bool) -> void:
 	if on:
-		color = Color(0.0, 0.0, 0.0, 1.0)
+		rect.color = Color(0.0, 0.0, 0.0, 1.0)
 	else:
-		color = Color(0.0, 0.0, 0.0, 0.0)
+		rect.color = Color(0.0, 0.0, 0.0, 0.0)
 
 
 func fade_in() -> void:
@@ -24,7 +26,7 @@ func fade_in() -> void:
 
 	tween = create_tween()
 
-	tween.tween_property(self, ^"color", Color(0.0, 0.0, 0.0, 1.0), TIME)
+	tween.tween_property(rect, ^"color", Color(0.0, 0.0, 0.0, 1.0), TIME)
 
 	await tween.finished
 
@@ -37,7 +39,7 @@ func fade_out() -> void:
 
 	tween = create_tween()
 
-	tween.tween_property(self, ^"color", Color(0.0, 0.0, 0.0, 0.0), TIME)
+	tween.tween_property(rect, ^"color", Color(0.0, 0.0, 0.0, 0.0), TIME)
 
 	await tween.finished
 
