@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://p67wj3crvnu4" path="res://scenes/obstacles/pressure_button.tscn" id="8_t0hvh"]
 [ext_resource type="PackedScene" uid="uid://pon4yr3axfnu" path="res://scenes/obstacles/gate.tscn" id="9_kfebt"]
 [ext_resource type="PackedScene" uid="uid://teclwnu05mp3" path="res://scenes/obstacles/jump_pad.tscn" id="10_r72dd"]
+[ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="11_ijn0p"]
 
 [node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("player", "tp_point_visual")]
 script = ExtResource("1_2djvx")
@@ -71,3 +72,5 @@ force = 500.0
 position = Vector2(-344, -26)
 rotation = 1.5707964
 force = 500.0
+
+[node name="InterfaceLayer" parent="." unique_id=1322947695 instance=ExtResource("11_ijn0p")]

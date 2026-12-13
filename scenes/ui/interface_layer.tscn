@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://cuc5in51655w0"]
+
+[ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_1t3np"]
+[ext_resource type="Script" uid="uid://bbd0hldvqtv58" path="res://scenes/ui/interface_layer.gd" id="1_b2xcj"]
+[ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_qfdhy"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1t3np"]
+outline_size = 9
+outline_color = Color(0.078431375, 0.09411765, 0.18039216, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2xcj"]
+atlas = ExtResource("3_qfdhy")
+region = Rect2(0, 16, 16, 16)
+
+[node name="InterfaceLayer" type="CanvasLayer" unique_id=1322947695]
+script = ExtResource("1_b2xcj")
+
+[node name="HUDMargin" type="MarginContainer" parent="." unique_id=1217616457]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1t3np")
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="TeleportTime" type="Label" parent="HUDMargin" unique_id=1422661357]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+offset_transform_enabled = true
+text = "8.20s"
+label_settings = SubResource("LabelSettings_1t3np")
+
+[node name="PanelContainer" type="PanelContainer" parent="HUDMargin" unique_id=7844120]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUDMargin/PanelContainer" unique_id=856000760]
+layout_mode = 2
+
+[node name="TeleportUses" type="Label" parent="HUDMargin/PanelContainer/HBoxContainer" unique_id=611996070]
+unique_name_in_owner = true
+layout_mode = 2
+offset_transform_enabled = true
+text = "1"
+
+[node name="TextureRect" type="TextureRect" parent="HUDMargin/PanelContainer/HBoxContainer" unique_id=594058679]
+layout_mode = 2
+texture = SubResource("AtlasTexture_b2xcj")

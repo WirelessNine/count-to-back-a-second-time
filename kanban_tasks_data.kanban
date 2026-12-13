@@ -14,7 +14,6 @@
 				"1b52736f-42a6-4f5f-aa02-353b7a5d646c",
 				"95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
 				"8557a222-d152-4ce2-804f-633be37b687d",
-				"eba94a17-6392-4d4f-98a0-d933366b411e",
 				"61f9864b-62fb-4766-83e3-bb9a460a72a4",
 				"4901ab66-3170-4d9c-afec-2776d902eb8a",
 				"11c233ff-62e4-4542-b71f-a6682f37348b",
@@ -32,6 +31,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"c31a2c57-0b0e-470a-b45f-ebd70cde1296",
 				"9ebe218d-b2ef-4a9a-bb2a-ba070ee75189",
 				"250b6f89-7840-4b50-9327-e7db68b5f317",
 				"e5d3e36a-73b9-4d47-a1f7-da79d922c036",
@@ -165,6 +165,13 @@
 		{
 			"uuid": "250b6f89-7840-4b50-9327-e7db68b5f317",
 			"title": "Add gates",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "c31a2c57-0b0e-470a-b45f-ebd70cde1296",
+			"title": "Add teleport time, uses and hud",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
