@@ -23,6 +23,7 @@ var is_opened: bool = false
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
+		_set_sprite_state()
 		return
 
 	if time == 0.0 and not remain_open:

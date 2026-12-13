@@ -1,9 +1,9 @@
 [gd_resource type="TileSet" format=3 uid="uid://o1pl22fx3e8v"]
 
-[ext_resource type="Texture2D" uid="uid://7pnbag8gtek6" path="res://assets/spritesheets/tileset.png" id="1_0u1br"]
+[ext_resource type="Texture2D" uid="uid://bjbdirjd0ebxq" path="res://resources/textures/tilesets/tiles.tres" id="1_88bc0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m802k"]
-texture = ExtResource("1_0u1br")
+texture = ExtResource("1_88bc0")
 0:0/0 = 0
 0:0/0/terrain_set = 0
 0:0/0/terrain = 0
@@ -196,6 +196,7 @@ texture = ExtResource("1_0u1br")
 4:2/0 = 0
 4:2/0/terrain_set = 0
 4:2/0/terrain = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 4:2/0/terrains_peering_bit/right_side = 0
 4:2/0/terrains_peering_bit/top_side = 0
 3:3/0 = 0
@@ -419,25 +420,6 @@ texture = ExtResource("1_0u1br")
 10:5/0 = 0
 9:5/0 = 0
 8:5/0 = 0
-11:11/0 = 0
-11:12/0 = 0
-11:13/0 = 0
-11:14/0 = 0
-11:15/0 = 0
-12:15/0 = 0
-12:14/0 = 0
-12:13/0 = 0
-12:12/0 = 0
-12:11/0 = 0
-13:12/0 = 0
-13:13/0 = 0
-13:14/0 = 0
-13:15/0 = 0
-13:11/0 = 0
-14:14/0 = 0
-14:15/0 = 0
-15:15/0 = 0
-15:14/0 = 0
 0:6/0 = 0
 1:6/0 = 0
 2:6/0 = 0

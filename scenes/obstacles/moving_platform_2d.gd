@@ -62,7 +62,7 @@ func _ready() -> void:
 			global_position = end_position
 			is_at_start = false
 
-	sync_to_physics = true
+	set_deferred(&"sync_to_physics", true)
 
 	if not require_activation:
 		activate()

@@ -29,6 +29,14 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	if follow_x:
+		position.x = player.position.x
+
+	if follow_y:
+		position.y = player.position.y
+
+	reset_smoothing.call_deferred()
+
 	if not (follow_x or follow_y):
 		set_physics_process(false)
 

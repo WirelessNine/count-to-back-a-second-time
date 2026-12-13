@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://clyxck66yk4v4"]
+
+[ext_resource type="Texture2D" uid="uid://7pnbag8gtek6" path="res://assets/spritesheets/tileset.png" id="1_m86d0"]
+
+[resource]
+atlas = ExtResource("1_m86d0")
+region = Rect2(128, 128, 128, 128)
