@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgwwfokimvr20"]
 
 [ext_resource type="Script" uid="uid://b02c8wc1hw05a" path="res://scripts/globals/transition.gd" id="1_7x2nv"]
+[ext_resource type="Material" uid="uid://c37dnxoonw501" path="res://resources/materials/transition_material.tres" id="2_mnuuj"]
 
 [node name="Transition" type="CanvasLayer" unique_id=368573654]
 layer = 99
@@ -9,6 +10,7 @@ script = ExtResource("1_7x2nv")
 [node name="Rect" type="ColorRect" parent="." unique_id=1409822812]
 unique_name_in_owner = true
 z_index = 1
+material = ExtResource("2_mnuuj")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
