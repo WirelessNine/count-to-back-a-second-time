@@ -8,6 +8,8 @@ Use your phasing ability and platforming skills to to beat unique challenges in 
 
 Count to Back: A Second Time is the sequel of the game Count to Back made for GMTK 26 Game Jam. You play as a small cube character that must use its teleporting ability to progress through levels, while not letting the countdown reach 0!
 
+I looked back at the idea of Count to Back and though I could make it even better, considering that I dont have a 4 day limit, so I want to see how much better can I make it!
+
 Currently, the game is unfinished, there is a test level where you can try some mechanics out, but there is a lot more to come!
 
 What's new from the first game? Take a look at this list:
