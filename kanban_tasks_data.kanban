@@ -29,6 +29,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"9d4252a2-a552-4084-9948-72ddf0f794f9",
 				"b435aba0-0999-49eb-8e9a-175cf84ff27d",
 				"4310e7e5-6a7d-4408-b566-7c94f222ea7a",
 				"88837bba-8a00-4d93-be35-c30d370a4405",
@@ -196,6 +197,13 @@
 		{
 			"uuid": "b435aba0-0999-49eb-8e9a-175cf84ff27d",
 			"title": "Improve death particle texture",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "9d4252a2-a552-4084-9948-72ddf0f794f9",
+			"title": "Add death bounds",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

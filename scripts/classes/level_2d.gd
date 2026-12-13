@@ -74,3 +74,7 @@ func stop_teleporting() -> void:
 	tp_point_visual.play_remove_animation()
 
 	Globals.stop_timer()
+
+
+func _on_death_bounds_body_entered(_body: Node2D) -> void:
+	restart()

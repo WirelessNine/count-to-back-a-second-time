@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="11_ijn0p"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="13_tyxjt"]
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyxjt"]
+distance = -174.0
+
 [node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("player", "tp_point_visual")]
 script = ExtResource("1_2djvx")
 player = NodePath("Components/Player")
@@ -149,3 +152,12 @@ text = "Hope you enjoyed this little level!
 I have a lot more to add
 in this game."
 horizontal_alignment = 1
+
+[node name="DeathBounds" type="Area2D" parent="." unique_id=449286099]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathBounds" unique_id=2027277302]
+shape = SubResource("WorldBoundaryShape2D_tyxjt")
+
+[connection signal="body_entered" from="DeathBounds" to="." method="_on_death_bounds_body_entered"]
