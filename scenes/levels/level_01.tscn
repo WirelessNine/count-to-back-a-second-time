@@ -13,9 +13,18 @@
 [ext_resource type="PackedScene" uid="uid://teclwnu05mp3" path="res://scenes/obstacles/jump_pad.tscn" id="10_r72dd"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="11_ijn0p"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="13_tyxjt"]
+[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://resources/materials/star_particles.tres" id="14_gi8m4"]
+[ext_resource type="Material" uid="uid://dlppoogwxe2eo" path="res://resources/materials/death_particles.tres" id="15_cwffn"]
+[ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/death_particles.png" id="15_e6lid"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyxjt"]
 distance = -174.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e6lid"]
+particles_animation = true
+particles_anim_h_frames = 7
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("player", "tp_point_visual")]
 script = ExtResource("1_2djvx")
@@ -159,5 +168,15 @@ collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeathBounds" unique_id=2027277302]
 shape = SubResource("WorldBoundaryShape2D_tyxjt")
+
+[node name="PreloadParticle" type="GPUParticles2D" parent="." unique_id=615709252]
+position = Vector2(-600, -137)
+process_material = ExtResource("14_gi8m4")
+
+[node name="PreloadParticle2" type="GPUParticles2D" parent="." unique_id=1041585534]
+material = SubResource("CanvasItemMaterial_e6lid")
+position = Vector2(-573, -137)
+texture = ExtResource("15_e6lid")
+process_material = ExtResource("15_cwffn")
 
 [connection signal="body_entered" from="DeathBounds" to="." method="_on_death_bounds_body_entered"]
