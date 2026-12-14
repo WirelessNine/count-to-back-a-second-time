@@ -13,7 +13,6 @@
 			"tasks": [
 				"95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
 				"8557a222-d152-4ce2-804f-633be37b687d",
-				"4901ab66-3170-4d9c-afec-2776d902eb8a",
 				"11c233ff-62e4-4542-b71f-a6682f37348b",
 				"c37bebd0-478d-4c1d-be38-c1a8223030aa",
 				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
@@ -29,6 +28,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"4901ab66-3170-4d9c-afec-2776d902eb8a",
 				"9d4252a2-a552-4084-9948-72ddf0f794f9",
 				"b435aba0-0999-49eb-8e9a-175cf84ff27d",
 				"4310e7e5-6a7d-4408-b566-7c94f222ea7a",
@@ -105,7 +105,7 @@
 		},
 		{
 			"uuid": "4901ab66-3170-4d9c-afec-2776d902eb8a",
-			"title": "Add slippery tiles",
+			"title": "Add ice tiles",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
@@ -204,13 +204,6 @@
 		{
 			"uuid": "9d4252a2-a552-4084-9948-72ddf0f794f9",
 			"title": "Add death bounds",
-			"description": "",
-			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
-			"steps": []
-		},
-		{
-			"uuid": "a99cf249-9c40-45c5-9a94-4e168a546257",
-			"title": "New task",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

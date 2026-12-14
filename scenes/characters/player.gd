@@ -1,6 +1,9 @@
 class_name Player2D
 extends CharacterBody2D
 
+const ICE_SOLIDS_LAYER: int = 1 << 3
+const ICE_REDUCTION: float = 0.05
+
 const SPEED: float = 120.0
 const JUMP_FORCE: float = -300.0
 const JUMP_REDUCTION: float = 0.5
@@ -63,6 +66,9 @@ func _handle_movement(delta: float) -> void:
 	axis_direction = Input.get_axis(&"left", &"right")
 
 	var applied_force: float = get_acceleration() if axis_direction else get_friction()
+
+	applied_force *= _check_for_ice()
+
 	var movement_weight: float = 1.0 - exp(-applied_force * delta)
 
 	if not is_on_floor():
@@ -141,6 +147,22 @@ func _handle_visuals(delta: float) -> void:
 		var rotation_weight: float = 1.0 - exp(-SPIN_LAND_SPEED * delta)
 
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, rotation_weight)
+
+
+func _check_for_ice() -> float:
+	if not is_on_floor():
+		return 1.0
+
+	for x: int in get_slide_collision_count():
+		var collision: KinematicCollision2D = get_slide_collision(x)
+		if collision.get_normal().angle_to(up_direction) <= floor_max_angle:
+			var rid: RID = collision.get_collider_rid()
+			var layer_mask: int = PhysicsServer2D.body_get_collision_layer(rid)
+
+			if (layer_mask & ICE_SOLIDS_LAYER) == 0:
+				return 1.0
+
+	return ICE_REDUCTION
 
 
 func _on_coyote_timer_timeout() -> void:
