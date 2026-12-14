@@ -207,6 +207,13 @@
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
+		},
+		{
+			"uuid": "a99cf249-9c40-45c5-9a94-4e168a546257",
+			"title": "New task",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
 		}
 	],
 	"layout": {
