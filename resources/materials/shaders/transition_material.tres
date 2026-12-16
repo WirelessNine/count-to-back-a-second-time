@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://c37dnxoonw501"]
 
-[ext_resource type="Shader" uid="uid://vuhb1vqhm8o1" path="res://resources/materials/transition.gdshader" id="1_4tftu"]
+[ext_resource type="Shader" uid="uid://vuhb1vqhm8o1" path="res://resources/materials/shaders/transition.gdshader" id="1_4tftu"]
 
 [resource]
 shader = ExtResource("1_4tftu")

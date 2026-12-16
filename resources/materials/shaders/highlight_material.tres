@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bhpsltt57rqro"]
+
+[ext_resource type="Shader" uid="uid://dbf0fbjw3tbwy" path="res://resources/materials/shaders/highlight.gdshader" id="1_1mavm"]
+
+[resource]
+shader = ExtResource("1_1mavm")
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/shine_size = 0.00999999977648
+shader_parameter/shine_angle = 45.0

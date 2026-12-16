@@ -2,9 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="1_rp718"]
 [ext_resource type="Script" uid="uid://c4fiflltc7hif" path="res://scenes/characters/player.gd" id="1_yewv4"]
-[ext_resource type="Material" uid="uid://bcwn8jfhqxji5" path="res://resources/materials/color_replace_material.tres" id="2_atpat"]
+[ext_resource type="Material" uid="uid://bcwn8jfhqxji5" path="res://resources/materials/shaders/color_replace_material.tres" id="2_atpat"]
 [ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/death_particles.png" id="3_dyp2m"]
-[ext_resource type="Material" uid="uid://dlppoogwxe2eo" path="res://resources/materials/death_particles.tres" id="4_atpat"]
+[ext_resource type="Material" uid="uid://dlppoogwxe2eo" path="res://resources/materials/particles/death_particles.tres" id="4_atpat"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
 atlas = ExtResource("1_rp718")

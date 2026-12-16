@@ -157,6 +157,10 @@ func _check_for_ice() -> float:
 		var collision: KinematicCollision2D = get_slide_collision(x)
 		if collision.get_normal().angle_to(up_direction) <= floor_max_angle:
 			var rid: RID = collision.get_collider_rid()
+
+			if not PhysicsServer2D.body_get_direct_state(rid):
+				return 1.0
+
 			var layer_mask: int = PhysicsServer2D.body_get_collision_layer(rid)
 
 			if (layer_mask & ICE_SOLIDS_LAYER) == 0:

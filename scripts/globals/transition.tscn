@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgwwfokimvr20"]
 
 [ext_resource type="Script" uid="uid://b02c8wc1hw05a" path="res://scripts/globals/transition.gd" id="1_7x2nv"]
-[ext_resource type="Material" uid="uid://c37dnxoonw501" path="res://resources/materials/transition_material.tres" id="2_mnuuj"]
+[ext_resource type="Material" uid="uid://c37dnxoonw501" path="res://resources/materials/shaders/transition_material.tres" id="2_mnuuj"]
 
 [node name="Transition" type="CanvasLayer" unique_id=368573654]
 layer = 99

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1ffkxerks3bi" path="res://scenes/obstacles/star_2d.gd" id="1_r7q11"]
 [ext_resource type="SpriteFrames" uid="uid://dwr44jn10omso" path="res://resources/sprite_frames/star.tres" id="2_srm75"]
-[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://resources/materials/star_particles.tres" id="3_srm75"]
+[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://resources/materials/particles/star_particles.tres" id="3_srm75"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i7l3i"]
 radius = 7.0

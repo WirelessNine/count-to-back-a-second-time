@@ -13,9 +13,9 @@
 [ext_resource type="PackedScene" uid="uid://teclwnu05mp3" path="res://scenes/obstacles/jump_pad.tscn" id="11_cj4me"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="12_0d6o1"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="13_vptxo"]
-[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://resources/materials/star_particles.tres" id="14_0nxvq"]
+[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://resources/materials/particles/star_particles.tres" id="14_0nxvq"]
 [ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/death_particles.png" id="15_1u7m5"]
-[ext_resource type="Material" uid="uid://dlppoogwxe2eo" path="res://resources/materials/death_particles.tres" id="16_dgc65"]
+[ext_resource type="Material" uid="uid://dlppoogwxe2eo" path="res://resources/materials/particles/death_particles.tres" id="16_dgc65"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyxjt"]
 distance = -174.0

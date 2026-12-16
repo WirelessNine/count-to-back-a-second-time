@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://uf8cfig3rwu2"]
+
+[ext_resource type="Script" uid="uid://bwc3c1tp3j0v8" path="res://scenes/obstacles/phase_tile.gd" id="1_umv8a"]
+[ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="2_5ettg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umv8a"]
+atlas = ExtResource("2_5ettg")
+region = Rect2(96, 144, 16, 16)
+
+[node name="PhaseTile" type="StaticBody2D" unique_id=2036900919]
+z_index = -1
+script = ExtResource("1_umv8a")
+
+[node name="AreaHelper" type="Sprite2D" parent="." unique_id=1212145807]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+texture = SubResource("AtlasTexture_umv8a")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1079723685]
+unique_name_in_owner = true
