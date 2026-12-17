@@ -48,6 +48,7 @@
 
 [resource]
 default_font = ExtResource("44_xqx0x")
+Button/constants/outline_size = 4
 Button/styles/disabled = ExtResource("1_8bwit")
 Button/styles/focus = ExtResource("2_q5x4v")
 Button/styles/hover = ExtResource("3_7eg7j")
