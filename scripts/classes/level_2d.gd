@@ -10,10 +10,14 @@ const PHASE_TILES_ATLAS_COORDS: Array[Vector2i] = [
 	Vector2i(15, 2),
 ]
 
+@export_group("Components")
 @export var tiles_layer: TileMapLayer
 @export var player: Player2D
 @export var tp_point_visual: Sprite2D
 @export var star: Area2D
+@export var level_exit: Area2D
+
+@export_group("Level")
 @export var teleport_time: float = 5.0
 @export var teleport_uses: int = 3
 

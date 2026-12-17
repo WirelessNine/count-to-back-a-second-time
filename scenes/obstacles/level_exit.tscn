@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://b7pm58v2aix20"]
+
+[ext_resource type="Script" uid="uid://8d0qr4x3m26x" path="res://scenes/obstacles/level_exit.gd" id="1_gcysd"]
+[ext_resource type="Texture2D" uid="uid://jwm712xgyx6m" path="res://assets/spritesheets/light/exit_light.png" id="2_fnjcq"]
+[ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="2_xx105"]
+[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/exit_particles.png" id="3_srmsi"]
+[ext_resource type="Material" uid="uid://brq0o0ldbtlp" path="res://resources/materials/particles/level_exit_particles.tres" id="4_gcysd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_srmsi"]
+atlas = ExtResource("2_xx105")
+region = Rect2(80, 192, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gcysd"]
+atlas = ExtResource("2_xx105")
+region = Rect2(112, 192, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fwbkv"]
+atlas = ExtResource("2_xx105")
+region = Rect2(144, 192, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mux5t"]
+atlas = ExtResource("2_xx105")
+region = Rect2(176, 192, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8enrs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_srmsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gcysd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fwbkv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mux5t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n2wai"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_srmsi"]
+size = Vector2(20, 28)
+
+[sub_resource type="Animation" id="Animation_srmsi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.7]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Particles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_fwbkv"]
+resource_name = "close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(1, 0.5), Vector2(0, 0.5)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Light:energy")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.7, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Particles:emitting")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gcysd"]
+resource_name = "light_pulse"
+length = 1.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Light:energy")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.7, 1.2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Particles:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fwbkv"]
+_data = {
+&"RESET": SubResource("Animation_srmsi"),
+&"close": SubResource("Animation_fwbkv"),
+&"light_pulse": SubResource("Animation_gcysd")
+}
+
+[node name="LevelExit" type="Area2D" unique_id=200098261]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_gcysd")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=1846897027]
+scale = Vector2(1, 0.5)
+color = Color(0.50980395, 0.84705883, 0.9137255, 1)
+energy = 0.7
+texture = ExtResource("2_fnjcq")
+offset = Vector2(0, -16)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1437062540]
+sprite_frames = SubResource("SpriteFrames_8enrs")
+autoplay = "default"
+frame_progress = 0.31231448
+
+[node name="Particles" type="GPUParticles2D" parent="." unique_id=1898065169]
+show_behind_parent = true
+material = SubResource("CanvasItemMaterial_n2wai")
+position = Vector2(0, 5)
+amount = 16
+texture = ExtResource("3_srmsi")
+lifetime = 2.0
+preprocess = 1.0
+fixed_fps = 12
+process_material = ExtResource("4_gcysd")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1918838561]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_srmsi")
+
+[node name="Animation" type="AnimationPlayer" parent="." unique_id=485520889]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_fwbkv")
+autoplay = &"light_pulse"

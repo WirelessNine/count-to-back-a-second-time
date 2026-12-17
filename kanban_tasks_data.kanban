@@ -13,7 +13,16 @@
 			"tasks": [
 				"11c233ff-62e4-4542-b71f-a6682f37348b",
 				"c37bebd0-478d-4c1d-be38-c1a8223030aa",
-				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb"
+				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
+				"28bd6529-6b48-4b9a-8a3e-d6cb7c45c88e",
+				"951ab16a-3423-4346-aa43-835f8e3a9090",
+				"8c0eb233-8811-4d1a-ba57-d5a80e045753",
+				"ccdbdadb-59a6-4d7e-a0d1-40f2024f64aa",
+				"a38bfbc8-f896-4136-ba26-e1d40a2532e9",
+				"8a60adbf-eacb-4fb6-8185-b70e8f20cf08",
+				"6ad48133-1003-47ac-abea-e5720ce1c54f",
+				"5aebafbb-d178-4ffc-af40-e802630d6180",
+				"62793c91-a2bf-48b5-8267-83e16945e192"
 			]
 		},
 		{
@@ -25,6 +34,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"bb67fa3a-9bf9-4273-b61e-0cf1711dcfaf",
 				"8929fd2f-1f3b-45a7-8474-d1f654669f73",
 				"8557a222-d152-4ce2-804f-633be37b687d",
 				"95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
@@ -204,6 +214,76 @@
 		{
 			"uuid": "9d4252a2-a552-4084-9948-72ddf0f794f9",
 			"title": "Add death bounds",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "28bd6529-6b48-4b9a-8a3e-d6cb7c45c88e",
+			"title": "Add turret",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "951ab16a-3423-4346-aa43-835f8e3a9090",
+			"title": "Add force field",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "8c0eb233-8811-4d1a-ba57-d5a80e045753",
+			"title": "Add level entering and exiting",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "ccdbdadb-59a6-4d7e-a0d1-40f2024f64aa",
+			"title": "Add VFX for phase mode",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "a38bfbc8-f896-4136-ba26-e1d40a2532e9",
+			"title": "Add camera shake",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "8a60adbf-eacb-4fb6-8185-b70e8f20cf08",
+			"title": "Add speedrun timer for levels",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "6ad48133-1003-47ac-abea-e5720ce1c54f",
+			"title": "Add some sound effects",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "5aebafbb-d178-4ffc-af40-e802630d6180",
+			"title": "Add parallax backgrounds",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "62793c91-a2bf-48b5-8267-83e16945e192",
+			"title": "Add game title art",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "bb67fa3a-9bf9-4273-b61e-0cf1711dcfaf",
+			"title": "Add level exit",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

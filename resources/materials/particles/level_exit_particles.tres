@@ -1,0 +1,31 @@
+[gd_resource type="ParticleProcessMaterial" format=3 uid="uid://brq0o0ldbtlp"]
+
+[sub_resource type="Curve" id="Curve_r1mlh"]
+_data = [Vector2(0, 0), 0.0, 1.064823, 0, 0, Vector2(0.42207795, 1), 0.0, 0.0, 0, 0, Vector2(0.77922076, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -12.4584465, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_r1mlh"]
+curve = SubResource("Curve_r1mlh")
+
+[sub_resource type="Curve" id="Curve_n2wai"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7532468, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.35393, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_srmsi"]
+curve = SubResource("Curve_n2wai")
+
+[resource]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(9, 0, 1)
+direction = Vector3(0, -1, 0)
+initial_velocity_max = 5.0
+angular_velocity_min = -30.000015
+angular_velocity_max = 232.49998
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_srmsi")
+color = Color(0.42770004, 0.82961667, 0.91, 0.5529412)
+alpha_curve = SubResource("CurveTexture_r1mlh")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+anim_offset_max = 1.0

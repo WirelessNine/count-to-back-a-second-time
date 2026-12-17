@@ -6,18 +6,18 @@
 [ext_resource type="Script" uid="uid://ba10wk6nkn7sr" path="res://scripts/classes/follow_camera_2d.gd" id="2_qdh5e"]
 [ext_resource type="TileSet" uid="uid://cj0kntbhiusw8" path="res://resources/tilesets/background.tres" id="3_jmes4"]
 [ext_resource type="PackedScene" uid="uid://cg5fwr4omjj0h" path="res://scenes/components/teleport_point.tscn" id="4_uvc87"]
-[ext_resource type="PackedScene" uid="uid://p67wj3crvnu4" path="res://scenes/obstacles/pressure_button.tscn" id="8_r72dd"]
-[ext_resource type="PackedScene" uid="uid://pon4yr3axfnu" path="res://scenes/obstacles/gate.tscn" id="9_ijn0p"]
+[ext_resource type="PackedScene" uid="uid://b7pm58v2aix20" path="res://scenes/obstacles/level_exit.tscn" id="7_t0hvh"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="11_ijn0p"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyxjt"]
 distance = -174.0
 
-[node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual")]
+[node name="Level01" type="Node2D" unique_id=2022757385 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "level_exit")]
 script = ExtResource("1_2djvx")
 tiles_layer = NodePath("Tiles")
 player = NodePath("Components/Player")
 tp_point_visual = NodePath("Components/TeleportPoint")
+level_exit = NodePath("Components/LevelExit")
 teleport_uses = 15
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 
@@ -55,13 +55,8 @@ position = Vector2(-217, 41)
 [node name="TeleportPoint" parent="Components" unique_id=1100594014 instance=ExtResource("4_uvc87")]
 position = Vector2(32, -22)
 
-[node name="PressureButton" parent="Components" unique_id=1987944012 node_paths=PackedStringArray("targets") instance=ExtResource("8_r72dd")]
-position = Vector2(-152, 48)
-targets = [NodePath("../Gate")]
-
-[node name="Gate" parent="Components" unique_id=1247423640 instance=ExtResource("9_ijn0p")]
-position = Vector2(-88, 24)
-remain_open = false
+[node name="LevelExit" parent="Components" unique_id=200098261 instance=ExtResource("7_t0hvh")]
+position = Vector2(-162, 40)
 
 [node name="InterfaceLayer" parent="." unique_id=1322947695 instance=ExtResource("11_ijn0p")]
 
