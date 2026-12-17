@@ -54,6 +54,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_atpat"]
+size = Vector2(10, 10)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_rp718"]
 radius = 8.0
 
@@ -79,7 +82,15 @@ instance_shader_parameters/flash = false
 sprite_frames = SubResource("SpriteFrames_6eyoc")
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485832211]
+[node name="HurtBox" type="Area2D" parent="." unique_id=2137152965]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape" type="CollisionShape2D" parent="HurtBox" unique_id=622908456]
+shape = SubResource("RectangleShape2D_atpat")
+debug_color = Color(0.7, 0, 0, 0.41960785)
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=485832211]
 shape = SubResource("CircleShape2D_rp718")
 
 [node name="DeathParticles" type="GPUParticles2D" parent="." unique_id=1985428945]
@@ -100,4 +111,5 @@ process_callback = 0
 wait_time = 0.1
 one_shot = true
 
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]

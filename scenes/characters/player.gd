@@ -1,6 +1,9 @@
 class_name Player2D
 extends CharacterBody2D
 
+##Emitted when the player touches a hazard (e.g. spikes).
+signal hazard_entered
+
 const ICE_SOLIDS_LAYER: int = 1 << 3
 const ICE_REDUCTION: float = 0.05
 
@@ -171,3 +174,7 @@ func _check_for_ice() -> float:
 
 func _on_coyote_timer_timeout() -> void:
 	can_jump = false
+
+
+func _on_hurt_box_body_entered(_body: Node2D) -> void:
+	hazard_entered.emit()

@@ -29,8 +29,9 @@ func _ready() -> void:
 	_load_phase_tiles()
 
 	Transition.fade_out()
-
 	Globals.set_teleport_uses(teleport_uses)
+
+	player.hazard_entered.connect(restart)
 	Globals.teleport_timer.timeout.connect(restart)
 
 
