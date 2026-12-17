@@ -11,6 +11,8 @@ const SPEED: float = 120.0
 const JUMP_FORCE: float = -300.0
 const JUMP_REDUCTION: float = 0.5
 
+const PUSH_FORCE: float = 10.0
+
 const SLOPE_UP_BOOST: float = 0.5
 const SLOPE_DOWN_BOOST: float = 0.8
 
@@ -81,6 +83,9 @@ func _handle_movement(delta: float) -> void:
 
 	var floor_normal: Vector2 = get_floor_normal()
 
+	if floor_normal == Vector2.ZERO:
+		floor_normal = up_direction
+
 	if absf(floor_normal.x) < 0.1:
 		floor_normal.x = 0.0
 	floor_normal = floor_normal.normalized()
@@ -103,6 +108,19 @@ func _handle_movement(delta: float) -> void:
 
 	var target_velocity: Vector2 = slope_slide * speed
 	velocity.x = lerpf(velocity.x, target_velocity.x, movement_weight)
+
+
+func _handle_pushing() -> void:
+	for x: int in get_slide_collision_count():
+		var collision: KinematicCollision2D = get_slide_collision(x)
+		var body: Object = collision.get_collider()
+
+		if body is RigidBody2D:
+			var push_direction := Vector2(-collision.get_normal().x, 0.0)
+			if push_direction == Vector2.ZERO:
+				push_direction = Vector2(signf(velocity.x), 0.0)
+
+			body.apply_central_impulse(push_direction * PUSH_FORCE)
 
 
 func _handle_jumping(delta: float) -> void:

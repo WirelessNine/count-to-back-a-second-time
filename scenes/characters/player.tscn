@@ -68,7 +68,7 @@ particles_anim_loop = false
 
 [node name="Player" type="CharacterBody2D" unique_id=1766902594]
 collision_layer = 2
-collision_mask = 9
+collision_mask = 25
 floor_stop_on_slope = false
 floor_snap_length = 5.0
 platform_on_leave = 1

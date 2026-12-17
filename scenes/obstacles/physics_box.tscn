@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://doff0fiyyc4ps"]
+
+[ext_resource type="Texture2D" uid="uid://c3014amtctxra" path="res://resources/textures/obstacles/physics_box.tres" id="1_mryde"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_t0hvh"]
+bounce = 0.3
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mryde"]
+size = Vector2(16, 16)
+
+[node name="PhysicsBox" type="RigidBody2D" unique_id=105045099]
+collision_layer = 16
+physics_material_override = SubResource("PhysicsMaterial_t0hvh")
+continuous_cd = 2
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=620480286]
+texture = ExtResource("1_mryde")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=793584376]
+shape = SubResource("RectangleShape2D_mryde")

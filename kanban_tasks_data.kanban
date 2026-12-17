@@ -13,8 +13,7 @@
 			"tasks": [
 				"11c233ff-62e4-4542-b71f-a6682f37348b",
 				"c37bebd0-478d-4c1d-be38-c1a8223030aa",
-				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
-				"8929fd2f-1f3b-45a7-8474-d1f654669f73"
+				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb"
 			]
 		},
 		{
@@ -26,6 +25,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"8929fd2f-1f3b-45a7-8474-d1f654669f73",
 				"8557a222-d152-4ce2-804f-633be37b687d",
 				"95eb5f5e-4fb6-4f94-9d11-ec80f59e5bae",
 				"4901ab66-3170-4d9c-afec-2776d902eb8a",
@@ -133,7 +133,7 @@
 		},
 		{
 			"uuid": "8929fd2f-1f3b-45a7-8474-d1f654669f73",
-			"title": "Add interactable physics body",
+			"title": "Add unfinished physics box",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
