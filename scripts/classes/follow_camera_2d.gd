@@ -5,12 +5,16 @@ const SMOOTHING: float = 5.0
 const MARGIN_H: float = 0.03
 const MARGIN_V: float = 0.05
 
+const SHAKE_FADE: float = 5.0
+
 ##The [Player2D] reference.
 @export var player: Player2D
 ##If [code]true[/code], the camera will follow the player on the x axis.
 @export var follow_x: bool = false
 ##If [code]true[/code], the camera will follow the player on the y axis.
 @export var follow_y: bool = false
+
+var shake_strength: float
 
 
 func _init() -> void:
@@ -41,9 +45,22 @@ func _ready() -> void:
 		set_physics_process(false)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if follow_x:
 		position.x = player.position.x
 
 	if follow_y:
 		position.y = player.position.y
+
+	if shake_strength > 0.0:
+		shake_strength = lerpf(shake_strength, 0.0, SHAKE_FADE * delta)
+
+		if shake_strength < 0.1:
+			shake_strength = 0.0
+
+		offset = Vector2(
+			randf_range(-shake_strength, shake_strength),
+			randf_range(-shake_strength, shake_strength),
+		)
+	else:
+		offset = Vector2.ZERO

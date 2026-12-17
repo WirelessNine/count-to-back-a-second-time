@@ -1,15 +1,6 @@
 class_name Level2D
 extends Node2D
 
-const PHASE_TILES_ATLAS_COORDS: Array[Vector2i] = [
-	Vector2i(14, 0),
-	Vector2i(15, 0),
-	Vector2i(14, 1),
-	Vector2i(15, 1),
-	Vector2i(14, 2),
-	Vector2i(15, 2),
-]
-
 @export_group("Components")
 @export var tiles_layer: TileMapLayer
 @export var player: Player2D
@@ -27,12 +18,8 @@ var is_teleporting: bool = false
 var is_winning: bool = false
 var is_restarting: bool = false
 
-var _phase_tiles_coords: Array[Vector2i]
-
 
 func _ready() -> void:
-	_load_phase_tiles()
-
 	Transition.fade_out()
 	Globals.set_teleport_uses(teleport_uses)
 
@@ -61,6 +48,7 @@ func restart() -> void:
 	is_restarting = true
 
 	player.kill()
+	shake_camera(10.0)
 
 	await get_tree().create_timer(0.5).timeout
 
@@ -105,7 +93,7 @@ func start_teleporting() -> void:
 	tp_point_visual.play_spawn_animation()
 	tp_point_visual.reset_physics_interpolation()
 
-	toggle_phase_tiles()
+	shake_camera(1.0)
 
 	Globals.start_timer(teleport_time)
 
@@ -117,24 +105,15 @@ func stop_teleporting() -> void:
 	player.reset_physics_interpolation()
 	tp_point_visual.play_remove_animation()
 
-	toggle_phase_tiles()
+	shake_camera(3.0)
 
 	Globals.stop_timer()
 
 
-func toggle_phase_tiles() -> void:
-	for x: Vector2 in _phase_tiles_coords:
-		var atlas_coords: Vector2i = tiles_layer.get_cell_atlas_coords(x)
+func shake_camera(amount: float) -> void:
+	var camera: FollowCamera2D = get_viewport().get_camera_2d()
 
-		if is_teleporting and atlas_coords.y < 3:
-			tiles_layer.set_cell(x, 0, Vector2i(atlas_coords.x, atlas_coords.y + 3))
-		elif not is_teleporting and atlas_coords.y >= 3:
-			tiles_layer.set_cell(x, 0, Vector2i(atlas_coords.x, atlas_coords.y - 3))
-
-
-func _load_phase_tiles() -> void:
-	for x: Vector2i in PHASE_TILES_ATLAS_COORDS:
-		_phase_tiles_coords.append_array(tiles_layer.get_used_cells_by_id(0, x))
+	camera.shake_strength = amount
 
 
 func _on_death_bounds_body_entered(_body: Node2D) -> void:
