@@ -34,6 +34,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"97a205ef-d9c8-41fb-936e-a4827a998755",
 				"bb67fa3a-9bf9-4273-b61e-0cf1711dcfaf",
 				"8929fd2f-1f3b-45a7-8474-d1f654669f73",
 				"8557a222-d152-4ce2-804f-633be37b687d",
@@ -284,6 +285,13 @@
 		{
 			"uuid": "bb67fa3a-9bf9-4273-b61e-0cf1711dcfaf",
 			"title": "Add level exit",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "97a205ef-d9c8-41fb-936e-a4827a998755",
+			"title": "Add level win animation",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

@@ -16,6 +16,6 @@ func _on_body_entered() -> void:
 		return
 
 	has_player_entered = true
-	animation.play(&"close")
+	animation.play(&"close", 0.2)
 
 	player_exited.emit()

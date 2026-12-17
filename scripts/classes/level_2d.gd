@@ -24,6 +24,7 @@ const PHASE_TILES_ATLAS_COORDS: Array[Vector2i] = [
 var teleport_point: Vector2
 
 var is_teleporting: bool = false
+var is_winning: bool = false
 var is_restarting: bool = false
 
 var _phase_tiles_coords: Array[Vector2i]
@@ -36,6 +37,7 @@ func _ready() -> void:
 	Globals.set_teleport_uses(teleport_uses)
 
 	player.hazard_entered.connect(restart)
+	level_exit.player_exited.connect(_on_player_level_completed)
 	Globals.teleport_timer.timeout.connect(restart)
 
 
@@ -53,7 +55,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func restart() -> void:
-	if is_restarting:
+	if is_restarting or is_winning:
 		return
 
 	is_restarting = true
@@ -69,8 +71,29 @@ func restart() -> void:
 	get_tree().reload_current_scene()
 
 
+func complete() -> void:
+	if is_restarting or is_winning:
+		return
+
+	is_winning = true
+
+	player.set_physics_process(false)
+
+	var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.set_parallel()
+
+	tween.tween_property(player.sprite, ^"global_position", level_exit.global_position, 1.2)
+	tween.tween_property(player.sprite, ^"rotation_degrees", 360.0, 1.2)
+	tween.tween_property(player.sprite, ^"modulate:a", 0.0, 0.8)
+	tween.tween_property(player.sprite, ^"scale", Vector2.ZERO, 1.2)
+
+	await get_tree().create_timer(0.2).timeout
+
+	Transition.fade_in()
+
+
 func start_teleporting() -> void:
-	if not Globals.can_use_teleport():
+	if not Globals.can_use_teleport() or is_winning:
 		return
 
 	Globals.use_teleport()
@@ -116,3 +139,7 @@ func _load_phase_tiles() -> void:
 
 func _on_death_bounds_body_entered(_body: Node2D) -> void:
 	restart()
+
+
+func _on_player_level_completed() -> void:
+	complete()
