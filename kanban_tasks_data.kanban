@@ -32,6 +32,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"73dd0ae3-1ec6-4ca5-aad6-abc8d4c5a540",
 				"c37bebd0-478d-4c1d-be38-c1a8223030aa",
 				"a38bfbc8-f896-4136-ba26-e1d40a2532e9",
 				"97a205ef-d9c8-41fb-936e-a4827a998755",
@@ -292,6 +293,13 @@
 		{
 			"uuid": "97a205ef-d9c8-41fb-936e-a4827a998755",
 			"title": "Add level win animation",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "73dd0ae3-1ec6-4ca5-aad6-abc8d4c5a540",
+			"title": "Finish title screen",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

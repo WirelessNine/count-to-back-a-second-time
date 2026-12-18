@@ -1,7 +1,51 @@
 [gd_scene format=3 uid="uid://ca3xuoj3xnkkb"]
 
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_eb34j"]
+[ext_resource type="Script" uid="uid://dxt7ajf1yrl6n" path="res://scenes/ui/title_screen.gd" id="2_a4ium"]
 [ext_resource type="Texture2D" uid="uid://bq1mt3buykuvo" path="res://assets/spritesheets/title.png" id="2_aqpy5"]
+[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/ui/default_theme.png" id="3_w8uqo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqpy5"]
+atlas = ExtResource("3_w8uqo")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="Animation" id="Animation_r23qo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Title:offset_transform_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 25)]
+}
+
+[sub_resource type="Animation" id="Animation_a4ium"]
+resource_name = "loop"
+length = 3.0000000000000004
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Title:offset_transform_position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 25), Vector2(0, 20), Vector2(0, 25), Vector2(0, 20)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r23qo"]
+_data = {
+&"RESET": SubResource("Animation_r23qo"),
+&"loop": SubResource("Animation_a4ium")
+}
 
 [node name="TitleScreen" type="MarginContainer" unique_id=1790605760]
 anchors_preset = 15
@@ -10,74 +54,109 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_eb34j")
+script = ExtResource("2_a4ium")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=18466109]
+z_index = -1
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_aqpy5")
+stretch_mode = 1
 
 [node name="Title" type="TextureRect" parent="." unique_id=329157058]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, 25)
+mouse_filter = 2
 texture = ExtResource("2_aqpy5")
 stretch_mode = 2
 
-[node name="LevelsGrid" type="GridContainer" parent="." unique_id=1619520374]
+[node name="LevelsVBox" type="VBoxContainer" parent="." unique_id=1703139945]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+offset_transform_enabled = true
+
+[node name="Label" type="Label" parent="LevelsVBox" unique_id=1184733699]
+layout_mode = 2
+text = "Levels"
+horizontal_alignment = 1
+
+[node name="LevelsGrid" type="GridContainer" parent="LevelsVBox" unique_id=1619520374]
+layout_mode = 2
+offset_transform_enabled = true
 columns = 4
 
-[node name="Button" type="Button" parent="LevelsGrid" unique_id=1050762775]
+[node name="Button" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1050762775]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "1"
 icon_alignment = 1
 
-[node name="Button2" type="Button" parent="LevelsGrid" unique_id=1065439671]
+[node name="Button2" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1065439671]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "2"
 icon_alignment = 1
 
-[node name="Button3" type="Button" parent="LevelsGrid" unique_id=926334512]
+[node name="Button3" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=926334512]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "3"
 icon_alignment = 1
 
-[node name="Button4" type="Button" parent="LevelsGrid" unique_id=375684648]
+[node name="Button4" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=375684648]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "4"
 icon_alignment = 1
 
-[node name="Button5" type="Button" parent="LevelsGrid" unique_id=1312628981]
+[node name="Button5" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1312628981]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "5"
 icon_alignment = 1
 
-[node name="Button6" type="Button" parent="LevelsGrid" unique_id=604967474]
+[node name="Button6" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=604967474]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "6"
 icon_alignment = 1
 
-[node name="Button7" type="Button" parent="LevelsGrid" unique_id=1411245973]
+[node name="Button7" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1411245973]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "7"
 icon_alignment = 1
 
-[node name="Button8" type="Button" parent="LevelsGrid" unique_id=1542209706]
+[node name="Button8" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1542209706]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "8"
 icon_alignment = 1
+
+[node name="Prompt" type="Label" parent="." unique_id=557628830]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -70)
+text = "Press anything to Start"
+
+[node name="TitlePlayer" type="AnimationPlayer" parent="." unique_id=321764905]
+libraries/ = SubResource("AnimationLibrary_r23qo")
+autoplay = &"loop"
+speed_scale = 0.6
