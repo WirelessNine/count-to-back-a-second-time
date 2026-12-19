@@ -7,14 +7,17 @@
 [ext_resource type="PackedScene" uid="uid://chwkux7cf34ea" path="res://scenes/characters/player.tscn" id="5_dkd5g"]
 [ext_resource type="PackedScene" uid="uid://cg5fwr4omjj0h" path="res://scenes/components/teleport_point.tscn" id="6_iaq7h"]
 [ext_resource type="PackedScene" uid="uid://b7pm58v2aix20" path="res://scenes/obstacles/level_exit.tscn" id="7_iaubp"]
+[ext_resource type="PackedScene" uid="uid://by2tctxofuxaa" path="res://scenes/obstacles/star.tscn" id="8_hvqp8"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://scenes/ui/interface_layer.tscn" id="8_xunku"]
 
-[node name="Level02" type="Node2D" unique_id=791078261 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "level_exit")]
+[node name="Level03" type="Node2D" unique_id=791078261 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "star", "level_exit")]
 script = ExtResource("1_jgt0v")
 tiles_layer = NodePath("Tiles")
 player = NodePath("Components/Player")
 tp_point_visual = NodePath("Components/TeleportPoint")
+star = NodePath("Components/Star")
 level_exit = NodePath("Components/LevelExit")
+id = 2
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 
 [node name="Tiles" type="TileMapLayer" parent="." unique_id=443185825]
@@ -53,5 +56,8 @@ position = Vector2(32, -22)
 
 [node name="LevelExit" parent="Components" unique_id=200098261 instance=ExtResource("7_iaubp")]
 position = Vector2(-31, 48)
+
+[node name="Star" parent="Components" unique_id=866362373 instance=ExtResource("8_hvqp8")]
+position = Vector2(-136, 35)
 
 [node name="InterfaceLayer" parent="." unique_id=1322947695 instance=ExtResource("8_xunku")]

@@ -9,6 +9,7 @@ extends Node2D
 @export var level_exit: Area2D
 
 @export_group("Level")
+@export var id: int = 0
 @export var teleport_time: float = 5.0
 @export var teleport_uses: int = 3
 
@@ -67,7 +68,7 @@ func complete() -> void:
 
 	player.set_physics_process(false)
 
-	var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	var tween: Tween = create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	tween.set_parallel()
 
 	tween.tween_property(player.sprite, ^"global_position", level_exit.global_position, 1.2)
@@ -75,7 +76,12 @@ func complete() -> void:
 	tween.tween_property(player.sprite, ^"modulate:a", 0.0, 0.8)
 	tween.tween_property(player.sprite, ^"scale", Vector2.ZERO, 1.2)
 
-	await get_tree().create_timer(0.2).timeout
+	if star.is_collected:
+		Globals.set_level_status(id, Globals.CompletionStatus.STAR)
+	else:
+		Globals.set_level_status(id, Globals.CompletionStatus.COMPLETED)
+
+	await get_tree().create_timer(0.4).timeout
 
 	Transition.fade_in()
 

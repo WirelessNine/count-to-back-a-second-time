@@ -16,6 +16,8 @@ const LEVELS: Array[PackedScene] = [
 	preload("uid://cctlrqbfeo65u"),
 ]
 
+var level_statuses: Dictionary[int, CompletionStatus]
+
 var teleport_timer: Timer
 var teleport_uses: int = 0
 
@@ -25,6 +27,7 @@ var has_title_screen_started: bool = false
 
 func _ready() -> void:
 	_create_timer()
+	_populate_level_statuses()
 
 
 func start_timer(wait_time: float) -> void:
@@ -57,9 +60,18 @@ func get_level(id: int) -> PackedScene:
 	return LEVELS[id]
 
 
+func set_level_status(id: int, status: CompletionStatus) -> void:
+	level_statuses[id] = status
+
+
 func _create_timer() -> void:
 	teleport_timer = Timer.new()
 	teleport_timer.one_shot = true
 	teleport_timer.process_callback = Timer.TIMER_PROCESS_PHYSICS
 
 	add_child(teleport_timer)
+
+
+func _populate_level_statuses() -> void:
+	for x: int in LEVELS.size():
+		level_statuses[x] = CompletionStatus.UNCOMPLETED

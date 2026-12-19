@@ -22,6 +22,7 @@ func _ready() -> void:
 		levels_v_box.show()
 
 	_connect_button_signals()
+	update_buttons_visuals()
 
 	Transition.fade_out()
 
@@ -67,6 +68,24 @@ func start_level(scene: PackedScene) -> void:
 	await Transition.transition_finished
 
 	get_tree().change_scene_to_packed(scene)
+
+
+func update_buttons_visuals() -> void:
+	for x: Button in level_buttons:
+		var idx: int = x.get_index()
+
+		if not idx in Globals.level_statuses:
+			continue
+
+		var status: Globals.CompletionStatus = Globals.level_statuses[idx]
+
+		match status:
+			Globals.CompletionStatus.UNCOMPLETED:
+				x.theme_type_variation = &""
+			Globals.CompletionStatus.COMPLETED:
+				x.theme_type_variation = &"button_completed"
+			Globals.CompletionStatus.STAR:
+				x.theme_type_variation = &"button_star"
 
 
 func _connect_button_signals() -> void:
