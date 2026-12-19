@@ -43,6 +43,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"reset"):
 		restart()
 
+	if event.is_action_pressed(&"back"):
+		go_to_title()
+
 	get_viewport().set_input_as_handled()
 
 
@@ -88,6 +91,22 @@ func complete() -> void:
 		Globals.set_level_status(id, Globals.CompletionStatus.COMPLETED)
 
 	await get_tree().create_timer(0.4).timeout
+
+	Transition.fade_in()
+
+	await Transition.transition_finished
+
+	get_tree().change_scene_to_packed(load("uid://ca3xuoj3xnkkb"))
+
+
+func go_to_title() -> void:
+	if is_restarting or is_winning:
+		return
+
+	is_restarting = true
+
+	player.set_physics_process(false)
+	Globals.stop_timer()
 
 	Transition.fade_in()
 
