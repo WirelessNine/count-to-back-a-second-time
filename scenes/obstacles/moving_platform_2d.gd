@@ -8,8 +8,7 @@ enum DefaultPosition {
 	END,
 }
 
-const TIME: float = 1.2
-const DELAY: float = 1.2
+const DELAY: float = 0.4
 
 ##If [code]true[/code], the platform requires activation by an external source to start moving.
 @export var require_activation: bool = false
@@ -17,6 +16,7 @@ const DELAY: float = 1.2
 ##[note]: [member require_activation] needs to be [code]true[/code].
 @export var activate_once: bool = true
 
+@export_range(0.1, 5.0, 0.1) var speed: float = 1.2
 ##The default position when the platform loads.
 @export var default_position: DefaultPosition = DefaultPosition.START
 ##The start position of the platform.
@@ -77,6 +77,8 @@ func _draw() -> void:
 	var sprite_texture: Texture2D = sprite.sprite_frames.get_frame_texture(&"on", 0)
 	var half_size: Vector2 = sprite_texture.get_size() / 2.0
 
+	half_size.y += 4.0
+
 	draw_texture(sprite_texture, Vector2(start_position) - half_size, Color(0.0, 1.0, 0.1, 0.502))
 	draw_texture(sprite_texture, Vector2(end_position) - half_size, Color(1.0, 0.0, 0.0, 0.502))
 
@@ -120,7 +122,7 @@ func _play_move_tween() -> void:
 	move_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	move_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 
-	move_tween.tween_property(self, ^"position", get_target_position(), TIME)
+	move_tween.tween_property(self, ^"position", get_target_position(), speed)
 	move_tween.tween_callback(flip_next_position)
 
 	if not require_activation or activate_once:

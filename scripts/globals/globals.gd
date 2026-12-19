@@ -26,6 +26,8 @@ var has_title_screen_started: bool = false
 
 
 func _ready() -> void:
+	RenderingServer.set_default_clear_color(Color("141b27"))
+
 	_create_timer()
 	_populate_level_statuses()
 

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bamdyx8ye4byp"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyxjt"]
+
+[node name="DeathBounds" type="Area2D" unique_id=316261837]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1616827104]
+shape = SubResource("WorldBoundaryShape2D_tyxjt")

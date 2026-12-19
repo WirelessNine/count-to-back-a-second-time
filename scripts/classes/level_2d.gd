@@ -7,6 +7,7 @@ extends Node2D
 @export var tp_point_visual: Sprite2D
 @export var star: Area2D
 @export var level_exit: Area2D
+@export var death_bounds: Area2D
 
 @export_group("Level")
 @export var id: int = 0
@@ -26,6 +27,9 @@ func _ready() -> void:
 
 	player.hazard_entered.connect(restart)
 	level_exit.player_exited.connect(_on_player_level_completed)
+	if death_bounds:
+		death_bounds.body_entered.connect(_on_death_bounds_body_entered.unbind(1))
+
 	Globals.teleport_timer.timeout.connect(restart)
 
 
@@ -50,6 +54,7 @@ func restart() -> void:
 
 	player.kill()
 	shake_camera(10.0)
+	Globals.stop_timer()
 
 	await get_tree().create_timer(0.5).timeout
 
@@ -67,6 +72,7 @@ func complete() -> void:
 	is_winning = true
 
 	player.set_physics_process(false)
+	Globals.stop_timer()
 
 	var tween: Tween = create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	tween.set_parallel()
@@ -126,7 +132,7 @@ func shake_camera(amount: float) -> void:
 	camera.shake_strength = amount
 
 
-func _on_death_bounds_body_entered(_body: Node2D) -> void:
+func _on_death_bounds_body_entered() -> void:
 	restart()
 
 

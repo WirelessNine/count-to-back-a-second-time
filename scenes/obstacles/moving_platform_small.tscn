@@ -13,11 +13,12 @@ metadata/_edit_group_ = true
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1743084973]
 unique_name_in_owner = true
+position = Vector2(0, -4)
 sprite_frames = ExtResource("2_n6gqq")
 animation = &"off"
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1225370671]
-position = Vector2(0, -1.5)
+position = Vector2(0, -5.5)
 shape = SubResource("RectangleShape2D_mlgjn")
 one_way_collision = true
 debug_color = Color(0, 0.5950001, 0.7, 0)

@@ -41,9 +41,6 @@ func _ready() -> void:
 
 	reset_smoothing.call_deferred()
 
-	if not (follow_x or follow_y):
-		set_physics_process(false)
-
 
 func _physics_process(delta: float) -> void:
 	if follow_x:
