@@ -87,6 +87,7 @@ text = "Levels"
 horizontal_alignment = 1
 
 [node name="LevelsGrid" type="GridContainer" parent="LevelsVBox" unique_id=1619520374]
+unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
 columns = 4

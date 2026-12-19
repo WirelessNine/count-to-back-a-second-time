@@ -79,6 +79,10 @@ func complete() -> void:
 
 	Transition.fade_in()
 
+	await Transition.transition_finished
+
+	get_tree().change_scene_to_packed(load("uid://ca3xuoj3xnkkb"))
+
 
 func start_teleporting() -> void:
 	if not Globals.can_use_teleport() or is_winning:

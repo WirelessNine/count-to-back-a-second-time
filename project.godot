@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Count To Back: A Second Time"
-run/main_scene="uid://caa3dvbmg7v1a"
+run/main_scene="uid://ca3xuoj3xnkkb"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 

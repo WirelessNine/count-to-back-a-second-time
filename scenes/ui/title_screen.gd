@@ -1,21 +1,34 @@
 extends MarginContainer
 
-var has_started: bool = false
-
 var bobbing_tween: Tween
+
+var is_starting_level: bool = false
+
+var level_buttons: Array[Button]
 
 @onready var title_rect: TextureRect = %Title
 @onready var levels_v_box: VBoxContainer = %LevelsVBox
+@onready var levels_grid: GridContainer = %LevelsGrid
 @onready var prompt_label: Label = %Prompt
 
 
 func _ready() -> void:
-	play_bobbing_tween()
+	level_buttons.assign(levels_grid.get_children())
+
+	if not Globals.has_title_screen_started:
+		play_bobbing_tween()
+	else:
+		prompt_label.hide()
+		levels_v_box.show()
+
+	_connect_button_signals()
+
+	Transition.fade_out()
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and not has_started:
-		has_started = true
+	if event is InputEventKey and not Globals.has_title_screen_started:
+		Globals.has_title_screen_started = true
 		play_start_tween()
 
 
@@ -46,3 +59,21 @@ func play_bobbing_tween() -> void:
 	bobbing_tween.tween_property(prompt_label, property_path, -70.0, 1.2).from(-60.0)
 
 	bobbing_tween.set_loops()
+
+
+func start_level(scene: PackedScene) -> void:
+	Transition.fade_in()
+
+	await Transition.transition_finished
+
+	get_tree().change_scene_to_packed(scene)
+
+
+func _connect_button_signals() -> void:
+	for x: Button in level_buttons:
+		var idx: int = x.get_index()
+
+		if idx > Globals.LEVELS.size() - 1:
+			continue
+
+		x.pressed.connect(start_level.bind(Globals.get_level(idx)))

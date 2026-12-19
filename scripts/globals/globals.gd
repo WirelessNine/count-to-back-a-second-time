@@ -4,8 +4,23 @@ signal teleport_started
 signal teleport_ended
 signal teleport_uses_changed
 
+enum CompletionStatus {
+	UNCOMPLETED,
+	COMPLETED,
+	STAR,
+}
+
+const LEVELS: Array[PackedScene] = [
+	preload("uid://caa3dvbmg7v1a"),
+	preload("uid://bd0okxbjn7f4r"),
+	preload("uid://cctlrqbfeo65u"),
+]
+
 var teleport_timer: Timer
 var teleport_uses: int = 0
+
+##Stores wether the player clicked any key to start in the title screen.
+var has_title_screen_started: bool = false
 
 
 func _ready() -> void:
@@ -36,6 +51,10 @@ func can_use_teleport() -> bool:
 func use_teleport() -> void:
 	teleport_uses -= 1
 	teleport_uses_changed.emit()
+
+
+func get_level(id: int) -> PackedScene:
+	return LEVELS[id]
 
 
 func _create_timer() -> void:
