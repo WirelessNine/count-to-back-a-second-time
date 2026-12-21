@@ -58,6 +58,15 @@ func use_teleport() -> void:
 	teleport_uses_changed.emit()
 
 
+func get_next_level(id: int) -> PackedScene:
+	var next_id: int = id + 1
+
+	if next_id >= LEVELS.size():
+		return load("uid://ca3xuoj3xnkkb")
+
+	return LEVELS[next_id]
+
+
 func get_level(id: int) -> PackedScene:
 	return LEVELS[id]
 

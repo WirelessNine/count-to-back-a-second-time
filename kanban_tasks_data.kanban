@@ -32,6 +32,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"c23e9b43-73fc-400b-96f1-23509d6c64cd",
 				"d8fa9f3e-49a2-44af-af09-6fa6745c3641",
 				"a54bcbde-ded9-40bd-a654-a43238732740",
 				"73dd0ae3-1ec6-4ca5-aad6-abc8d4c5a540",
@@ -316,6 +317,13 @@
 		{
 			"uuid": "d8fa9f3e-49a2-44af-af09-6fa6745c3641",
 			"title": "Update button visual based on completion",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "c23e9b43-73fc-400b-96f1-23509d6c64cd",
+			"title": "Make completion go to next level",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

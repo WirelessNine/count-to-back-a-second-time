@@ -96,7 +96,7 @@ func complete() -> void:
 
 	await Transition.transition_finished
 
-	get_tree().change_scene_to_packed(load("uid://ca3xuoj3xnkkb"))
+	get_tree().change_scene_to_packed(Globals.get_next_level(id))
 
 
 func go_to_title() -> void:
