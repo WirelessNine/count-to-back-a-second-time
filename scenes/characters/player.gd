@@ -196,3 +196,7 @@ func _on_coyote_timer_timeout() -> void:
 
 func _on_hurt_box_body_entered(_body: Node2D) -> void:
 	hazard_entered.emit()
+
+
+func _on_hurt_box_area_entered(_area: Area2D) -> void:
+	hazard_entered.emit()

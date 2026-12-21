@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://clw3cs6olgux"]
+
+[ext_resource type="SpriteFrames" uid="uid://df33dgvgfv3c2" path="res://resources/sprite_frames/turret.tres" id="1_f7n17"]
+[ext_resource type="Script" uid="uid://dcp10jeddrm4p" path="res://scenes/obstacles/turret_2d.gd" id="2_rtiat"]
+
+[node name="Turret" type="AnimatedSprite2D" unique_id=995666214]
+sprite_frames = ExtResource("1_f7n17")
+autoplay = "default"
+frame_progress = 1.0
+script = ExtResource("2_rtiat")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=458979123]
+unique_name_in_owner = true
+process_callback = 0
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

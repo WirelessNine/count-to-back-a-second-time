@@ -12,7 +12,6 @@
 			"title": "Todo",
 			"tasks": [
 				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
-				"28bd6529-6b48-4b9a-8a3e-d6cb7c45c88e",
 				"951ab16a-3423-4346-aa43-835f8e3a9090",
 				"ccdbdadb-59a6-4d7e-a0d1-40f2024f64aa",
 				"6ad48133-1003-47ac-abea-e5720ce1c54f",
@@ -23,12 +22,15 @@
 		{
 			"uuid": "515098f2-c34b-466a-b1a3-9b6644581e28",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"00aa3e79-475c-4273-abf2-b6a30fc63a7d"
+			]
 		},
 		{
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"28bd6529-6b48-4b9a-8a3e-d6cb7c45c88e",
 				"8a60adbf-eacb-4fb6-8185-b70e8f20cf08",
 				"c23e9b43-73fc-400b-96f1-23509d6c64cd",
 				"d8fa9f3e-49a2-44af-af09-6fa6745c3641",
@@ -308,6 +310,13 @@
 		{
 			"uuid": "c23e9b43-73fc-400b-96f1-23509d6c64cd",
 			"title": "Make completion go to next level",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "00aa3e79-475c-4273-abf2-b6a30fc63a7d",
+			"title": "Add Turret juice",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
