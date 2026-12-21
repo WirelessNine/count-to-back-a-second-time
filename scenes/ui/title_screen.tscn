@@ -91,6 +91,8 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
 columns = 4
 
 [node name="LevelButton" parent="LevelsVBox/LevelsGrid" unique_id=878961139 instance=ExtResource("5_r23qo")]
