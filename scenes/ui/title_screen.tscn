@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dxt7ajf1yrl6n" path="res://scenes/ui/title_screen.gd" id="2_a4ium"]
 [ext_resource type="Texture2D" uid="uid://bq1mt3buykuvo" path="res://assets/spritesheets/title.png" id="2_aqpy5"]
 [ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/ui/default_theme.png" id="3_w8uqo"]
+[ext_resource type="PackedScene" uid="uid://dw4dfjtu24v60" path="res://scenes/ui/level_button.tscn" id="5_r23qo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aqpy5"]
 atlas = ExtResource("3_w8uqo")
@@ -92,66 +93,14 @@ layout_mode = 2
 offset_transform_enabled = true
 columns = 4
 
-[node name="Button" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1050762775]
-custom_minimum_size = Vector2(36, 36)
+[node name="LevelButton" parent="LevelsVBox/LevelsGrid" unique_id=878961139 instance=ExtResource("5_r23qo")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "1"
-icon_alignment = 1
 
-[node name="Button2" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1065439671]
-custom_minimum_size = Vector2(36, 36)
+[node name="LevelButton2" parent="LevelsVBox/LevelsGrid" unique_id=392071267 instance=ExtResource("5_r23qo")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "2"
-icon_alignment = 1
 
-[node name="Button3" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=926334512]
-custom_minimum_size = Vector2(36, 36)
+[node name="LevelButton3" parent="LevelsVBox/LevelsGrid" unique_id=1080053178 instance=ExtResource("5_r23qo")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "3"
-icon_alignment = 1
-
-[node name="Button4" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=375684648]
-visible = false
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "4"
-icon_alignment = 1
-
-[node name="Button5" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1312628981]
-visible = false
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "5"
-icon_alignment = 1
-
-[node name="Button6" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=604967474]
-visible = false
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "6"
-icon_alignment = 1
-
-[node name="Button7" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1411245973]
-visible = false
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "7"
-icon_alignment = 1
-
-[node name="Button8" type="Button" parent="LevelsVBox/LevelsGrid" unique_id=1542209706]
-visible = false
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "8"
-icon_alignment = 1
 
 [node name="Prompt" type="Label" parent="." unique_id=557628830]
 unique_name_in_owner = true

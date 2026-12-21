@@ -24,6 +24,7 @@ func _ready() -> void:
 	_connect_button_signals()
 	update_buttons_visuals()
 
+	Globals.stop_level_time()
 	Transition.fade_out()
 
 
@@ -76,6 +77,9 @@ func update_buttons_visuals() -> void:
 
 		if not idx in Globals.level_statuses:
 			continue
+
+		x.set_id(idx + 1)
+		x.set_time(Globals.level_times[idx])
 
 		var status: Globals.CompletionStatus = Globals.level_statuses[idx]
 

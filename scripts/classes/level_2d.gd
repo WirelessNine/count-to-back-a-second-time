@@ -24,6 +24,7 @@ var is_restarting: bool = false
 func _ready() -> void:
 	Transition.fade_out()
 	Globals.set_teleport_uses(teleport_uses)
+	Globals.restart_level_time()
 
 	player.hazard_entered.connect(restart)
 	level_exit.player_exited.connect(_on_player_level_completed)
@@ -58,6 +59,7 @@ func restart() -> void:
 	player.kill()
 	shake_camera(10.0)
 	Globals.stop_timer()
+	Globals.stop_level_time()
 
 	await get_tree().create_timer(0.5).timeout
 
@@ -76,6 +78,7 @@ func complete() -> void:
 
 	player.set_physics_process(false)
 	Globals.stop_timer()
+	Globals.stop_level_time()
 
 	var tween: Tween = create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 	tween.set_parallel()
@@ -89,6 +92,8 @@ func complete() -> void:
 		Globals.set_level_status(id, Globals.CompletionStatus.STAR)
 	else:
 		Globals.set_level_status(id, Globals.CompletionStatus.COMPLETED)
+
+	Globals.set_level_time(id)
 
 	await get_tree().create_timer(0.4).timeout
 
@@ -107,6 +112,7 @@ func go_to_title() -> void:
 
 	player.set_physics_process(false)
 	Globals.stop_timer()
+	Globals.stop_level_time()
 
 	Transition.fade_in()
 

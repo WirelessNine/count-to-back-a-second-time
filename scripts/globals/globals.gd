@@ -17,9 +17,12 @@ const LEVELS: Array[PackedScene] = [
 ]
 
 var level_statuses: Dictionary[int, CompletionStatus]
+var level_times: Dictionary[int, float]
 
 var teleport_timer: Timer
 var teleport_uses: int = 0
+
+var current_level_time: float = 0.0
 
 ##Stores wether the player clicked any key to start in the title screen.
 var has_title_screen_started: bool = false
@@ -28,8 +31,14 @@ var has_title_screen_started: bool = false
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("141b27"))
 
+	set_physics_process(false)
+
 	_create_timer()
-	_populate_level_statuses()
+	_populate_level_dictionaries()
+
+
+func _physics_process(delta: float) -> void:
+	current_level_time += delta
 
 
 func start_timer(wait_time: float) -> void:
@@ -75,6 +84,22 @@ func set_level_status(id: int, status: CompletionStatus) -> void:
 	level_statuses[id] = status
 
 
+func restart_level_time() -> void:
+	current_level_time = 0.0
+	set_physics_process(true)
+
+
+func stop_level_time() -> void:
+	set_physics_process(false)
+
+
+func set_level_time(id: int) -> void:
+	if level_times[id] < 0.1:
+		level_times[id] = current_level_time
+	else:
+		level_times[id] = minf(level_times[id], current_level_time)
+
+
 func _create_timer() -> void:
 	teleport_timer = Timer.new()
 	teleport_timer.one_shot = true
@@ -83,6 +108,7 @@ func _create_timer() -> void:
 	add_child(teleport_timer)
 
 
-func _populate_level_statuses() -> void:
+func _populate_level_dictionaries() -> void:
 	for x: int in LEVELS.size():
 		level_statuses[x] = CompletionStatus.UNCOMPLETED
+		level_times[x] = 0.0

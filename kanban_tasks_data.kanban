@@ -11,13 +11,10 @@
 			"uuid": "637dac13-ee77-4ca1-83a9-bcf4ef3b2073",
 			"title": "Todo",
 			"tasks": [
-				"11c233ff-62e4-4542-b71f-a6682f37348b",
 				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
 				"28bd6529-6b48-4b9a-8a3e-d6cb7c45c88e",
 				"951ab16a-3423-4346-aa43-835f8e3a9090",
-				"8c0eb233-8811-4d1a-ba57-d5a80e045753",
 				"ccdbdadb-59a6-4d7e-a0d1-40f2024f64aa",
-				"8a60adbf-eacb-4fb6-8185-b70e8f20cf08",
 				"6ad48133-1003-47ac-abea-e5720ce1c54f",
 				"5aebafbb-d178-4ffc-af40-e802630d6180",
 				"62793c91-a2bf-48b5-8267-83e16945e192"
@@ -32,6 +29,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"8a60adbf-eacb-4fb6-8185-b70e8f20cf08",
 				"c23e9b43-73fc-400b-96f1-23509d6c64cd",
 				"d8fa9f3e-49a2-44af-af09-6fa6745c3641",
 				"a54bcbde-ded9-40bd-a654-a43238732740",
@@ -121,13 +119,6 @@
 		{
 			"uuid": "4901ab66-3170-4d9c-afec-2776d902eb8a",
 			"title": "Add ice tiles",
-			"description": "",
-			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
-			"steps": []
-		},
-		{
-			"uuid": "11c233ff-62e4-4542-b71f-a6682f37348b",
-			"title": "Add the win teleporter",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
@@ -233,13 +224,6 @@
 		{
 			"uuid": "951ab16a-3423-4346-aa43-835f8e3a9090",
 			"title": "Add force field",
-			"description": "",
-			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
-			"steps": []
-		},
-		{
-			"uuid": "8c0eb233-8811-4d1a-ba57-d5a80e045753",
-			"title": "Add level entering and exiting",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
