@@ -4,13 +4,16 @@ const BULLET: PackedScene = preload("uid://bjslywvehvt0y")
 
 @onready var shoot_timer: Timer = %ShootTimer
 
+@export_range(0.0, 5.0, 0.1) var initial_delay: float = 0.0
 @export_range(0.1, 5.0, 0.1) var shoot_time: float = 1.5
 @export_range(100.0, 500.0, 1.0) var bullet_speed: float = 150.0
 
 
 func _ready() -> void:
-	shoot.call_deferred()
+	if initial_delay > 0.0:
+		await get_tree().create_timer(initial_delay).timeout
 
+	shoot.call_deferred()
 	shoot_timer.start(shoot_time)
 
 

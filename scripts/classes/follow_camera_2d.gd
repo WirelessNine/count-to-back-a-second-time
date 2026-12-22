@@ -34,20 +34,20 @@ func _init() -> void:
 
 func _ready() -> void:
 	if follow_x:
-		position.x = player.position.x
+		global_position.x = player.global_position.x
 
 	if follow_y:
-		position.y = player.position.y
+		global_position.y = player.global_position.y
 
 	reset_smoothing.call_deferred()
 
 
 func _physics_process(delta: float) -> void:
 	if follow_x:
-		position.x = player.position.x
+		global_position.x = player.global_position.x
 
 	if follow_y:
-		position.y = player.position.y
+		global_position.y = player.global_position.y
 
 	if shake_strength > 0.0:
 		shake_strength = lerpf(shake_strength, 0.0, SHAKE_FADE * delta)

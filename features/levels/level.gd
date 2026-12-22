@@ -22,7 +22,7 @@ var is_restarting: bool = false
 
 
 func _ready() -> void:
-	if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+	if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and not OS.is_debug_build():
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 	Transition.fade_out()
