@@ -22,6 +22,9 @@ var is_restarting: bool = false
 
 
 func _ready() -> void:
+	if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
 	Transition.fade_out()
 	Globals.set_teleport_uses(teleport_uses)
 	Globals.restart_level_time()

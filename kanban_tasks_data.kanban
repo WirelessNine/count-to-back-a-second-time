@@ -30,6 +30,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"8ac8b09d-edae-4ba5-a8c2-82a8121e74ec",
 				"28bd6529-6b48-4b9a-8a3e-d6cb7c45c88e",
 				"8a60adbf-eacb-4fb6-8185-b70e8f20cf08",
 				"c23e9b43-73fc-400b-96f1-23509d6c64cd",
@@ -317,6 +318,13 @@
 		{
 			"uuid": "00aa3e79-475c-4273-abf2-b6a30fc63a7d",
 			"title": "Add Turret juice",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "8ac8b09d-edae-4ba5-a8c2-82a8121e74ec",
+			"title": "Hide mouse cursor during gameplay",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

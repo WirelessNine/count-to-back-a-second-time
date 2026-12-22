@@ -13,6 +13,7 @@ var level_buttons: Array[Button]
 
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	level_buttons.assign(levels_grid.get_children())
 
 	if not Globals.has_title_screen_started:
