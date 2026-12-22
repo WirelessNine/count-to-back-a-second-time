@@ -335,6 +335,13 @@
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
+		},
+		{
+			"uuid": "62148629-db3f-4584-898b-137a48ed7307",
+			"title": "Add particle collisions",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
 		}
 	],
 	"layout": {

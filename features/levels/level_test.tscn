@@ -10,17 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://by2tctxofuxaa" path="res://features/level_components/star/star.tscn" id="8_wkjpb"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://features/interface/hud/interface_layer.tscn" id="9_43nb7"]
 [ext_resource type="PackedScene" uid="uid://clw3cs6olgux" path="res://features/obstacles/turret/turret.tscn" id="10_jmq3h"]
-
-[sub_resource type="Environment" id="Environment_wp6fy"]
-background_mode = 3
-glow_enabled = true
-glow_intensity = 2.0
-glow_bloom = 0.1
-glow_hdr_threshold = 1.1
-glow_hdr_scale = 0.0
-glow_hdr_luminance_cap = 1.0
-adjustment_contrast = 0.775
-adjustment_saturation = 1.24
+[ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="11_pswu7"]
 
 [node name="LevelTest" type="Node2D" unique_id=1599809536 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "star", "level_exit")]
 script = ExtResource("1_wp6fy")
@@ -84,5 +74,4 @@ metadata/_edit_group_ = true
 
 [node name="InterfaceLayer" parent="." unique_id=1322947695 instance=ExtResource("9_43nb7")]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=927638768]
-environment = SubResource("Environment_wp6fy")
+[node name="Bloom" parent="." unique_id=188279457 instance=ExtResource("11_pswu7")]

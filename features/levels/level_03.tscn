@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://features/interface/hud/interface_layer.tscn" id="8_xunku"]
 [ext_resource type="PackedScene" uid="uid://bamdyx8ye4byp" path="res://features/level_components/death_bounds/death_bounds.tscn" id="10_foqc1"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="12_dkd5g"]
+[ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="13_2hnjk"]
 
 [node name="Level03" type="Node2D" unique_id=791078261 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "star", "level_exit", "death_bounds")]
 script = ExtResource("1_jgt0v")
@@ -119,3 +120,5 @@ theme = ExtResource("12_dkd5g")
 text = "Try teleporting while
 on a platform."
 horizontal_alignment = 1
+
+[node name="Bloom" parent="." unique_id=188279457 instance=ExtResource("13_2hnjk")]

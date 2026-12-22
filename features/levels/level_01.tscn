@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://by2tctxofuxaa" path="res://features/level_components/star/star.tscn" id="8_kfebt"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://features/interface/hud/interface_layer.tscn" id="11_ijn0p"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_jmes4"]
+[ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="11_txf6p"]
 
 [node name="Level01" type="Node2D" unique_id=1599809536 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "star", "level_exit")]
 script = ExtResource("1_2djvx")
@@ -75,3 +76,5 @@ theme = ExtResource("11_jmes4")
 text = "Welcome Back!
 Press E/Enter to Phase"
 horizontal_alignment = 1
+
+[node name="Bloom" parent="." unique_id=188279457 instance=ExtResource("11_txf6p")]
