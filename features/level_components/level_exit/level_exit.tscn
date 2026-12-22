@@ -186,6 +186,7 @@ autoplay = "default"
 frame_progress = 0.8252889
 
 [node name="Particles" type="GPUParticles2D" parent="." unique_id=1898065169]
+modulate = Color(1.1291975, 1.1291975, 1.1291975, 1)
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_n2wai")
 position = Vector2(0, -3)

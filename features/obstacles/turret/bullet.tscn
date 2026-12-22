@@ -53,6 +53,7 @@ animations = [{
 radius = 5.0
 
 [node name="Bullet" type="Area2D" unique_id=500504921]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 collision_layer = 4
 script = ExtResource("1_if6ix")
 

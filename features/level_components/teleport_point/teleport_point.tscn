@@ -41,6 +41,7 @@ _data = {
 }
 
 [node name="TeleportPoint" type="Sprite2D" unique_id=1100594014]
+modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 z_index = -1
 texture = ExtResource("1_5w2g1")
 script = ExtResource("2_7742o")
