@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bcwn8jfhqxji5"]
+
+[ext_resource type="Shader" uid="uid://kargk7jw3slw" path="res://resources/materials/color_replace.gdshader" id="1_ou8sp"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ou8sp")

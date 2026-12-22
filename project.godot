@@ -38,8 +38,8 @@ enabled=PackedStringArray("res://addons/GDQuest_GDScript_formatter/plugin.cfg", 
 folder_colors={
 "res://addons/": "red",
 "res://assets/": "yellow",
-"res://resources/": "green",
-"res://scenes/": "blue",
+"res://features/": "green",
+"res://resources/": "teal",
 "res://scripts/": "pink"
 }
 
