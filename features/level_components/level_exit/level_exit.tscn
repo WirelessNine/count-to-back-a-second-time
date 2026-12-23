@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://jwm712xgyx6m" path="res://assets/spritesheets/light/exit_light.png" id="2_fnjcq"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="2_xx105"]
 [ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/exit_particles.png" id="3_srmsi"]
-[ext_resource type="Material" uid="uid://brq0o0ldbtlp" path="res://features/level_components/level_exit/level_exit_particles.tres" id="4_gcysd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_srmsi"]
 atlas = ExtResource("2_xx105")
@@ -47,6 +46,10 @@ particles_animation = true
 particles_anim_h_frames = 3
 particles_anim_v_frames = 1
 particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_n2wai"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7532468, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -7.35393, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_srmsi"]
 size = Vector2(20, 28)
@@ -185,7 +188,7 @@ sprite_frames = SubResource("SpriteFrames_8enrs")
 autoplay = "default"
 frame_progress = 0.8252889
 
-[node name="Particles" type="GPUParticles2D" parent="." unique_id=1898065169]
+[node name="Particles" type="CPUParticles2D" parent="." unique_id=704364294]
 modulate = Color(1.1291975, 1.1291975, 1.1291975, 1)
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_n2wai")
@@ -194,9 +197,21 @@ amount = 16
 texture = ExtResource("3_srmsi")
 lifetime = 2.0
 preprocess = 1.0
-fixed_fps = 12
 local_coords = true
-process_material = ExtResource("4_gcysd")
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(9, 0)
+direction = Vector2(0, -1)
+gravity = Vector2(0, -9.8)
+initial_velocity_max = 5.0
+angular_velocity_min = -30.000015
+angular_velocity_max = 232.49998
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_n2wai")
+color = Color(0.6174453, 1.0189748, 1.0983468, 1)
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+anim_offset_max = 1.0
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1918838561]
 position = Vector2(0, -14)

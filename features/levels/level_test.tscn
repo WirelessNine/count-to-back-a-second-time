@@ -19,7 +19,7 @@ player = NodePath("Components/Player")
 tp_point_visual = NodePath("Components/TeleportPoint")
 star = NodePath("Components/Star")
 level_exit = NodePath("Components/LevelExit")
-teleport_time = 10.0
+teleport_time = 15.0
 teleport_uses = 5
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 

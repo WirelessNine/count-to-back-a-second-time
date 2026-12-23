@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://d1ffkxerks3bi" path="res://features/level_components/star/star.gd" id="1_r7q11"]
 [ext_resource type="SpriteFrames" uid="uid://dwr44jn10omso" path="res://features/level_components/star/star.tres" id="2_srm75"]
-[ext_resource type="Material" uid="uid://cayg6wxx5kyv" path="res://features/level_components/star/star_particles.tres" id="3_srm75"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i7l3i"]
 radius = 7.0
+
+[sub_resource type="Curve" id="Curve_t2qd2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5519481, 0.764045), -0.72562504, -0.72562504, 0, 0, Vector2(0.987013, 0.022471905), -4.573033, 0.0, 0, 0]
+point_count = 3
 
 [node name="Star" type="Area2D" unique_id=866362373]
 modulate = Color(1.1996135, 1.1996135, 1.1996135, 1)
@@ -23,7 +26,18 @@ autoplay = "float"
 shape = SubResource("CircleShape2D_i7l3i")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="Particles" type="GPUParticles2D" parent="." unique_id=823270158]
+[node name="Particles" type="CPUParticles2D" parent="." unique_id=445535123]
 unique_name_in_owner = true
 modulate = Color(0.9124393, 0.9124393, 0.9124393, 1)
-process_material = ExtResource("3_srm75")
+draw_order = 1
+emission_shape = 3
+emission_rect_extents = Vector2(8, 8)
+gravity = Vector2(0, -9.8)
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+scale_amount_min = 0.79999995
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_t2qd2")
+color = Color(0.7411765, 0.93333334, 0.96862745, 1)
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977

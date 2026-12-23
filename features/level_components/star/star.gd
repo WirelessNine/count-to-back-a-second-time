@@ -5,7 +5,7 @@ signal collected
 var is_collected: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
-@onready var particles: GPUParticles2D = %Particles
+@onready var particles: CPUParticles2D = %Particles
 
 
 func _ready() -> void:

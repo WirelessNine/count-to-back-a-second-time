@@ -5,8 +5,8 @@ var direction := Vector2.ZERO
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var collision_shape: CollisionShape2D = %CollisionShape
-@onready var ambient_particles: GPUParticles2D = %AmbientParticles
-@onready var explosion_particles: GPUParticles2D = %ExplosionParticles
+@onready var ambient_particles: CPUParticles2D = %AmbientParticles
+@onready var explosion_particles: CPUParticles2D = %ExplosionParticles
 
 
 func _ready() -> void:

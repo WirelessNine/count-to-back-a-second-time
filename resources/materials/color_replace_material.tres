@@ -3,5 +3,6 @@
 [ext_resource type="Shader" uid="uid://kargk7jw3slw" path="res://resources/materials/color_replace.gdshader" id="1_ou8sp"]
 
 [resource]
-render_priority = 0
 shader = ExtResource("1_ou8sp")
+shader_parameter/source_colors = PackedColorArray(0.85490197, 0.88235295, 0.8980392, 1, 0.7019608, 0.7607843, 0.7921569, 1, 0.52156866, 0.6039216, 0.6627451, 1, 0.078431375, 0.105882354, 0.15294118, 1)
+shader_parameter/target_colors = PackedColorArray(0.9490196, 0.8039216, 0.80784315, 1, 0.90588236, 0.627451, 0.7058824, 1, 0.84705883, 0.41568628, 0.62352943, 1, 1, 1, 1, 1)

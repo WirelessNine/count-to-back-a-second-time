@@ -3,8 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="1_0v25f"]
 [ext_resource type="Script" uid="uid://baj84glis4ddp" path="res://features/obstacles/turret/bullet.gd" id="1_if6ix"]
 [ext_resource type="Texture2D" uid="uid://qpsjdcdum1o1" path="res://assets/spritesheets/square_particle.png" id="3_ghquw"]
-[ext_resource type="Material" uid="uid://dikvx8mp3lydf" path="res://features/obstacles/turret/bullet_ambient_particles.tres" id="3_sv1i4"]
-[ext_resource type="Material" uid="uid://dkdhos3c8cc00" path="res://features/obstacles/turret/bullet_explosion_particles.tres" id="5_6x6uv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_if6ix"]
 atlas = ExtResource("1_0v25f")
@@ -52,6 +50,14 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_0v25f"]
 radius = 5.0
 
+[sub_resource type="Curve" id="Curve_hqkbe"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.59740263, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -3.5517454, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_e76mb"]
+_data = [Vector2(0, 0), 0.0, 6.748315, 0, 0, Vector2(0.12987015, 1), 0.0, 0.0, 0, 0, Vector2(0.53246754, 0.6516854), -0.62650144, -0.62650144, 0, 0, Vector2(1, 0), -0.11044702, 0.0, 0, 0]
+point_count = 4
+
 [node name="Bullet" type="Area2D" unique_id=500504921]
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 collision_layer = 4
@@ -69,24 +75,49 @@ unique_name_in_owner = true
 shape = SubResource("CircleShape2D_0v25f")
 debug_color = Color(0, 0.5950001, 0.7, 0)
 
-[node name="AmbientParticles" type="GPUParticles2D" parent="." unique_id=1269543050]
+[node name="AmbientParticles" type="CPUParticles2D" parent="." unique_id=733660500]
 unique_name_in_owner = true
-physics_interpolation_mode = 2
 emitting = false
 amount = 16
 texture = ExtResource("3_ghquw")
 lifetime = 0.2
-process_material = ExtResource("3_sv1i4")
+draw_order = 1
+emission_shape = 1
+emission_sphere_radius = 3.5
+spread = 180.0
+gravity = Vector2(0, 0)
+angular_velocity_min = -150.00002
+angular_velocity_max = 247.49998
+scale_amount_min = 0.59999996
+scale_amount_max = 1.1999999
+scale_amount_curve = SubResource("Curve_hqkbe")
+color = Color(0.7469, 0.93653506, 0.97, 1)
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
 
-[node name="ExplosionParticles" type="GPUParticles2D" parent="." unique_id=482167241]
+[node name="ExplosionParticles" type="CPUParticles2D" parent="." unique_id=173770738]
 unique_name_in_owner = true
-physics_interpolation_mode = 2
 emitting = false
 amount = 16
 texture = ExtResource("3_ghquw")
 lifetime = 0.7
 one_shot = true
 explosiveness = 1.0
-process_material = ExtResource("5_6x6uv")
+draw_order = 1
+emission_shape = 1
+emission_sphere_radius = 3.5
+spread = 180.0
+gravity = Vector2(0, 40)
+initial_velocity_max = 40.0
+angular_velocity_min = -337.5
+angular_velocity_max = 247.49998
+damping_min = 19.271002
+damping_max = 27.603
+scale_amount_min = 0.79999995
+scale_amount_max = 1.5
+scale_amount_curve = SubResource("Curve_e76mb")
+color = Color(0.7469, 0.93653506, 0.97, 1)
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

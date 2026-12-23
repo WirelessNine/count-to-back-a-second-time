@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dxb3o8e88dfoe"]
+
+[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/exit_particles.png" id="1_kafs0"]
+[ext_resource type="Material" uid="uid://dy75icbob0wjb" path="res://features/player/phase_particles.tres" id="2_abtwr"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e6w2b"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="PhaseParticles" type="GPUParticles2D" unique_id=1157254981]
+physics_interpolation_mode = 2
+show_behind_parent = true
+material = SubResource("CanvasItemMaterial_e6w2b")
+emitting = false
+amount = 32
+texture = ExtResource("1_kafs0")
+lifetime = 2.0
+preprocess = 0.2
+process_material = ExtResource("2_abtwr")

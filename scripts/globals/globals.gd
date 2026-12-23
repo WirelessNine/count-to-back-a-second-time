@@ -1,8 +1,15 @@
 extends Node
 
+##Emitteed when the teleport timer starts.
 signal teleport_started
+##Emitteed when the teleport timer ends.
 signal teleport_ended
 signal teleport_uses_changed
+
+##Emitteed when the player starts teleporting.
+signal player_teleport_started
+##Emitteed when the player stops teleporting.
+signal player_teleport_ended
 
 enum CompletionStatus {
 	UNCOMPLETED,

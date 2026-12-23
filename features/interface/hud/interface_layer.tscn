@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_1t3np"]
 [ext_resource type="Script" uid="uid://bbd0hldvqtv58" path="res://features/interface/hud/interface_layer.gd" id="1_b2xcj"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_qfdhy"]
+[ext_resource type="Material" uid="uid://6yejffsqkvbt" path="res://resources/materials/distortion_material.tres" id="4_jvgsg"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1t3np"]
 outline_size = 9
@@ -52,3 +53,13 @@ text = "1"
 [node name="TextureRect" type="TextureRect" parent="HUDMargin/PanelContainer/HBoxContainer" unique_id=594058679]
 layout_mode = 2
 texture = SubResource("AtlasTexture_b2xcj")
+
+[node name="Distortion" type="ColorRect" parent="." unique_id=736993808]
+unique_name_in_owner = true
+visible = false
+material = ExtResource("4_jvgsg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

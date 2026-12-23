@@ -36,7 +36,9 @@ var can_jump: bool = true
 var is_in_phase_mode: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
-@onready var death_particles: GPUParticles2D = %DeathParticles
+@onready var death_particles: CPUParticles2D = %DeathParticles
+@onready var death_phase_particles: CPUParticles2D = %DeathPhaseParticles
+@onready var phase_particles: CPUParticles2D = %PhaseParticles
 @onready var coyote_timer: Timer = %CoyoteTimer
 
 
@@ -56,7 +58,11 @@ func kill() -> void:
 	await get_tree().create_timer(0.1).timeout
 
 	sprite.hide()
-	death_particles.emitting = true
+
+	if not is_in_phase_mode:
+		death_particles.emitting = true
+	else:
+		death_phase_particles.emitting = true
 
 
 func get_acceleration() -> float:
@@ -65,6 +71,18 @@ func get_acceleration() -> float:
 
 func get_friction() -> float:
 	return GROUND_FRICTION if is_on_floor() else AIR_FRICTION
+
+
+func set_phase_visuals(enabled: bool) -> void:
+	phase_particles.emitting = enabled
+	sprite.set_instance_shader_parameter(&"flash", true)
+	await get_tree().create_timer(0.1).timeout
+	sprite.set_instance_shader_parameter(&"flash", false)
+
+	is_in_phase_mode = enabled
+	sprite.set_instance_shader_parameter(&"invert", enabled)
+
+	modulate = Color(1.095, 1.095, 1.095, 1.0) if enabled else Color.WHITE
 
 
 func _handle_movement(delta: float) -> void:

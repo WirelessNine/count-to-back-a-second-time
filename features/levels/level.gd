@@ -137,9 +137,12 @@ func start_teleporting() -> void:
 	tp_point_visual.play_spawn_animation()
 	tp_point_visual.reset_physics_interpolation()
 
+	player.set_phase_visuals(true)
+
 	shake_camera(1.0)
 
 	Globals.start_timer(teleport_time)
+	Globals.player_teleport_started.emit()
 
 
 func stop_teleporting() -> void:
@@ -149,9 +152,12 @@ func stop_teleporting() -> void:
 	player.reset_physics_interpolation()
 	tp_point_visual.play_remove_animation()
 
+	player.set_phase_visuals(false)
+
 	shake_camera(3.0)
 
 	Globals.stop_timer()
+	Globals.player_teleport_ended.emit()
 
 
 func shake_camera(amount: float) -> void:
