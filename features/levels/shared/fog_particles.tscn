@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dqn5sv51lu2b1"]
+
+[ext_resource type="Texture2D" uid="uid://c4vnsaouee475" path="res://assets/spritesheets/particles/fog.png" id="1_j5scd"]
+
+[sub_resource type="Gradient" id="Gradient_3c6l3"]
+offsets = PackedFloat32Array(0, 0.0952381, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+
+[node name="FogParticles" type="CPUParticles2D" unique_id=682672702]
+z_index = 1
+amount = 48
+texture = ExtResource("1_j5scd")
+lifetime = 5.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(1, 500)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 125.0
+initial_velocity_max = 298.08
+angular_velocity_min = 20.0
+angular_velocity_max = 100.0
+linear_accel_min = 100.0
+linear_accel_max = 100.0
+scale_amount_min = 3.5
+scale_amount_max = 5.5
+color = Color(1, 1, 1, 0.023529412)
+color_ramp = SubResource("Gradient_3c6l3")

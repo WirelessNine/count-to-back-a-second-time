@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://dxt7ajf1yrl6n" path="res://features/interface/title/title_screen.gd" id="2_a4ium"]
 [ext_resource type="Texture2D" uid="uid://bq1mt3buykuvo" path="res://assets/spritesheets/title.png" id="2_aqpy5"]
 [ext_resource type="Material" uid="uid://dh6ufyr10dbrb" path="res://resources/materials/frosted_glass_material.tres" id="2_v2xnt"]
+[ext_resource type="PackedScene" uid="uid://dqn5sv51lu2b1" path="res://features/levels/shared/fog_particles.tscn" id="2_wmucn"]
 [ext_resource type="PackedScene" uid="uid://ddtuvv40hkq51" path="res://features/levels/shared/parallax_bg.tscn" id="5_c7hvb"]
 [ext_resource type="PackedScene" uid="uid://dw4dfjtu24v60" path="res://features/interface/title/level_button.tscn" id="5_r23qo"]
 
@@ -36,6 +37,9 @@ scroll_scale = Vector2(1, 1)
 [node name="City01" parent="ParallaxBG" index="5" unique_id=413369456]
 scroll_scale = Vector2(1, 1)
 autoscroll = Vector2(25, 0)
+
+[node name="FogParticles" parent="." unique_id=682672702 instance=ExtResource("2_wmucn")]
+position = Vector2(-428, -33)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1912420817]
 
