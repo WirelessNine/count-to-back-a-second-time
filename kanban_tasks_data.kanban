@@ -25,6 +25,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"f8d7c14d-bdbe-4576-9030-b038f46d105b",
 				"46910de7-f0be-492a-9c5b-f7251f6f8f6a",
 				"03edbb3e-845c-48c5-a6dc-2441b3728656",
 				"fba0b9ab-0014-4f5b-ad8d-3592c646d065",
@@ -355,6 +356,13 @@
 		{
 			"uuid": "46910de7-f0be-492a-9c5b-f7251f6f8f6a",
 			"title": "Add star collect particles",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "f8d7c14d-bdbe-4576-9030-b038f46d105b",
+			"title": "Add Turret shoot particles",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
