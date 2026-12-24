@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://iq44gtmyb1tf"]
+
+[ext_resource type="Texture2D" uid="uid://cdq6lerr4nmlw" path="res://assets/spritesheets/particles/rain_particle.png" id="1_y8tyi"]
+
+[node name="RainParticles" type="Node2D" unique_id=682405198]
+
+[node name="BGRain" type="CPUParticles2D" parent="." unique_id=1547959967]
+z_index = -2
+amount = 64
+texture = ExtResource("1_y8tyi")
+lifetime = 1.5
+preprocess = 1.5
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 1)
+particle_flag_align_y = true
+direction = Vector2(0.8, 1)
+spread = 0.0
+initial_velocity_min = 800.0
+initial_velocity_max = 1200.0
+linear_accel_min = 46.15
+linear_accel_max = 100.0
+angle_min = 45.0
+angle_max = 45.0
+color = Color(1, 1, 1, 0.36078432)
+
+[node name="FGRain" type="CPUParticles2D" parent="." unique_id=332373260]
+z_index = 1
+amount = 16
+texture = ExtResource("1_y8tyi")
+lifetime = 1.5
+preprocess = 1.5
+emission_shape = 3
+emission_rect_extents = Vector2(1000, 1)
+particle_flag_align_y = true
+direction = Vector2(0.8, 1)
+spread = 0.0
+initial_velocity_min = 800.0
+initial_velocity_max = 1200.0
+linear_accel_min = 46.15
+linear_accel_max = 100.0
+angle_min = 45.0
+angle_max = 45.0
+color = Color(1, 1, 1, 0.36078432)

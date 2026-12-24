@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://features/interface/hud/interface_layer.tscn" id="11_ijn0p"]
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_jmes4"]
 [ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="11_txf6p"]
+[ext_resource type="PackedScene" uid="uid://iq44gtmyb1tf" path="res://features/levels/shared/rain_particles.tscn" id="14_e464f"]
 
 [node name="Level01" type="Node2D" unique_id=1599809536 node_paths=PackedStringArray("player", "tp_point_visual", "tiles_layer", "star", "level_exit", "interface_layer")]
 script = ExtResource("1_2djvx")
@@ -27,6 +28,9 @@ teleport_uses = 5
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 
 [node name="ParallaxBG" parent="." unique_id=1602230636 instance=ExtResource("2_kni38")]
+
+[node name="RainParticles" parent="." unique_id=682405198 instance=ExtResource("14_e464f")]
+position = Vector2(-218, -297)
 
 [node name="FogParticles" parent="." unique_id=682672702 instance=ExtResource("3_1s23p")]
 position = Vector2(-529, 6)

@@ -14,6 +14,7 @@
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="11_o4ql5"]
 [ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="12_v0oc8"]
 [ext_resource type="PackedScene" uid="uid://dqn5sv51lu2b1" path="res://features/levels/shared/fog_particles.tscn" id="14_byxqk"]
+[ext_resource type="PackedScene" uid="uid://iq44gtmyb1tf" path="res://features/levels/shared/rain_particles.tscn" id="15_3c6l3"]
 
 [node name="Level02" type="Node2D" unique_id=791078261 node_paths=PackedStringArray("player", "tp_point_visual", "tiles_layer", "star", "level_exit", "interface_layer")]
 script = ExtResource("1_ppbiy")
@@ -100,3 +101,6 @@ horizontal_alignment = 1
 
 [node name="FogParticles" parent="." unique_id=682672702 instance=ExtResource("14_byxqk")]
 position = Vector2(-492, -37)
+
+[node name="RainParticles" parent="." unique_id=682405198 instance=ExtResource("15_3c6l3")]
+position = Vector2(-284, -317)

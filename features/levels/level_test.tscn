@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c47lrj08ag7dr" path="res://features/levels/level.gd" id="1_wp6fy"]
 [ext_resource type="TileSet" uid="uid://o1pl22fx3e8v" path="res://features/levels/shared/tiles.tres" id="2_wp6fy"]
+[ext_resource type="PackedScene" uid="uid://iq44gtmyb1tf" path="res://features/levels/shared/rain_particles.tscn" id="3_ayxd4"]
 [ext_resource type="PackedScene" uid="uid://dqn5sv51lu2b1" path="res://features/levels/shared/fog_particles.tscn" id="3_o7f0d"]
 [ext_resource type="TileSet" uid="uid://cj0kntbhiusw8" path="res://features/levels/shared/background.tres" id="3_pswu7"]
 [ext_resource type="Script" uid="uid://ba10wk6nkn7sr" path="res://scripts/classes/follow_camera_2d.gd" id="4_o7f0d"]
@@ -27,6 +28,9 @@ teleport_uses = 5
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 
 [node name="ParallaxBG" parent="." unique_id=105063784 instance=ExtResource("12_tor16")]
+
+[node name="RainParticles" parent="." unique_id=682405198 instance=ExtResource("3_ayxd4")]
+position = Vector2(-314, -271)
 
 [node name="FogParticles" parent="." unique_id=682672702 instance=ExtResource("3_o7f0d")]
 position = Vector2(-954, -14)

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ca3xuoj3xnkkb"]
 
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_eb34j"]
+[ext_resource type="PackedScene" uid="uid://iq44gtmyb1tf" path="res://features/levels/shared/rain_particles.tscn" id="2_1p2s3"]
 [ext_resource type="Script" uid="uid://dxt7ajf1yrl6n" path="res://features/interface/title/title_screen.gd" id="2_a4ium"]
 [ext_resource type="Texture2D" uid="uid://bq1mt3buykuvo" path="res://assets/spritesheets/title.png" id="2_aqpy5"]
 [ext_resource type="PackedScene" uid="uid://dqn5sv51lu2b1" path="res://features/levels/shared/fog_particles.tscn" id="2_wmucn"]
@@ -37,6 +38,9 @@ scroll_scale = Vector2(1, 1)
 [node name="City01" parent="ParallaxBG" index="5" unique_id=413369456]
 scroll_scale = Vector2(1, 1)
 autoscroll = Vector2(25, 0)
+
+[node name="RainParticles" parent="." unique_id=682405198 instance=ExtResource("2_1p2s3")]
+position = Vector2(-101, -317)
 
 [node name="FogParticles" parent="." unique_id=682672702 instance=ExtResource("2_wmucn")]
 position = Vector2(-428, -33)
@@ -100,5 +104,15 @@ size_flags_vertical = 8
 offset_transform_enabled = true
 offset_transform_position = Vector2(0, -70)
 text = "Press anything to Start"
+
+[node name="Label" type="Label" parent="CanvasLayer/TitleScreen" unique_id=353217014]
+unique_name_in_owner = true
+modulate = Color(0.42352942, 0.50980395, 0.5803922, 1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -5)
+text = "A Game by WirelessNine"
 
 [editable path="ParallaxBG"]

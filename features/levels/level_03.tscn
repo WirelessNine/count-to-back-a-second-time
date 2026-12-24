@@ -5,6 +5,7 @@
 [ext_resource type="TileSet" uid="uid://o1pl22fx3e8v" path="res://features/levels/shared/tiles.tres" id="2_hvqp8"]
 [ext_resource type="PackedScene" uid="uid://dqn5sv51lu2b1" path="res://features/levels/shared/fog_particles.tscn" id="3_5defv"]
 [ext_resource type="TileSet" uid="uid://cj0kntbhiusw8" path="res://features/levels/shared/background.tres" id="3_8w8tq"]
+[ext_resource type="PackedScene" uid="uid://iq44gtmyb1tf" path="res://features/levels/shared/rain_particles.tscn" id="3_gjxex"]
 [ext_resource type="PackedScene" uid="uid://bicl6eg0vro1e" path="res://features/obstacles/platform/platform_small.tscn" id="4_8w8tq"]
 [ext_resource type="Script" uid="uid://ba10wk6nkn7sr" path="res://scripts/classes/follow_camera_2d.gd" id="4_foqc1"]
 [ext_resource type="PackedScene" uid="uid://chwkux7cf34ea" path="res://features/player/player.tscn" id="5_dkd5g"]
@@ -31,6 +32,9 @@ teleport_uses = 5
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 
 [node name="ParallaxBG" parent="." unique_id=1602230636 instance=ExtResource("2_hs1ny")]
+
+[node name="RainParticles" parent="." unique_id=682405198 instance=ExtResource("3_gjxex")]
+position = Vector2(-392, -504)
 
 [node name="FogParticles" parent="." unique_id=682672702 instance=ExtResource("3_5defv")]
 position = Vector2(-567, -146)
