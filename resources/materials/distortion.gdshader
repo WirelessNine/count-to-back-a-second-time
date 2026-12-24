@@ -8,7 +8,7 @@ uniform float refraction_strength : hint_range(0.0, 0.1) = 0.02;
 uniform vec4 water_tint : source_color = vec4(0.2, 0.6, 1.0, 0.1);
 uniform float speed : hint_range(0.0, 1.0) = 0.1;
 
-uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
+uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear;
 
 varying vec2 globalposition;
 void vertex(){

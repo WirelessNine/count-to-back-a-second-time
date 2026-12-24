@@ -1,6 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://dh6ufyr10dbrb"]
-
-[ext_resource type="Shader" uid="uid://ci10vifkx3evr" path="res://resources/materials/frosted_glass.gdshader" id="1_s4er5"]
-
-[resource]
-shader = ExtResource("1_s4er5")

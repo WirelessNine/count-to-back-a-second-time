@@ -39,6 +39,7 @@ var is_in_phase_mode: bool = false
 @onready var death_particles: CPUParticles2D = %DeathParticles
 @onready var death_phase_particles: CPUParticles2D = %DeathPhaseParticles
 @onready var phase_particles: CPUParticles2D = %PhaseParticles
+@onready var precompile_light: PointLight2D = %PrecompileLight
 @onready var coyote_timer: Timer = %CoyoteTimer
 
 

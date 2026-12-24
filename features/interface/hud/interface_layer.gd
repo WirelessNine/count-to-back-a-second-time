@@ -70,7 +70,8 @@ func set_teleport_label(enabled: bool) -> void:
 
 
 func set_distortion(enabled: bool) -> void:
-	distortion_overlay.show()
+	if enabled:
+		distortion_overlay.show()
 
 	if distorting_tween:
 		distorting_tween.kill()
@@ -94,3 +95,6 @@ func set_distortion(enabled: bool) -> void:
 		target_tint,
 		0.2,
 	)
+
+	if not enabled:
+		distorting_tween.finished.connect(distortion_overlay.hide)

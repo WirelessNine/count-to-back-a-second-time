@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_7mbft"]
 [ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/particles/death_particles.png" id="4_kt1oa"]
 [ext_resource type="Texture2D" uid="uid://cs0mnmhwn28df" path="res://assets/spritesheets/particles/death_particles_phase.png" id="6_y2cyt"]
+[ext_resource type="Texture2D" uid="uid://uxymx6sqbmik" path="res://assets/spritesheets/light/exit_light.png" id="7_7mbft"]
 [ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="7_kt1oa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
@@ -180,6 +181,15 @@ color = Color(1.1996135, 0.835856, 0.93845433, 1)
 hue_variation_min = -0.010000022
 hue_variation_max = 0.009999977
 anim_offset_max = 1.0
+
+[node name="PrecompileLight" type="PointLight2D" parent="." unique_id=1490351226]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(1, 0.5)
+color = Color(0.50980395, 0.84705883, 0.9137255, 1)
+energy = 0.7
+texture = ExtResource("7_7mbft")
+offset = Vector2(0, -16)
 
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=382122123]
 unique_name_in_owner = true

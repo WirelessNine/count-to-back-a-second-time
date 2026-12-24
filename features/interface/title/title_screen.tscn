@@ -3,7 +3,6 @@
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_eb34j"]
 [ext_resource type="Script" uid="uid://dxt7ajf1yrl6n" path="res://features/interface/title/title_screen.gd" id="2_a4ium"]
 [ext_resource type="Texture2D" uid="uid://bq1mt3buykuvo" path="res://assets/spritesheets/title.png" id="2_aqpy5"]
-[ext_resource type="Material" uid="uid://dh6ufyr10dbrb" path="res://resources/materials/frosted_glass_material.tres" id="2_v2xnt"]
 [ext_resource type="PackedScene" uid="uid://dqn5sv51lu2b1" path="res://features/levels/shared/fog_particles.tscn" id="2_wmucn"]
 [ext_resource type="PackedScene" uid="uid://ddtuvv40hkq51" path="res://features/levels/shared/parallax_bg.tscn" id="5_c7hvb"]
 [ext_resource type="PackedScene" uid="uid://dw4dfjtu24v60" path="res://features/interface/title/level_button.tscn" id="5_r23qo"]
@@ -15,6 +14,7 @@ position = Vector2(0, -35)
 process_callback = 0
 
 [node name="ParallaxBG" parent="." unique_id=1602230636 instance=ExtResource("5_c7hvb")]
+modulate = Color(0.59, 0.59, 0.59, 1)
 
 [node name="Background" parent="ParallaxBG" index="0" unique_id=105063784]
 scroll_scale = Vector2(1, 1)
@@ -42,17 +42,6 @@ autoscroll = Vector2(25, 0)
 position = Vector2(-428, -33)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1912420817]
-
-[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1354842791]
-material = ExtResource("2_v2xnt")
-instance_shader_parameters/blur_lod = 2.0590000978025
-instance_shader_parameters/tint_color = Color(0.1, 0.1, 0.2, 0.2509804)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0)
 
 [node name="TitleScreen" type="MarginContainer" parent="CanvasLayer" unique_id=1790605760]
 anchors_preset = 15

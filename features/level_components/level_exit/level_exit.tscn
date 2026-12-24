@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://b7pm58v2aix20"]
 
 [ext_resource type="Script" uid="uid://8d0qr4x3m26x" path="res://features/level_components/level_exit/level_exit.gd" id="1_gcysd"]
-[ext_resource type="Texture2D" uid="uid://jwm712xgyx6m" path="res://assets/spritesheets/light/exit_light.png" id="2_fnjcq"]
+[ext_resource type="Texture2D" uid="uid://uxymx6sqbmik" path="res://assets/spritesheets/light/exit_light.png" id="2_fnjcq"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="2_xx105"]
 [ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="3_srmsi"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tl7ai"]
+blend_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_srmsi"]
 atlas = ExtResource("2_xx105")
@@ -59,38 +62,26 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Light:energy")
+tracks/0/path = NodePath("Particles:emitting")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.7]
+"update": 1,
+"values": [true]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Particles:emitting")
+tracks/1/path = NodePath("Light:scale")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Light:scale")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 0.5)]
+"values": [Vector2(0.25, 0.1)]
 }
 
 [sub_resource type="Animation" id="Animation_fwbkv"]
@@ -99,74 +90,32 @@ length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Light:scale")
-tracks/0/interp = 2
+tracks/0/path = NodePath("Particles:emitting")
+tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [Vector2(1, 0.5), Vector2(0, 0.5)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Light:energy")
-tracks/1/interp = 2
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.5, 1),
-"update": 0,
-"values": [0.7, 0.0]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Particles:emitting")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
-
-[sub_resource type="Animation" id="Animation_gcysd"]
-resource_name = "light_pulse"
-length = 1.5
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Light:energy")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [0.7, 1.5]
-}
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Particles:emitting")
-tracks/1/interp = 1
+tracks/1/path = NodePath("Light:scale")
+tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.1), Vector2(0, 0.1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fwbkv"]
 _data = {
 &"RESET": SubResource("Animation_srmsi"),
-&"close": SubResource("Animation_fwbkv"),
-&"light_pulse": SubResource("Animation_gcysd")
+&"close": SubResource("Animation_fwbkv")
 }
 
 [node name="LevelExit" type="Area2D" unique_id=200098261]
@@ -174,13 +123,13 @@ collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_gcysd")
 
-[node name="Light" type="PointLight2D" parent="." unique_id=1846897027]
-position = Vector2(0, -8)
-scale = Vector2(1, 0.5)
-color = Color(0.50980395, 0.84705883, 0.9137255, 1)
-energy = 0.7
+[node name="Light" type="Sprite2D" parent="." unique_id=1599676694]
+modulate = Color(0.56, 0.9266666, 1, 0.3647059)
+texture_filter = 2
+material = SubResource("CanvasItemMaterial_tl7ai")
+position = Vector2(0, -12.8)
+scale = Vector2(0.25, 0.1)
 texture = ExtResource("2_fnjcq")
-offset = Vector2(0, -16)
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1437062540]
 position = Vector2(0, -8)
@@ -220,4 +169,3 @@ shape = SubResource("RectangleShape2D_srmsi")
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=485520889]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_fwbkv")
-autoplay = &"light_pulse"

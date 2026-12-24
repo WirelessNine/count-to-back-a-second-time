@@ -31,7 +31,7 @@ var teleport_uses: int = 0
 
 var current_level_time: float = 0.0
 
-##Stores wether the player clicked any key to start in the title screen.
+##Stores whether the player clicked any key to start in the title screen.
 var has_title_screen_started: bool = false
 
 
