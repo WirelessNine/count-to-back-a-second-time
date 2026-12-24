@@ -3,52 +3,54 @@
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_eb34j"]
 [ext_resource type="Script" uid="uid://dxt7ajf1yrl6n" path="res://features/interface/title/title_screen.gd" id="2_a4ium"]
 [ext_resource type="Texture2D" uid="uid://bq1mt3buykuvo" path="res://assets/spritesheets/title.png" id="2_aqpy5"]
-[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/ui/default_theme.png" id="3_w8uqo"]
+[ext_resource type="Material" uid="uid://dh6ufyr10dbrb" path="res://resources/materials/frosted_glass_material.tres" id="2_v2xnt"]
+[ext_resource type="PackedScene" uid="uid://ddtuvv40hkq51" path="res://features/levels/shared/parallax_bg.tscn" id="5_c7hvb"]
 [ext_resource type="PackedScene" uid="uid://dw4dfjtu24v60" path="res://features/interface/title/level_button.tscn" id="5_r23qo"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aqpy5"]
-atlas = ExtResource("3_w8uqo")
-region = Rect2(192, 0, 64, 64)
+[node name="TitleScreen" type="Node2D" unique_id=186651158]
 
-[sub_resource type="Animation" id="Animation_r23qo"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Title:offset_transform_position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 25)]
-}
+[node name="Camera" type="Camera2D" parent="." unique_id=968597240]
+position = Vector2(0, -35)
+process_callback = 0
 
-[sub_resource type="Animation" id="Animation_a4ium"]
-resource_name = "loop"
-length = 3.0000000000000004
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Title:offset_transform_position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2, 3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(0, 25), Vector2(0, 20), Vector2(0, 25), Vector2(0, 20)]
-}
+[node name="ParallaxBG" parent="." unique_id=1602230636 instance=ExtResource("5_c7hvb")]
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_r23qo"]
-_data = {
-&"RESET": SubResource("Animation_r23qo"),
-&"loop": SubResource("Animation_a4ium")
-}
+[node name="Background" parent="ParallaxBG" index="0" unique_id=105063784]
+scroll_scale = Vector2(1, 1)
 
-[node name="TitleScreen" type="MarginContainer" unique_id=1790605760]
+[node name="City04" parent="ParallaxBG" index="1" unique_id=438267567]
+scroll_scale = Vector2(1, 1)
+autoscroll = Vector2(5, 0)
+
+[node name="City03" parent="ParallaxBG" index="2" unique_id=139144328]
+scroll_scale = Vector2(1, 1)
+autoscroll = Vector2(10, 0)
+
+[node name="City02" parent="ParallaxBG" index="3" unique_id=494313118]
+scroll_scale = Vector2(1, 1)
+autoscroll = Vector2(15, 0)
+
+[node name="Smog" parent="ParallaxBG" index="4" unique_id=840588944]
+scroll_scale = Vector2(1, 1)
+
+[node name="City01" parent="ParallaxBG" index="5" unique_id=413369456]
+scroll_scale = Vector2(1, 1)
+autoscroll = Vector2(25, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1912420817]
+
+[node name="Blur" type="ColorRect" parent="CanvasLayer" unique_id=1354842791]
+material = ExtResource("2_v2xnt")
+instance_shader_parameters/blur_lod = 2.0590000978025
+instance_shader_parameters/tint_color = Color(0.1, 0.1, 0.2, 0.2509804)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="TitleScreen" type="MarginContainer" parent="CanvasLayer" unique_id=1790605760]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -57,14 +59,7 @@ grow_vertical = 2
 theme = ExtResource("1_eb34j")
 script = ExtResource("2_a4ium")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=18466109]
-z_index = -1
-layout_mode = 2
-mouse_filter = 2
-texture = SubResource("AtlasTexture_aqpy5")
-stretch_mode = 1
-
-[node name="Title" type="TextureRect" parent="." unique_id=329157058]
+[node name="Title" type="TextureRect" parent="CanvasLayer/TitleScreen" unique_id=329157058]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -75,19 +70,19 @@ mouse_filter = 2
 texture = ExtResource("2_aqpy5")
 stretch_mode = 2
 
-[node name="LevelsVBox" type="VBoxContainer" parent="." unique_id=1703139945]
+[node name="LevelsVBox" type="VBoxContainer" parent="CanvasLayer/TitleScreen" unique_id=1703139945]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 offset_transform_enabled = true
 
-[node name="Label" type="Label" parent="LevelsVBox" unique_id=1184733699]
+[node name="Label" type="Label" parent="CanvasLayer/TitleScreen/LevelsVBox" unique_id=1184733699]
 layout_mode = 2
 text = "Levels"
 horizontal_alignment = 1
 
-[node name="LevelsGrid" type="GridContainer" parent="LevelsVBox" unique_id=1619520374]
+[node name="LevelsGrid" type="GridContainer" parent="CanvasLayer/TitleScreen/LevelsVBox" unique_id=1619520374]
 unique_name_in_owner = true
 layout_mode = 2
 offset_transform_enabled = true
@@ -95,16 +90,16 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="LevelButton" parent="LevelsVBox/LevelsGrid" unique_id=878961139 instance=ExtResource("5_r23qo")]
+[node name="LevelButton" parent="CanvasLayer/TitleScreen/LevelsVBox/LevelsGrid" unique_id=878961139 instance=ExtResource("5_r23qo")]
 layout_mode = 2
 
-[node name="LevelButton2" parent="LevelsVBox/LevelsGrid" unique_id=392071267 instance=ExtResource("5_r23qo")]
+[node name="LevelButton2" parent="CanvasLayer/TitleScreen/LevelsVBox/LevelsGrid" unique_id=392071267 instance=ExtResource("5_r23qo")]
 layout_mode = 2
 
-[node name="LevelButton3" parent="LevelsVBox/LevelsGrid" unique_id=1080053178 instance=ExtResource("5_r23qo")]
+[node name="LevelButton3" parent="CanvasLayer/TitleScreen/LevelsVBox/LevelsGrid" unique_id=1080053178 instance=ExtResource("5_r23qo")]
 layout_mode = 2
 
-[node name="Prompt" type="Label" parent="." unique_id=557628830]
+[node name="Prompt" type="Label" parent="CanvasLayer/TitleScreen" unique_id=557628830]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
@@ -113,7 +108,4 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -70)
 text = "Press anything to Start"
 
-[node name="TitlePlayer" type="AnimationPlayer" parent="." unique_id=321764905]
-libraries/ = SubResource("AnimationLibrary_r23qo")
-autoplay = &"loop"
-speed_scale = 0.6
+[editable path="ParallaxBG"]

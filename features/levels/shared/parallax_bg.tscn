@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://ddtuvv40hkq51"]
+
+[ext_resource type="Texture2D" uid="uid://ckhkcnpl3wc78" path="res://assets/spritesheets/parallax/background.png" id="1_jj6ko"]
+[ext_resource type="Texture2D" uid="uid://d1qigg1wjfyob" path="res://assets/spritesheets/parallax/background_top.png" id="1_lu3lk"]
+[ext_resource type="Texture2D" uid="uid://dy7m2gs851uyg" path="res://assets/spritesheets/parallax/city1plan.png" id="2_62h1o"]
+[ext_resource type="Texture2D" uid="uid://b6qgt24t3dk2o" path="res://assets/spritesheets/parallax/city4plan.png" id="2_lde25"]
+[ext_resource type="Texture2D" uid="uid://t5senqqtlind" path="res://assets/spritesheets/parallax/city2plan.png" id="2_lnwny"]
+[ext_resource type="Texture2D" uid="uid://c2s7ctt6g5quq" path="res://assets/spritesheets/parallax/city3plan.png" id="2_wfmyo"]
+[ext_resource type="Texture2D" uid="uid://bbkaate514avh" path="res://assets/spritesheets/parallax/smog1.png" id="3_wfmyo"]
+[ext_resource type="Texture2D" uid="uid://dvwsa1cvmkfng" path="res://assets/spritesheets/parallax/city_bottom.png" id="8_kq8st"]
+
+[node name="ParallaxBG" type="Node2D" unique_id=1602230636]
+z_index = -5
+
+[node name="Background" type="Parallax2D" parent="." unique_id=105063784]
+scroll_scale = Vector2(0, 0)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(630, 0)
+repeat_times = 4
+
+[node name="Top" type="Sprite2D" parent="Background" unique_id=553803101]
+position = Vector2(0, -360)
+texture = ExtResource("1_lu3lk")
+
+[node name="Mid" type="Sprite2D" parent="Background" unique_id=1551819703]
+texture = ExtResource("1_jj6ko")
+
+[node name="City04" type="Parallax2D" parent="." unique_id=438267567]
+scroll_scale = Vector2(0.05, 0.05)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(630, 0)
+repeat_times = 4
+
+[node name="Sprite" type="Sprite2D" parent="City04" unique_id=1649804740]
+texture = ExtResource("2_lde25")
+
+[node name="City03" type="Parallax2D" parent="." unique_id=139144328]
+scroll_scale = Vector2(0.15, 0.15)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(630, 0)
+repeat_times = 4
+
+[node name="Sprite" type="Sprite2D" parent="City03" unique_id=397492224]
+position = Vector2(18, -2)
+texture = ExtResource("2_wfmyo")
+
+[node name="City02" type="Parallax2D" parent="." unique_id=494313118]
+scroll_scale = Vector2(0.25, 0.25)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(630, 0)
+repeat_times = 4
+
+[node name="Sprite" type="Sprite2D" parent="City02" unique_id=1434791849]
+texture = ExtResource("2_lnwny")
+
+[node name="Smog" type="Parallax2D" parent="." unique_id=840588944]
+scroll_scale = Vector2(0.35, 0.35)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(630, 0)
+autoscroll = Vector2(20, 0)
+repeat_times = 4
+
+[node name="Sprite" type="Sprite2D" parent="Smog" unique_id=1705438475]
+modulate = Color(0.73, 0.87850004, 1, 1)
+texture = ExtResource("3_wfmyo")
+
+[node name="City01" type="Parallax2D" parent="." unique_id=413369456]
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(0, 50)
+repeat_size = Vector2(630, 0)
+repeat_times = 4
+
+[node name="Sprite" type="Sprite2D" parent="City01" unique_id=1064002846]
+texture = ExtResource("2_62h1o")
+
+[node name="Bottom" type="Sprite2D" parent="City01" unique_id=1799327012]
+position = Vector2(0, 360)
+texture = ExtResource("8_kq8st")
