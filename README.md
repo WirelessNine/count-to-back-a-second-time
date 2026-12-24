@@ -10,22 +10,22 @@ Count to Back: A Second Time is the sequel of the game Count to Back made for GM
 
 I looked back at the idea of Count to Back and though I could make it even better, considering that I dont have a 4 day limit, so I want to see how much better can I make it!
 
-Currently, the game is unfinished, there 3 levels where you can try some mechanics out, but there is a lot more to come!
+Currently, the game is unfinished, there 6 levels where you can the mechanics out, but there are a few more things to come!
 
 What's new from the first game? Take a look at this list:
 - Moving platforms ✓
 - Portal instead of a gear for completing the level ✓
 - Force fields (they push you)
-- Turrets (shoots in a direction constantly)
+- Turrets (shoots in a direction constantly) ✓
 - Physics box (a box that can be pushed around and interact with different things) (Unfinished)
 - Moving camera (camera can now follow the player instead of being static) ✓
 - More levels
 - Level select screen ✓
 - Better level design and puzzles ✓
 - Improved Art ✓
-- Improved Backgrounds
+- Improved Backgrounds ✓
 - Improved SFX
-- Improved VFX and Juice
+- Improved VFX and Juice ✓
 - Improved UI ✓
 - Custom music made by me
 - Maybe a trailer
