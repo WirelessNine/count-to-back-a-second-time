@@ -16,7 +16,7 @@ const DELAY: float = 0.4
 ##[note]: [member require_activation] needs to be [code]true[/code].
 @export var activate_once: bool = true
 
-@export_range(0.1, 5.0, 0.1) var speed: float = 1.2
+@export_range(0.1, 50.0, 0.1) var speed: float = 1.2
 ##The default position when the platform loads.
 @export var default_position: DefaultPosition = DefaultPosition.START
 ##The start position of the platform.

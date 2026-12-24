@@ -21,6 +21,9 @@ const LEVELS: Array[PackedScene] = [
 	preload("uid://caa3dvbmg7v1a"),
 	preload("uid://bd0okxbjn7f4r"),
 	preload("uid://cctlrqbfeo65u"),
+	preload("uid://gi18r6mnkeif"),
+	preload("uid://b5vfni4fqtmyo"),
+	preload("uid://c5jsw67ryd3jw"),
 ]
 
 var level_statuses: Dictionary[int, CompletionStatus]
