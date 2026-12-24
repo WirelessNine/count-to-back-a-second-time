@@ -12,13 +12,14 @@
 [ext_resource type="PackedScene" uid="uid://clw3cs6olgux" path="res://features/obstacles/turret/turret.tscn" id="10_jmq3h"]
 [ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="11_pswu7"]
 
-[node name="LevelTest" type="Node2D" unique_id=1599809536 node_paths=PackedStringArray("tiles_layer", "player", "tp_point_visual", "star", "level_exit")]
+[node name="LevelTest" type="Node2D" unique_id=1599809536 node_paths=PackedStringArray("player", "tp_point_visual", "tiles_layer", "star", "level_exit", "interface_layer")]
 script = ExtResource("1_wp6fy")
-tiles_layer = NodePath("Tiles")
 player = NodePath("Components/Player")
 tp_point_visual = NodePath("Components/TeleportPoint")
+tiles_layer = NodePath("Tiles")
 star = NodePath("Components/Star")
 level_exit = NodePath("Components/LevelExit")
+interface_layer = NodePath("InterfaceLayer")
 teleport_time = 15.0
 teleport_uses = 5
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"

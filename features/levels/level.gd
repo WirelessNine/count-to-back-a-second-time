@@ -2,12 +2,13 @@ class_name Level2D
 extends Node2D
 
 @export_group("Components")
-@export var tiles_layer: TileMapLayer
 @export var player: Player2D
 @export var tp_point_visual: Sprite2D
+@export var tiles_layer: TileMapLayer
 @export var star: Area2D
 @export var level_exit: Area2D
 @export var death_bounds: Area2D
+@export var interface_layer: CanvasLayer
 
 @export_group("Level")
 @export var id: int = 0
@@ -138,6 +139,7 @@ func start_teleporting() -> void:
 	tp_point_visual.reset_physics_interpolation()
 
 	player.set_phase_visuals(true)
+	interface_layer.set_distortion(true)
 
 	shake_camera(1.0)
 
@@ -153,6 +155,7 @@ func stop_teleporting() -> void:
 	tp_point_visual.play_remove_animation()
 
 	player.set_phase_visuals(false)
+	interface_layer.set_distortion(false)
 
 	shake_camera(3.0)
 

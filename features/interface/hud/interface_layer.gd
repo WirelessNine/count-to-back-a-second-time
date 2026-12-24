@@ -26,9 +26,6 @@ func _ready() -> void:
 	Globals.teleport_started.connect(set_teleport_label.bind(true))
 	Globals.teleport_ended.connect(set_teleport_label.bind(false))
 
-	Globals.player_teleport_started.connect(set_distortion.bind(true))
-	Globals.player_teleport_ended.connect(set_distortion.bind(false))
-
 	Globals.teleport_uses_changed.connect(update_uses_label)
 
 
