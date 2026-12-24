@@ -25,6 +25,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"2c282b82-977d-41e7-b816-5abe627d2201",
 				"64a43fa6-75c1-43bd-ab67-a166aac6b9de",
 				"31220c67-8734-48fb-8110-2462da45bc53",
 				"f8d7c14d-bdbe-4576-9030-b038f46d105b",
@@ -379,6 +380,13 @@
 		{
 			"uuid": "64a43fa6-75c1-43bd-ab67-a166aac6b9de",
 			"title": "Add 3 more levels",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "2c282b82-977d-41e7-b816-5abe627d2201",
+			"title": "Add player reactions",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

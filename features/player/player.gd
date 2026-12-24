@@ -41,6 +41,7 @@ var is_in_phase_mode: bool = false
 @onready var phase_particles: CPUParticles2D = %PhaseParticles
 @onready var precompile_light: PointLight2D = %PrecompileLight
 @onready var coyote_timer: Timer = %CoyoteTimer
+@onready var reaction_timer: Timer = %ReactionTimer
 
 
 func _physics_process(delta: float) -> void:
@@ -219,3 +220,18 @@ func _on_hurt_box_body_entered(_body: Node2D) -> void:
 
 func _on_hurt_box_area_entered(_area: Area2D) -> void:
 	hazard_entered.emit()
+
+
+func _on_reaction_timer_timeout() -> void:
+	var random_value: float = randf()
+
+	if random_value >= 0.30:
+		sprite.play(&"blink")
+	elif random_value >= 0.20:
+		sprite.play(&"scared")
+	elif random_value >= 0.10:
+		sprite.play(&"angry")
+	else:
+		sprite.play(&"shocked")
+
+	reaction_timer.start(randf_range(6.0, 12.0))

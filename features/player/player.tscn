@@ -8,6 +8,14 @@
 [ext_resource type="Texture2D" uid="uid://uxymx6sqbmik" path="res://assets/spritesheets/light/exit_light.png" id="7_7mbft"]
 [ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="7_kt1oa"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mbft"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kt1oa"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
 atlas = ExtResource("3_7mbft")
 region = Rect2(16, 0, 16, 16)
@@ -28,8 +36,43 @@ region = Rect2(0, 0, 16, 16)
 atlas = ExtResource("3_7mbft")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_k34i2"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47rrt"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uqugw"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rlqq"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yptax"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72p1y"]
+atlas = ExtResource("3_7mbft")
+region = Rect2(0, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_6eyoc"]
 animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_7mbft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kt1oa")
+}],
+"loop": 0,
+"name": &"angry",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yewv4")
@@ -53,6 +96,34 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_k34i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47rrt")
+}],
+"loop": 0,
+"name": &"scared",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uqugw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rlqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yptax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72p1y")
+}],
+"loop": 0,
+"name": &"shocked",
 "speed": 5.0
 }]
 
@@ -99,7 +170,10 @@ material = ExtResource("2_y2cyt")
 instance_shader_parameters/flash = false
 instance_shader_parameters/invert = false
 sprite_frames = SubResource("SpriteFrames_6eyoc")
+animation = &"angry"
 autoplay = "default"
+frame = 1
+frame_progress = 1.0
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=2137152965]
 collision_layer = 0
@@ -197,6 +271,12 @@ process_callback = 0
 wait_time = 0.1
 one_shot = true
 
+[node name="ReactionTimer" type="Timer" parent="." unique_id=642495267]
+unique_name_in_owner = true
+process_callback = 0
+autostart = true
+
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
 [connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
 [connection signal="timeout" from="CoyoteTimer" to="." method="_on_coyote_timer_timeout"]
+[connection signal="timeout" from="ReactionTimer" to="." method="_on_reaction_timer_timeout"]
