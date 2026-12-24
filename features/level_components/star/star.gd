@@ -5,10 +5,13 @@ signal collected
 var is_collected: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
-@onready var particles: CPUParticles2D = %Particles
+@onready var ambient_particles: CPUParticles2D = %AmbientParticles
+@onready var collect_particles: CPUParticles2D = %CollectParticles
 
 
 func _ready() -> void:
+	ambient_particles.emitting = true
+
 	body_entered.connect(_on_body_entered.unbind(1))
 
 
@@ -17,7 +20,8 @@ func _on_body_entered() -> void:
 		return
 
 	is_collected = true
-	particles.emitting = false
+	ambient_particles.emitting = false
+	collect_particles.emitting = true
 	sprite.play(&"collect")
 
 	collected.emit()

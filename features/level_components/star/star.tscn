@@ -2,13 +2,36 @@
 
 [ext_resource type="Script" uid="uid://d1ffkxerks3bi" path="res://features/level_components/star/star.gd" id="1_r7q11"]
 [ext_resource type="SpriteFrames" uid="uid://dwr44jn10omso" path="res://features/level_components/star/star.tres" id="2_srm75"]
+[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="3_amb1a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i7l3i"]
 radius = 7.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_amb1a"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
 [sub_resource type="Curve" id="Curve_t2qd2"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5519481, 0.764045), -0.72562504, -0.72562504, 0, 0, Vector2(0.987013, 0.022471905), -4.573033, 0.0, 0, 0]
 point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_xrt82"]
+offsets = PackedFloat32Array(0, 0.1, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eupsg"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_amb1a"]
+offsets = PackedFloat32Array(0, 0.1, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1)
+metadata/_snap_enabled = true
 
 [node name="Star" type="Area2D" unique_id=866362373]
 modulate = Color(1.1996135, 1.1996135, 1.1996135, 1)
@@ -26,9 +49,11 @@ autoplay = "float"
 shape = SubResource("CircleShape2D_i7l3i")
 debug_color = Color(0, 0.6, 0.69803923, 0)
 
-[node name="Particles" type="CPUParticles2D" parent="." unique_id=445535123]
+[node name="AmbientParticles" type="CPUParticles2D" parent="." unique_id=445535123]
 unique_name_in_owner = true
 modulate = Color(0.9124393, 0.9124393, 0.9124393, 1)
+material = SubResource("CanvasItemMaterial_amb1a")
+texture = ExtResource("3_amb1a")
 draw_order = 1
 emission_shape = 3
 emission_rect_extents = Vector2(8, 8)
@@ -36,8 +61,37 @@ gravity = Vector2(0, -9.8)
 angular_velocity_min = -180.00002
 angular_velocity_max = 179.99998
 scale_amount_min = 0.79999995
-scale_amount_max = 1.5
+scale_amount_max = 1.2
 scale_amount_curve = SubResource("Curve_t2qd2")
 color = Color(0.7411765, 0.93333334, 0.96862745, 1)
+color_ramp = SubResource("Gradient_xrt82")
 hue_variation_min = -0.010000022
 hue_variation_max = 0.009999977
+anim_offset_max = 1.0
+
+[node name="CollectParticles" type="CPUParticles2D" parent="." unique_id=1167457550]
+unique_name_in_owner = true
+modulate = Color(0.9124393, 0.9124393, 0.9124393, 1)
+material = SubResource("CanvasItemMaterial_eupsg")
+emitting = false
+amount = 16
+texture = ExtResource("3_amb1a")
+one_shot = true
+explosiveness = 1.0
+draw_order = 1
+emission_shape = 1
+emission_sphere_radius = 3.5
+direction = Vector2(0, -1)
+gravity = Vector2(0, 50)
+initial_velocity_min = 20.0
+initial_velocity_max = 30.0
+angular_velocity_min = -180.00002
+angular_velocity_max = 179.99998
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_t2qd2")
+color = Color(0.7411765, 0.93333334, 0.96862745, 1)
+color_ramp = SubResource("Gradient_amb1a")
+hue_variation_min = -0.010000022
+hue_variation_max = 0.009999977
+anim_offset_max = 1.0
