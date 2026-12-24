@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://t5senqqtlind" path="res://assets/spritesheets/parallax/city2plan.png" id="2_lnwny"]
 [ext_resource type="Texture2D" uid="uid://c2s7ctt6g5quq" path="res://assets/spritesheets/parallax/city3plan.png" id="2_wfmyo"]
 [ext_resource type="Texture2D" uid="uid://bbkaate514avh" path="res://assets/spritesheets/parallax/smog1.png" id="3_wfmyo"]
-[ext_resource type="Texture2D" uid="uid://dvwsa1cvmkfng" path="res://assets/spritesheets/parallax/city_bottom.png" id="8_kq8st"]
+[ext_resource type="Texture2D" uid="uid://cqr5yj63ywjsq" path="res://assets/spritesheets/parallax/city2_bottom.png" id="6_kq8st"]
+[ext_resource type="Texture2D" uid="uid://dvwsa1cvmkfng" path="res://assets/spritesheets/parallax/city1_bottom.png" id="8_kq8st"]
 
 [node name="ParallaxBG" type="Node2D" unique_id=1602230636]
 z_index = -5
@@ -41,7 +42,6 @@ repeat_size = Vector2(630, 0)
 repeat_times = 4
 
 [node name="Sprite" type="Sprite2D" parent="City03" unique_id=397492224]
-position = Vector2(18, -2)
 texture = ExtResource("2_wfmyo")
 
 [node name="City02" type="Parallax2D" parent="." unique_id=494313118]
@@ -53,7 +53,12 @@ repeat_times = 4
 [node name="Sprite" type="Sprite2D" parent="City02" unique_id=1434791849]
 texture = ExtResource("2_lnwny")
 
+[node name="Bottom" type="Sprite2D" parent="City02" unique_id=892041703]
+position = Vector2(0, 360)
+texture = ExtResource("6_kq8st")
+
 [node name="Smog" type="Parallax2D" parent="." unique_id=840588944]
+visible = false
 scroll_scale = Vector2(0.35, 0.35)
 scroll_offset = Vector2(0, 50)
 repeat_size = Vector2(630, 0)
