@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs0mnmhwn28df"
-path="res://.godot/imported/death_particles_phase.png-bdf9c44eb9b3bea2cf158451615e7216.ctex"
+uid="uid://b3c13v8r2ybmb"
+path="res://.godot/imported/exit_particles.png-1dacb86a45f3e58713894ab0ba10c919.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/spritesheets/death_particles_phase.png"
-dest_files=["res://.godot/imported/death_particles_phase.png-bdf9c44eb9b3bea2cf158451615e7216.ctex"]
+source_file="res://assets/spritesheets/particles/exit_particles.png"
+dest_files=["res://.godot/imported/exit_particles.png-1dacb86a45f3e58713894ab0ba10c919.ctex"]
 
 [params]
 

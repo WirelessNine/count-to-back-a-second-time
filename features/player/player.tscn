@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://c4fiflltc7hif" path="res://features/player/player.gd" id="1_6xbq4"]
 [ext_resource type="Material" uid="uid://bcwn8jfhqxji5" path="res://resources/materials/color_replace_material.tres" id="2_y2cyt"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_7mbft"]
-[ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/death_particles.png" id="4_kt1oa"]
-[ext_resource type="Texture2D" uid="uid://cs0mnmhwn28df" path="res://assets/spritesheets/death_particles_phase.png" id="6_y2cyt"]
-[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/exit_particles.png" id="7_kt1oa"]
+[ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/particles/death_particles.png" id="4_kt1oa"]
+[ext_resource type="Texture2D" uid="uid://cs0mnmhwn28df" path="res://assets/spritesheets/particles/death_particles_phase.png" id="6_y2cyt"]
+[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="7_kt1oa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yewv4"]
 atlas = ExtResource("3_7mbft")

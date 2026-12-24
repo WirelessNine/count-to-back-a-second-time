@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxb3o8e88dfoe"]
 
-[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/exit_particles.png" id="1_kafs0"]
+[ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="1_kafs0"]
 [ext_resource type="Material" uid="uid://dy75icbob0wjb" path="res://features/player/phase_particles.tres" id="2_abtwr"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_e6w2b"]

@@ -19,7 +19,9 @@
 		{
 			"uuid": "515098f2-c34b-466a-b1a3-9b6644581e28",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"fba0b9ab-0014-4f5b-ad8d-3592c646d065"
+			]
 		},
 		{
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
@@ -331,6 +333,13 @@
 		{
 			"uuid": "62148629-db3f-4584-898b-137a48ed7307",
 			"title": "Add particle collisions",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "fba0b9ab-0014-4f5b-ad8d-3592c646d065",
+			"title": "Add fog particles",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
