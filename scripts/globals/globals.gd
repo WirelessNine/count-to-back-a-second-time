@@ -17,6 +17,9 @@ enum CompletionStatus {
 	STAR,
 }
 
+const PITCH_MIN: float = 0.6
+const PITCH_MAX: float = 1.5
+
 const LEVELS: Array[PackedScene] = [
 	preload("uid://caa3dvbmg7v1a"),
 	preload("uid://bd0okxbjn7f4r"),
@@ -37,6 +40,7 @@ var has_title_screen_started: bool = false
 
 @onready var teleport_timer: Timer = %TeleportTimer
 @onready var death_sfx: AudioStreamPlayer = %DeathSFX
+@onready var pitch_sfx: AudioStreamPlayer = %PitchSFX
 
 @onready var thunder_player: AnimationPlayer = %ThunderPlayer
 @onready var thunder_timer: Timer = %ThunderTimer
@@ -53,17 +57,30 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	current_level_time += delta
 
+	if teleport_timer.is_stopped():
+		return
+
+	var progress: float = 1.0 - (teleport_timer.time_left / teleport_timer.wait_time)
+	progress = clampf(progress, 0.0, 1.0)
+
+	pitch_sfx.pitch_scale = lerpf(PITCH_MIN, PITCH_MAX, progress * progress)
+
 
 func start_timer(wait_time: float) -> void:
 	teleport_timer.start(wait_time)
 
 	teleport_started.emit()
 
+	pitch_sfx.pitch_scale = PITCH_MIN
+	pitch_sfx.play()
+
 
 func stop_timer() -> void:
 	teleport_timer.stop()
 
 	teleport_ended.emit()
+
+	pitch_sfx.stop()
 
 
 func set_teleport_uses(amount: int) -> void:
