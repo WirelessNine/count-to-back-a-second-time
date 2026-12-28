@@ -11,14 +11,14 @@ config_version=5
 [application]
 
 config/name="Count To Back: A Second Time"
-run/main_scene="uid://ca3xuoj3xnkkb"
+run/main_scene="uid://bnwnvj5y20b6k"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Globals="*uid://b2jdjk8hw5f4m"
 Transition="*uid://bgwwfokimvr20"
+Globals="*uid://bvyld0s6c5vg5"
 
 [debug]
 

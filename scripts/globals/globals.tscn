@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bvyld0s6c5vg5"]
+
+[ext_resource type="Script" uid="uid://b2jdjk8hw5f4m" path="res://scripts/globals/globals.gd" id="1_bbiom"]
+
+[node name="Globals" type="Node" unique_id=217955948]
+script = ExtResource("1_bbiom")
+
+[node name="TeleportTimer" type="Timer" parent="." unique_id=995474498]
+unique_name_in_owner = true
+process_callback = 0
+one_shot = true

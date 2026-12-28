@@ -6,7 +6,7 @@
 
 [node name="BGRain" type="CPUParticles2D" parent="." unique_id=1547959967]
 z_index = -2
-amount = 64
+amount = 128
 texture = ExtResource("1_y8tyi")
 lifetime = 1.5
 preprocess = 1.5
@@ -25,7 +25,7 @@ color = Color(1, 1, 1, 0.36078432)
 
 [node name="FGRain" type="CPUParticles2D" parent="." unique_id=332373260]
 z_index = 1
-amount = 16
+amount = 48
 texture = ExtResource("1_y8tyi")
 lifetime = 1.5
 preprocess = 1.5
