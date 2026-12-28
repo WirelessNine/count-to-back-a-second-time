@@ -36,6 +36,7 @@ var current_level_time: float = 0.0
 var has_title_screen_started: bool = false
 
 @onready var teleport_timer: Timer = %TeleportTimer
+@onready var death_sfx: AudioStreamPlayer = %DeathSFX
 
 
 func _ready() -> void:

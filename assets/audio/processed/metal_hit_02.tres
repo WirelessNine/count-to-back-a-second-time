@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://56ycnh7fo6w"]
+
+[ext_resource type="AudioStream" uid="uid://dv4vpq115drvb" path="res://assets/audio/raw/death/metal_hit_02.wav" id="1_0ra0c"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("1_0ra0c")

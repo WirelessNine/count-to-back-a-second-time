@@ -73,10 +73,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ku323"]
-size = Vector2(16, 7)
+size = Vector2(16, 11)
 
 [node name="JumpPad" type="Area2D" unique_id=328994838]
-collision_layer = 0
+collision_layer = 32
 collision_mask = 2
 script = ExtResource("1_ca5gn")
 
@@ -89,5 +89,5 @@ frame = 6
 frame_progress = 1.0
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1418457670]
-position = Vector2(0, 4.5)
+position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_ku323")

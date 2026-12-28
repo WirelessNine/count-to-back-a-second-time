@@ -1,0 +1,16 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c3xvfe36x1agm"]
+
+[ext_resource type="AudioStream" uid="uid://bqqq54yfy85bp" path="res://assets/audio/raw/land_impact/impact_01.wav" id="1_3ps06"]
+[ext_resource type="AudioStream" uid="uid://bibnbk328btwy" path="res://assets/audio/raw/land_impact/impact_02.wav" id="2_te1hh"]
+[ext_resource type="AudioStream" uid="uid://bresar6lopkjw" path="res://assets/audio/raw/land_impact/impact_03.wav" id="3_k2td6"]
+[ext_resource type="AudioStream" uid="uid://bpkcdpnvepx2" path="res://assets/audio/raw/land_impact/impact_04.wav" id="4_hurvd"]
+[ext_resource type="AudioStream" uid="uid://bbcrrjxfho5wm" path="res://assets/audio/raw/land_impact/impact_05.wav" id="5_c8bws"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 5
+stream_0/stream = ExtResource("1_3ps06")
+stream_1/stream = ExtResource("2_te1hh")
+stream_2/stream = ExtResource("3_k2td6")
+stream_3/stream = ExtResource("4_hurvd")
+stream_4/stream = ExtResource("5_c8bws")

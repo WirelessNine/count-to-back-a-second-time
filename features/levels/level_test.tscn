@@ -74,7 +74,7 @@ follow_y = true
 metadata/_custom_type_script = "uid://ba10wk6nkn7sr"
 
 [node name="Player" parent="Components" unique_id=1719595815 instance=ExtResource("5_ayxd4")]
-position = Vector2(-248, 40)
+position = Vector2(-255, 40)
 
 [node name="TeleportPoint" parent="Components" unique_id=1100594014 instance=ExtResource("6_uo864")]
 position = Vector2(0, -224)

@@ -1,0 +1,18 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dreu636jaogy8"]
+
+[ext_resource type="AudioStream" uid="uid://krrkw4f3e7i3" path="res://assets/audio/raw/swoosh/swoosh_01.wav" id="1_umv5i"]
+[ext_resource type="AudioStream" uid="uid://c2q6hk00ndovi" path="res://assets/audio/raw/swoosh/swoosh_02.wav" id="2_v2mhx"]
+[ext_resource type="AudioStream" uid="uid://chnxbr32otl3" path="res://assets/audio/raw/swoosh/swoosh_03.wav" id="3_vf2ri"]
+[ext_resource type="AudioStream" uid="uid://b536xfnd4hgm6" path="res://assets/audio/raw/swoosh/swoosh_04.wav" id="4_k5pl5"]
+[ext_resource type="AudioStream" uid="uid://eo0eehdena11" path="res://assets/audio/raw/swoosh/swoosh_05.wav" id="5_tq0e1"]
+[ext_resource type="AudioStream" uid="uid://mhnwrrl3k52r" path="res://assets/audio/raw/swoosh/swoosh_06.wav" id="6_u7c6v"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 6
+stream_0/stream = ExtResource("1_umv5i")
+stream_1/stream = ExtResource("2_v2mhx")
+stream_2/stream = ExtResource("3_vf2ri")
+stream_3/stream = ExtResource("4_k5pl5")
+stream_4/stream = ExtResource("5_tq0e1")
+stream_5/stream = ExtResource("6_u7c6v")

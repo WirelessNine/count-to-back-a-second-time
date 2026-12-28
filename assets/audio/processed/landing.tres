@@ -1,0 +1,16 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://c5qnb5v5el4cc"]
+
+[ext_resource type="AudioStream" uid="uid://os2mon32k7pe" path="res://assets/audio/raw/land_footstep/land_01.wav" id="1_r0lrn"]
+[ext_resource type="AudioStream" uid="uid://cclu1uu1ddvyp" path="res://assets/audio/raw/land_footstep/land_02.wav" id="2_upjof"]
+[ext_resource type="AudioStream" uid="uid://c2wi7kus2q6jh" path="res://assets/audio/raw/land_footstep/land_03.wav" id="3_hkc4i"]
+[ext_resource type="AudioStream" uid="uid://b7iql0jpkcwgv" path="res://assets/audio/raw/land_footstep/land_04.wav" id="4_pgndu"]
+[ext_resource type="AudioStream" uid="uid://dlqnno5io1d26" path="res://assets/audio/raw/land_footstep/land_05.wav" id="5_dllva"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 5
+stream_0/stream = ExtResource("1_r0lrn")
+stream_1/stream = ExtResource("2_upjof")
+stream_2/stream = ExtResource("3_hkc4i")
+stream_3/stream = ExtResource("4_pgndu")
+stream_4/stream = ExtResource("5_dllva")

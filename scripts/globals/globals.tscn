@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bvyld0s6c5vg5"]
 
 [ext_resource type="Script" uid="uid://b2jdjk8hw5f4m" path="res://scripts/globals/globals.gd" id="1_bbiom"]
+[ext_resource type="AudioStream" uid="uid://btwd06o74lktd" path="res://assets/audio/processed/death.tres" id="2_1kk6l"]
 
 [node name="Globals" type="Node" unique_id=217955948]
 script = ExtResource("1_bbiom")
@@ -9,3 +10,9 @@ script = ExtResource("1_bbiom")
 unique_name_in_owner = true
 process_callback = 0
 one_shot = true
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=788376659]
+unique_name_in_owner = true
+stream = ExtResource("2_1kk6l")
+volume_db = -15.0
+bus = &"SFX"

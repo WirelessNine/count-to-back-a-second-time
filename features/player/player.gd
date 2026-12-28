@@ -36,11 +36,19 @@ var can_jump: bool = true
 var is_in_phase_mode: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
+
+@onready var jump_pad_area: Area2D = %JumpPadArea
+
 @onready var death_particles: CPUParticles2D = %DeathParticles
 @onready var death_phase_particles: CPUParticles2D = %DeathPhaseParticles
 @onready var phase_particles: CPUParticles2D = %PhaseParticles
+
 @onready var coyote_timer: Timer = %CoyoteTimer
 @onready var reaction_timer: Timer = %ReactionTimer
+
+@onready var jump_sfx: AudioStreamPlayer = %JumpSFX
+@onready var land_sfx: AudioStreamPlayer = %LandSFX
+@onready var land_heavy_sfx: AudioStreamPlayer = %LandHeavySFX
 
 
 func _physics_process(delta: float) -> void:
@@ -48,7 +56,14 @@ func _physics_process(delta: float) -> void:
 	_handle_jumping(delta)
 	_handle_visuals(delta)
 
+	var was_on_floor: bool = is_on_floor()
+	var fall_speed: float = velocity.y
+
 	move_and_slide()
+
+	if not was_on_floor and is_on_floor() and fall_speed > 200.0:
+		if not jump_pad_area.has_overlapping_areas():
+			_handle_landing(fall_speed)
 
 
 ##The player is peacefully put to sleep.
@@ -160,6 +175,8 @@ func _handle_jumping(delta: float) -> void:
 		can_jump = false
 		velocity.y = JUMP_FORCE
 
+		jump_sfx.play()
+
 	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
 		velocity.y *= JUMP_REDUCTION
 
@@ -187,6 +204,22 @@ func _handle_visuals(delta: float) -> void:
 		var rotation_weight: float = 1.0 - exp(-SPIN_LAND_SPEED * delta)
 
 		sprite.rotation = lerp_angle(sprite.rotation, target_rotation, rotation_weight)
+
+
+func _handle_landing(fall_speed: float) -> void:
+	if fall_speed < 250:
+		land_sfx.volume_db = -15.0
+	elif fall_speed < 350.0:
+		land_sfx.volume_db = -10.0
+	else:
+		land_sfx.volume_db = 0.0
+
+	if fall_speed > 450.0:
+		var camera: FollowCamera2D = get_viewport().get_camera_2d()
+		camera.shake_strength = 5.0
+		land_heavy_sfx.play()
+
+	land_sfx.play()
 
 
 func _check_for_ice() -> float:

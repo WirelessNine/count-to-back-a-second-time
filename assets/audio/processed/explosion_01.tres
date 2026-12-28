@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cobsogjywilga"]
+
+[ext_resource type="AudioStream" uid="uid://cga54mcakfeei" path="res://assets/audio/raw/death/explosion_01.wav" id="1_eidd0"]
+
+[resource]
+random_pitch = 1.1553527
+streams_count = 1
+stream_0/stream = ExtResource("1_eidd0")

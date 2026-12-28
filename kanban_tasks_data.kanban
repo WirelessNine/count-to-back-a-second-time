@@ -13,7 +13,6 @@
 			"tasks": [
 				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
 				"951ab16a-3423-4346-aa43-835f8e3a9090",
-				"6ad48133-1003-47ac-abea-e5720ce1c54f",
 				"7a2e9cbd-a901-4655-8fe1-43226dcedbe7",
 				"632db1fe-abef-4914-98ab-5324eb972a96",
 				"894b34df-3fd3-4ed5-bdba-85f4de1338da",
@@ -25,7 +24,9 @@
 				"83202f6d-0d2e-46ce-9497-388fbab5773f",
 				"cb2f1267-5d23-48e9-8123-a942c2663282",
 				"359c99f7-c3a2-4f64-8df3-9806527b0adf",
-				"fda1f698-a132-4d0c-8cc9-87d42309b814"
+				"fda1f698-a132-4d0c-8cc9-87d42309b814",
+				"a9f172c9-6d26-4989-9600-38b408af925a",
+				"15bd3e2d-b7fd-44a7-b907-006625676fe2"
 			]
 		},
 		{
@@ -37,6 +38,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"6ad48133-1003-47ac-abea-e5720ce1c54f",
 				"f7c5642b-560a-44d4-9771-c4cf8aad5c2f",
 				"2c282b82-977d-41e7-b816-5abe627d2201",
 				"64a43fa6-75c1-43bd-ab67-a166aac6b9de",
@@ -273,7 +275,7 @@
 		},
 		{
 			"uuid": "6ad48133-1003-47ac-abea-e5720ce1c54f",
-			"title": "Add sound effects",
+			"title": "Add some sound effects",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
@@ -491,6 +493,20 @@
 		{
 			"uuid": "fda1f698-a132-4d0c-8cc9-87d42309b814",
 			"title": "Add sticky walls and ceilings",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "a9f172c9-6d26-4989-9600-38b408af925a",
+			"title": "Add player land particles",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "15bd3e2d-b7fd-44a7-b907-006625676fe2",
+			"title": "Add crusher obstacle",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

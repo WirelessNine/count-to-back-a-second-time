@@ -62,6 +62,7 @@ func restart() -> void:
 
 	player.kill()
 	shake_camera(10.0)
+	Globals.death_sfx.play()
 	Globals.stop_timer()
 	Globals.stop_level_time()
 
