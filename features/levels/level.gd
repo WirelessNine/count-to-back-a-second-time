@@ -35,7 +35,7 @@ func _ready() -> void:
 	if death_bounds:
 		death_bounds.body_entered.connect(_on_death_bounds_body_entered.unbind(1))
 
-	Globals.teleport_timer.timeout.connect(restart)
+	Globals.teleport_timer.timeout.connect(stop_teleporting)
 
 
 func _unhandled_input(event: InputEvent) -> void:

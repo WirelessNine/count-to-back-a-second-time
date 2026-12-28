@@ -36,6 +36,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"13850db6-2894-4310-97f1-ea838e1c871b",
 				"632db1fe-abef-4914-98ab-5324eb972a96",
 				"7a2e9cbd-a901-4655-8fe1-43226dcedbe7",
 				"6ad48133-1003-47ac-abea-e5720ce1c54f",
@@ -507,6 +508,13 @@
 		{
 			"uuid": "15bd3e2d-b7fd-44a7-b907-006625676fe2",
 			"title": "Add crusher obstacle",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "13850db6-2894-4310-97f1-ea838e1c871b",
+			"title": "Make player teleport back on timeout",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
