@@ -38,6 +38,9 @@ var has_title_screen_started: bool = false
 @onready var teleport_timer: Timer = %TeleportTimer
 @onready var death_sfx: AudioStreamPlayer = %DeathSFX
 
+@onready var thunder_player: AnimationPlayer = %ThunderPlayer
+@onready var thunder_timer: Timer = %ThunderTimer
+
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color("141b27"))
@@ -114,3 +117,9 @@ func _populate_level_dictionaries() -> void:
 	for x: int in LEVELS.size():
 		level_statuses[x] = CompletionStatus.UNCOMPLETED
 		level_times[x] = 0.0
+
+
+func _on_thunder_timer_timeout() -> void:
+	thunder_player.play(&"thunder")
+
+	thunder_timer.start(randf_range(30.0, 80.0))

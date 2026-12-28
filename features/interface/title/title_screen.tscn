@@ -46,6 +46,7 @@ position = Vector2(-101, -317)
 position = Vector2(-428, -33)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1912420817]
+layer = 2
 
 [node name="TitleScreen" type="MarginContainer" parent="CanvasLayer" unique_id=1790605760]
 anchors_preset = 15
