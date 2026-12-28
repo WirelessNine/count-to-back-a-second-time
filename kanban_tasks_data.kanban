@@ -13,7 +13,6 @@
 			"tasks": [
 				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
 				"951ab16a-3423-4346-aa43-835f8e3a9090",
-				"7a2e9cbd-a901-4655-8fe1-43226dcedbe7",
 				"632db1fe-abef-4914-98ab-5324eb972a96",
 				"894b34df-3fd3-4ed5-bdba-85f4de1338da",
 				"67060f70-0530-4296-a1de-2eb96c309714",
@@ -38,6 +37,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"7a2e9cbd-a901-4655-8fe1-43226dcedbe7",
 				"6ad48133-1003-47ac-abea-e5720ce1c54f",
 				"f7c5642b-560a-44d4-9771-c4cf8aad5c2f",
 				"2c282b82-977d-41e7-b816-5abe627d2201",
@@ -408,7 +408,7 @@
 		},
 		{
 			"uuid": "7a2e9cbd-a901-4655-8fe1-43226dcedbe7",
-			"title": "Add rain and wind ambience",
+			"title": "Add wind ambience",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

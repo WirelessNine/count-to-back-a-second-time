@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2jdjk8hw5f4m" path="res://scripts/globals/globals.gd" id="1_bbiom"]
 [ext_resource type="AudioStream" uid="uid://btwd06o74lktd" path="res://assets/audio/processed/death.tres" id="2_1kk6l"]
+[ext_resource type="AudioStream" uid="uid://bdoeyg8xgk8py" path="res://assets/audio/raw/ambience/wind.wav" id="3_a766f"]
 
 [node name="Globals" type="Node" unique_id=217955948]
 script = ExtResource("1_bbiom")
@@ -15,4 +16,10 @@ one_shot = true
 unique_name_in_owner = true
 stream = ExtResource("2_1kk6l")
 volume_db = -15.0
+bus = &"SFX"
+
+[node name="WindSFX" type="AudioStreamPlayer" parent="." unique_id=1841749210]
+stream = ExtResource("3_a766f")
+volume_db = -10.0
+autoplay = true
 bus = &"SFX"
