@@ -7,6 +7,7 @@ var is_collected: bool = false
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var ambient_particles: CPUParticles2D = %AmbientParticles
 @onready var collect_particles: CPUParticles2D = %CollectParticles
+@onready var collect_sfx: AudioStreamPlayer = %CollectSFX
 
 
 func _ready() -> void:
@@ -22,6 +23,7 @@ func _on_body_entered() -> void:
 	is_collected = true
 	ambient_particles.emitting = false
 	collect_particles.emitting = true
+	collect_sfx.play()
 	sprite.play(&"collect")
 
 	collected.emit()

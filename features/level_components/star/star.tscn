@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1ffkxerks3bi" path="res://features/level_components/star/star.gd" id="1_r7q11"]
 [ext_resource type="SpriteFrames" uid="uid://dwr44jn10omso" path="res://features/level_components/star/star.tres" id="2_srm75"]
 [ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="3_amb1a"]
+[ext_resource type="AudioStream" uid="uid://pw5wfyfxyjsg" path="res://assets/audio/raw/other/star_motif.wav" id="4_6wcfr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i7l3i"]
 radius = 7.0
@@ -95,3 +96,8 @@ color_ramp = SubResource("Gradient_amb1a")
 hue_variation_min = -0.010000022
 hue_variation_max = 0.009999977
 anim_offset_max = 1.0
+
+[node name="CollectSFX" type="AudioStreamPlayer" parent="." unique_id=1538479061]
+unique_name_in_owner = true
+stream = ExtResource("4_6wcfr")
+volume_db = -3.0
