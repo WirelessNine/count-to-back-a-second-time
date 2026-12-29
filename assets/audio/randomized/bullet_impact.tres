@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://d1gmqgds6oei5"]
+
+[ext_resource type="AudioStream" uid="uid://cgvmjhdjc47d" path="res://assets/audio/raw/other/bullet_impact_01.wav" id="1_0ss3o"]
+[ext_resource type="AudioStream" uid="uid://b6weo1s6twa2g" path="res://assets/audio/raw/other/bullet_impact_02.wav" id="2_m1grx"]
+[ext_resource type="AudioStream" uid="uid://chx2bvyrx1yau" path="res://assets/audio/raw/other/bullet_impact_03.wav" id="3_b14vu"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 3
+stream_0/stream = ExtResource("1_0ss3o")
+stream_1/stream = ExtResource("2_m1grx")
+stream_2/stream = ExtResource("3_b14vu")

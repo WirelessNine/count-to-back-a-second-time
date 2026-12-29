@@ -7,6 +7,7 @@ var direction := Vector2.ZERO
 @onready var collision_shape: CollisionShape2D = %CollisionShape
 @onready var ambient_particles: CPUParticles2D = %AmbientParticles
 @onready var explosion_particles: CPUParticles2D = %ExplosionParticles
+@onready var impact_sfx: AudioStreamPlayer2D = %ImpactSFX
 
 
 func _ready() -> void:
@@ -23,6 +24,7 @@ func _on_body_entered(_body: Node2D) -> void:
 
 	ambient_particles.emitting = false
 	explosion_particles.emitting = true
+	impact_sfx.play()
 
 	var tween: Tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.set_parallel()

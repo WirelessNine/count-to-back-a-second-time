@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://tf1miqmgmq72"]
+
+[ext_resource type="AudioStream" uid="uid://7brjwgcxddff" path="res://assets/audio/raw/other/turret_shoot.wav" id="1_cw71l"]
+
+[resource]
+random_pitch = 1.0905077
+streams_count = 1
+stream_0/stream = ExtResource("1_cw71l")

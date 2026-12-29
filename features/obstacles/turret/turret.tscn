@@ -2,6 +2,7 @@
 
 [ext_resource type="SpriteFrames" uid="uid://df33dgvgfv3c2" path="res://features/obstacles/turret/turret.tres" id="1_f7n17"]
 [ext_resource type="Script" uid="uid://dcp10jeddrm4p" path="res://features/obstacles/turret/turret.gd" id="2_rtiat"]
+[ext_resource type="AudioStream" uid="uid://tf1miqmgmq72" path="res://assets/audio/randomized/turret_shoot.tres" id="3_0thv2"]
 
 [sub_resource type="Curve" id="Curve_0thv2"]
 _data = [Vector2(0, 0.70786524), 0.0, -7.162119, 0, 0, Vector2(0.2989691, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -49,5 +50,12 @@ scale_amount_max = 2.5
 scale_amount_curve = SubResource("Curve_0thv2")
 color = Color(0.8147413, 1.3332863, 1.4369954, 1)
 color_ramp = SubResource("Gradient_8s2r8")
+
+[node name="ShootSFX" type="AudioStreamPlayer2D" parent="." unique_id=436870984]
+unique_name_in_owner = true
+stream = ExtResource("3_0thv2")
+volume_db = -5.0
+max_distance = 120.0
+attenuation = 0.35355335
 
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
