@@ -6,6 +6,7 @@ extends Area2D
 var direction := Vector2.ZERO
 
 @onready var sprite: AnimatedSprite2D = %Sprite
+@onready var touch_sfx: AudioStreamPlayer2D = %TouchSFX
 
 
 func _ready() -> void:
@@ -25,3 +26,4 @@ func _on_body_entered(body: Node2D) -> void:
 		player.velocity.y = directional_force.y
 
 	sprite.play(&"launch")
+	touch_sfx.play()

@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bvyld0s6c5vg5"]
 
 [ext_resource type="Script" uid="uid://b2jdjk8hw5f4m" path="res://scripts/globals/globals.gd" id="1_bbiom"]
-[ext_resource type="AudioStream" uid="uid://btwd06o74lktd" path="res://assets/audio/processed/death.tres" id="2_1kk6l"]
+[ext_resource type="AudioStream" uid="uid://btwd06o74lktd" path="res://assets/audio/synchronized/death.tres" id="2_1kk6l"]
 [ext_resource type="AudioStream" uid="uid://bdoeyg8xgk8py" path="res://assets/audio/raw/ambience/wind.wav" id="3_a766f"]
 [ext_resource type="AudioStream" uid="uid://bvrcp2hgx88nx" path="res://assets/audio/raw/ambience/phase_pitch.wav" id="4_ikj6e"]
-[ext_resource type="AudioStream" uid="uid://dlwnb7sytelk" path="res://assets/audio/processed/thunder.tres" id="4_s5dj3"]
-[ext_resource type="AudioStream" uid="uid://biho6ucsxjf0y" path="res://assets/audio/processed/phase_start.tres" id="5_ybtf7"]
-[ext_resource type="AudioStream" uid="uid://dcuq3y0okinxw" path="res://assets/audio/processed/phase_end.tres" id="6_evhe6"]
+[ext_resource type="AudioStream" uid="uid://dlwnb7sytelk" path="res://assets/audio/randomized/thunder.tres" id="4_s5dj3"]
+[ext_resource type="AudioStream" uid="uid://biho6ucsxjf0y" path="res://assets/audio/randomized/phase_start.tres" id="5_ybtf7"]
+[ext_resource type="AudioStream" uid="uid://dcuq3y0okinxw" path="res://assets/audio/randomized/phase_end.tres" id="6_evhe6"]
 
 [sub_resource type="Animation" id="Animation_s5dj3"]
 length = 0.001

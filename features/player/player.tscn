@@ -5,10 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_7mbft"]
 [ext_resource type="Texture2D" uid="uid://c6lo4l2vs43tf" path="res://assets/spritesheets/particles/death_particles.png" id="4_kt1oa"]
 [ext_resource type="Texture2D" uid="uid://cs0mnmhwn28df" path="res://assets/spritesheets/particles/death_particles_phase.png" id="6_y2cyt"]
-[ext_resource type="AudioStream" uid="uid://dreu636jaogy8" path="res://assets/audio/processed/swoosh.tres" id="7_7mbft"]
+[ext_resource type="AudioStream" uid="uid://dreu636jaogy8" path="res://assets/audio/randomized/swoosh.tres" id="7_7mbft"]
 [ext_resource type="Texture2D" uid="uid://b3c13v8r2ybmb" path="res://assets/spritesheets/particles/exit_particles.png" id="7_kt1oa"]
-[ext_resource type="AudioStream" uid="uid://c5qnb5v5el4cc" path="res://assets/audio/processed/landing.tres" id="8_kt1oa"]
-[ext_resource type="AudioStream" uid="uid://c3xvfe36x1agm" path="res://assets/audio/processed/land_impact.tres" id="9_k34i2"]
+[ext_resource type="AudioStream" uid="uid://c5qnb5v5el4cc" path="res://assets/audio/randomized/land_soft.tres" id="8_kt1oa"]
+[ext_resource type="AudioStream" uid="uid://c3xvfe36x1agm" path="res://assets/audio/randomized/land_hard.tres" id="9_k34i2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7mbft"]
 atlas = ExtResource("3_7mbft")
@@ -270,6 +270,9 @@ color = Color(1.1996135, 0.835856, 0.93845433, 1)
 hue_variation_min = -0.010000022
 hue_variation_max = 0.009999977
 anim_offset_max = 1.0
+
+[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=888295832]
+current = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=485832211]
 shape = SubResource("CircleShape2D_rp718")

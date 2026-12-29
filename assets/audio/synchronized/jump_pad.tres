@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamSynchronized" format=3 uid="uid://c2qviotxkpw2v"]
+
+[ext_resource type="AudioStream" uid="uid://bqqag2vl8mx8t" path="res://assets/audio/randomized/clothing_thud.tres" id="1_tfea2"]
+[ext_resource type="AudioStream" uid="uid://dreu636jaogy8" path="res://assets/audio/randomized/swoosh.tres" id="2_l4b0f"]
+
+[resource]
+stream_count = 2
+stream_0/stream = ExtResource("1_tfea2")
+stream_0/volume = 6.0
+stream_1/stream = ExtResource("2_l4b0f")
+stream_1/volume = 12.0

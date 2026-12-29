@@ -1,8 +1,8 @@
 [gd_resource type="AudioStreamSynchronized" format=3 uid="uid://btwd06o74lktd"]
 
-[ext_resource type="AudioStream" uid="uid://bub7w83d64tly" path="res://assets/audio/processed/metal_hit_01.tres" id="1_a78t7"]
-[ext_resource type="AudioStream" uid="uid://56ycnh7fo6w" path="res://assets/audio/processed/metal_hit_02.tres" id="2_4a683"]
-[ext_resource type="AudioStream" uid="uid://vcioxn33trva" path="res://assets/audio/processed/metal_hit_03.tres" id="3_p2vns"]
+[ext_resource type="AudioStream" uid="uid://bub7w83d64tly" path="res://assets/audio/randomized/metal_hit_01.tres" id="1_a78t7"]
+[ext_resource type="AudioStream" uid="uid://56ycnh7fo6w" path="res://assets/audio/randomized/metal_hit_02.tres" id="2_4a683"]
+[ext_resource type="AudioStream" uid="uid://vcioxn33trva" path="res://assets/audio/randomized/metal_hit_03.tres" id="3_p2vns"]
 [ext_resource type="AudioStream" uid="uid://cga54mcakfeei" path="res://assets/audio/raw/death/explosion_01.wav" id="4_a78t7"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_d5pno"]

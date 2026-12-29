@@ -29,12 +29,15 @@
 		{
 			"uuid": "515098f2-c34b-466a-b1a3-9b6644581e28",
 			"title": "Doing",
-			"tasks": []
+			"tasks": [
+				"00d68560-8430-4e94-ab38-93d2e592245f"
+			]
 		},
 		{
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"5222fe62-bb79-4b3d-8dbf-65850ca80064",
 				"aa375529-bc27-4893-83fe-726141072126",
 				"894b34df-3fd3-4ed5-bdba-85f4de1338da",
 				"5945771b-e8a8-44b1-ad79-76f129dc8a93",
@@ -531,6 +534,20 @@
 		{
 			"uuid": "aa375529-bc27-4893-83fe-726141072126",
 			"title": "Add Star sfx",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "5222fe62-bb79-4b3d-8dbf-65850ca80064",
+			"title": "Add Jump Pad SFX",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "00d68560-8430-4e94-ab38-93d2e592245f",
+			"title": "Add Turret SFX",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

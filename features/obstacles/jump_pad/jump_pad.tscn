@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dcbf20omla7n0" path="res://features/obstacles/jump_pad/jump_pad.gd" id="1_ca5gn"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="2_ku323"]
+[ext_resource type="AudioStream" uid="uid://c2qviotxkpw2v" path="res://assets/audio/synchronized/jump_pad.tres" id="3_2vbaf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6if2d"]
 atlas = ExtResource("2_ku323")
@@ -91,3 +92,11 @@ frame_progress = 1.0
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=1418457670]
 position = Vector2(0, 2.5)
 shape = SubResource("RectangleShape2D_ku323")
+
+[node name="TouchSFX" type="AudioStreamPlayer2D" parent="." unique_id=1139190731]
+unique_name_in_owner = true
+stream = ExtResource("3_2vbaf")
+max_distance = 160.0
+attenuation = 0.39229208
+max_polyphony = 3
+bus = &"SFX"
