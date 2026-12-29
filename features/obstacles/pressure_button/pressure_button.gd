@@ -8,6 +8,8 @@ extends Area2D
 var pressed: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
+@onready var press_sfx: AudioStreamPlayer2D = %PressSFX
+@onready var unpress_sfx: AudioStreamPlayer2D = %UnpressSFX
 
 
 func _init() -> void:
@@ -27,6 +29,7 @@ func _on_body_entered() -> void:
 
 		activate_targets(true)
 		sprite.play(&"pressed")
+		press_sfx.play()
 
 
 func _on_body_exited() -> void:
@@ -38,3 +41,4 @@ func _on_body_exited() -> void:
 
 		activate_targets(false)
 		sprite.play(&"unpressed")
+		unpress_sfx.play()

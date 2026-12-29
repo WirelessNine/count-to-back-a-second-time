@@ -18,6 +18,7 @@ var is_opened: bool = false
 
 @onready var sprite: AnimatedSprite2D = %Sprite
 @onready var collision_shape: CollisionShape2D = %CollisionShape
+@onready var toggle_sfx: AudioStreamPlayer2D = %ToggleSFX
 @onready var open_timer: Timer = %OpenTimer
 
 
@@ -45,6 +46,7 @@ func activate() -> void:
 
 	sprite.play(&"close" if not is_opened else &"open")
 	collision_shape.set_deferred(&"disabled", is_opened)
+	toggle_sfx.play()
 
 	toggle_timer()
 

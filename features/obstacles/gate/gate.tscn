@@ -2,9 +2,26 @@
 
 [ext_resource type="Script" uid="uid://wdb73i5x1d11" path="res://features/obstacles/gate/gate.gd" id="1_s23py"]
 [ext_resource type="SpriteFrames" uid="uid://ctsx8lmgjshhs" path="res://features/obstacles/gate/gate.tres" id="2_k458u"]
+[ext_resource type="AudioStream" uid="uid://dgue6af4w0olc" path="res://assets/audio/raw/other/gate_01.wav" id="3_ywb33"]
+[ext_resource type="AudioStream" uid="uid://v2wq56jvu4bp" path="res://assets/audio/raw/other/gate_02.wav" id="4_nixf4"]
+[ext_resource type="AudioStream" uid="uid://g01h0byfehrk" path="res://assets/audio/raw/other/gate_03.wav" id="5_f4uo4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k458u"]
 size = Vector2(14, 48)
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_7w1tf"]
+stream_count = 3
+stream_0/stream = ExtResource("3_ywb33")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("4_nixf4")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("5_f4uo4")
+stream_2/volume = 0.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ybtf7"]
+random_pitch = 1.0293022
+streams_count = 1
+stream_0/stream = SubResource("AudioStreamSynchronized_7w1tf")
 
 [node name="Gate" type="StaticBody2D" unique_id=1247423640]
 script = ExtResource("1_s23py")
@@ -12,11 +29,19 @@ script = ExtResource("1_s23py")
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=225164249]
 unique_name_in_owner = true
 sprite_frames = ExtResource("2_k458u")
-animation = &"close"
+animation = &"closed"
+frame_progress = 0.52200246
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=2027440705]
 unique_name_in_owner = true
 shape = SubResource("RectangleShape2D_k458u")
+
+[node name="ToggleSFX" type="AudioStreamPlayer2D" parent="." unique_id=480660124]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_ybtf7")
+max_distance = 250.0
+attenuation = 0.39229205
+max_polyphony = 3
 
 [node name="OpenTimer" type="Timer" parent="." unique_id=1532830701]
 unique_name_in_owner = true

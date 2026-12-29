@@ -1,22 +1,25 @@
 [gd_resource type="AudioStreamSynchronized" format=3 uid="uid://btwd06o74lktd"]
 
-[ext_resource type="AudioStream" uid="uid://bub7w83d64tly" path="res://assets/audio/randomized/metal_hit_01.tres" id="1_a78t7"]
-[ext_resource type="AudioStream" uid="uid://56ycnh7fo6w" path="res://assets/audio/randomized/metal_hit_02.tres" id="2_4a683"]
-[ext_resource type="AudioStream" uid="uid://vcioxn33trva" path="res://assets/audio/randomized/metal_hit_03.tres" id="3_p2vns"]
-[ext_resource type="AudioStream" uid="uid://cga54mcakfeei" path="res://assets/audio/raw/death/explosion_01.wav" id="4_a78t7"]
+[ext_resource type="AudioStream" uid="uid://bub7w83d64tly" path="res://assets/audio/randomized/metal_hit_01.tres" id="1_72tna"]
+[ext_resource type="AudioStream" uid="uid://56ycnh7fo6w" path="res://assets/audio/randomized/metal_hit_02.tres" id="2_58xmw"]
+[ext_resource type="AudioStream" uid="uid://vcioxn33trva" path="res://assets/audio/randomized/metal_hit_03.tres" id="3_0r22v"]
+[ext_resource type="AudioStream" uid="uid://cga54mcakfeei" path="res://assets/audio/raw/death/explosion_01.wav" id="4_nvwom"]
+[ext_resource type="AudioStream" uid="uid://d1gmqgds6oei5" path="res://assets/audio/randomized/bullet_impact.tres" id="5_fawrs"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_d5pno"]
 random_pitch = 1.1553527
 streams_count = 1
-stream_0/stream = ExtResource("4_a78t7")
+stream_0/stream = ExtResource("4_nvwom")
 
 [resource]
-stream_count = 4
-stream_0/stream = ExtResource("1_a78t7")
+stream_count = 5
+stream_0/stream = ExtResource("1_72tna")
 stream_0/volume = 0.0
-stream_1/stream = ExtResource("2_4a683")
+stream_1/stream = ExtResource("2_58xmw")
 stream_1/volume = 0.0
-stream_2/stream = ExtResource("3_p2vns")
+stream_2/stream = ExtResource("3_0r22v")
 stream_2/volume = 0.0
 stream_3/stream = SubResource("AudioStreamRandomizer_d5pno")
 stream_3/volume = -15.0
+stream_4/stream = ExtResource("5_fawrs")
+stream_4/volume = 3.0

@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://duosw1eraw8ic" path="res://features/obstacles/pressure_button/pressure_button.gd" id="1_rkduk"]
 [ext_resource type="SpriteFrames" uid="uid://bnm0u4758xv3v" path="res://features/obstacles/pressure_button/pressure_button.tres" id="2_npoxv"]
+[ext_resource type="AudioStream" uid="uid://bfkmymwlly24a" path="res://assets/audio/randomized/button_on.tres" id="3_nd8n1"]
+[ext_resource type="AudioStream" uid="uid://dkjv3fic8gr4s" path="res://assets/audio/randomized/button_off.tres" id="4_kiahh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_npoxv"]
 size = Vector2(30, 2)
@@ -20,3 +22,18 @@ autoplay = "default"
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=395505239]
 position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_npoxv")
+
+[node name="PressSFX" type="AudioStreamPlayer2D" parent="." unique_id=970941437]
+unique_name_in_owner = true
+stream = ExtResource("3_nd8n1")
+volume_db = -5.0
+max_distance = 120.0
+attenuation = 0.35355335
+max_polyphony = 3
+
+[node name="UnpressSFX" type="AudioStreamPlayer2D" parent="." unique_id=212691982]
+unique_name_in_owner = true
+stream = ExtResource("4_kiahh")
+volume_db = -5.0
+max_distance = 120.0
+attenuation = 0.35355335

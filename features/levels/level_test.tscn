@@ -9,8 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://chwkux7cf34ea" path="res://features/player/player.tscn" id="5_ayxd4"]
 [ext_resource type="PackedScene" uid="uid://cg5fwr4omjj0h" path="res://features/level_components/teleport_point/teleport_point.tscn" id="6_uo864"]
 [ext_resource type="PackedScene" uid="uid://b7pm58v2aix20" path="res://features/level_components/level_exit/level_exit.tscn" id="7_h38n8"]
+[ext_resource type="PackedScene" uid="uid://p67wj3crvnu4" path="res://features/obstacles/pressure_button/pressure_button.tscn" id="8_uo864"]
 [ext_resource type="PackedScene" uid="uid://by2tctxofuxaa" path="res://features/level_components/star/star.tscn" id="8_wkjpb"]
 [ext_resource type="PackedScene" uid="uid://cuc5in51655w0" path="res://features/interface/hud/interface_layer.tscn" id="9_43nb7"]
+[ext_resource type="PackedScene" uid="uid://pon4yr3axfnu" path="res://features/obstacles/gate/gate.tscn" id="9_h38n8"]
 [ext_resource type="PackedScene" uid="uid://clw3cs6olgux" path="res://features/obstacles/turret/turret.tscn" id="10_jmq3h"]
 [ext_resource type="PackedScene" uid="uid://c67w2uu7mchjf" path="res://features/levels/shared/bloom.tscn" id="11_pswu7"]
 [ext_resource type="PackedScene" uid="uid://ddtuvv40hkq51" path="res://features/levels/shared/parallax_bg.tscn" id="12_tor16"]
@@ -54,6 +56,15 @@ position = Vector2(24, 40)
 position = Vector2(24, 24)
 initial_delay = 0.4
 metadata/_edit_group_ = true
+
+[node name="PressureButton" parent="Obstacles" unique_id=1987944012 node_paths=PackedStringArray("targets") instance=ExtResource("8_uo864")]
+position = Vector2(-280, -16)
+targets = [NodePath("../Gate")]
+
+[node name="Gate" parent="Obstacles" unique_id=1247423640 instance=ExtResource("9_h38n8")]
+position = Vector2(-392, -8)
+remain_open = false
+time = 2.0
 
 [node name="Components" type="Node2D" parent="." unique_id=779239381]
 

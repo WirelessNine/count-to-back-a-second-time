@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://bfkmymwlly24a"]
+
+[ext_resource type="AudioStream" uid="uid://blg10l7udkici" path="res://assets/audio/raw/other/button_on.wav" id="1_5wbuy"]
+
+[resource]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("1_5wbuy")
