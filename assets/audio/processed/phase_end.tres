@@ -1,0 +1,7 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://dcuq3y0okinxw"]
+
+[ext_resource type="AudioStream" uid="uid://ogypi2t44rdd" path="res://assets/audio/raw/phase/phase_end.wav" id="1_ymkgx"]
+
+[resource]
+streams_count = 1
+stream_0/stream = ExtResource("1_ymkgx")

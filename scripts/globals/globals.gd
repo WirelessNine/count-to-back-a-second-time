@@ -39,8 +39,12 @@ var current_level_time: float = 0.0
 var has_title_screen_started: bool = false
 
 @onready var teleport_timer: Timer = %TeleportTimer
+
 @onready var death_sfx: AudioStreamPlayer = %DeathSFX
 @onready var pitch_sfx: AudioStreamPlayer = %PitchSFX
+
+@onready var phase_start_sfx: AudioStreamPlayer = %PhaseStartSFX
+@onready var phase_end_sfx: AudioStreamPlayer = %PhaseEndSFX
 
 @onready var thunder_player: AnimationPlayer = %ThunderPlayer
 @onready var thunder_timer: Timer = %ThunderTimer

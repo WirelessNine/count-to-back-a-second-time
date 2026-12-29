@@ -3,7 +3,7 @@ extends Node2D
 
 @export_group("Components")
 @export var player: Player2D
-@export var tp_point_visual: Sprite2D
+@export var tp_point_visual: Node2D
 @export var tiles_layer: TileMapLayer
 @export var star: Area2D
 @export var level_exit: Area2D
@@ -127,7 +127,7 @@ func go_to_title() -> void:
 
 
 func start_teleporting() -> void:
-	if not Globals.can_use_teleport() or is_winning:
+	if not Globals.can_use_teleport() or is_winning or is_restarting:
 		return
 
 	Globals.use_teleport()
@@ -142,13 +142,18 @@ func start_teleporting() -> void:
 	player.set_phase_visuals(true)
 	interface_layer.set_distortion(true)
 
-	shake_camera(1.0)
+	shake_camera(2.0)
 
 	Globals.start_timer(teleport_time)
 	Globals.player_teleport_started.emit()
 
+	Globals.phase_start_sfx.play()
+
 
 func stop_teleporting() -> void:
+	if is_winning or is_restarting:
+		return
+
 	is_teleporting = false
 
 	player.position = teleport_point
@@ -158,10 +163,12 @@ func stop_teleporting() -> void:
 	player.set_phase_visuals(false)
 	interface_layer.set_distortion(false)
 
-	shake_camera(3.0)
+	shake_camera(5.0)
 
 	Globals.stop_timer()
 	Globals.player_teleport_ended.emit()
+
+	Globals.phase_end_sfx.play()
 
 
 func shake_camera(amount: float) -> void:

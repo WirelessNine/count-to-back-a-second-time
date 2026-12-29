@@ -23,8 +23,8 @@ tiles_layer = NodePath("Visuals/Tiles")
 star = NodePath("Components/Star")
 level_exit = NodePath("Components/LevelExit")
 interface_layer = NodePath("InterfaceLayer")
-teleport_time = 15.0
-teleport_uses = 5
+teleport_time = 10.0
+teleport_uses = 20
 metadata/_custom_type_script = "uid://c47lrj08ag7dr"
 
 [node name="Visuals" type="Node2D" parent="." unique_id=1505656836]

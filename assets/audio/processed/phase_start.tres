@@ -1,0 +1,8 @@
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://biho6ucsxjf0y"]
+
+[ext_resource type="AudioStream" uid="uid://dvk4urk3ilrwr" path="res://assets/audio/raw/phase/phase_start.wav" id="1_fk2hm"]
+
+[resource]
+random_pitch = 1.0905077
+streams_count = 1
+stream_0/stream = ExtResource("1_fk2hm")

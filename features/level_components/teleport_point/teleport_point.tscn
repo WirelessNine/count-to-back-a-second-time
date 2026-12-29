@@ -3,6 +3,24 @@
 [ext_resource type="Texture2D" uid="uid://b62bu4dtgbvc0" path="res://features/level_components/teleport_point/teleport_point_texture.tres" id="1_5w2g1"]
 [ext_resource type="Script" uid="uid://c2s8lsbsvbocl" path="res://features/level_components/teleport_point/teleport_point.gd" id="2_7742o"]
 
+[sub_resource type="Curve" id="Curve_a78t7"]
+_data = [Vector2(0, 0.764045), 0.0, 0.0, 0, 0, Vector2(0.12886599, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_4a683"]
+offsets = PackedFloat32Array(0, 0.1, 0.2, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Curve" id="Curve_ai3ju"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_ai3ju"]
+offsets = PackedFloat32Array(0, 0.1, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.76862746, 1, 1, 1, 0)
+
 [sub_resource type="Animation" id="Animation_5w2g1"]
 length = 0.001
 tracks/0/type = "value"
@@ -40,13 +58,101 @@ _data = {
 &"spin": SubResource("Animation_7742o")
 }
 
-[node name="TeleportPoint" type="Sprite2D" unique_id=1100594014]
+[node name="TeleportPoint" type="Node2D" unique_id=1347943360]
+script = ExtResource("2_7742o")
+
+[node name="TeleportPoint" type="Sprite2D" parent="." unique_id=1100594014]
+unique_name_in_owner = true
 modulate = Color(1.1638972, 1.1638972, 1.1638972, 1)
 z_index = -1
 texture = ExtResource("1_5w2g1")
-script = ExtResource("2_7742o")
+
+[node name="SpawnParticles" type="CPUParticles2D" parent="." unique_id=752137523]
+unique_name_in_owner = true
+emitting = false
+amount = 24
+lifetime = 0.7
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 2
+emission_sphere_radius = 10.0
+particle_flag_align_y = true
+gravity = Vector2(0, 0)
+orbit_velocity_min = 1.0
+orbit_velocity_max = 2.0
+radial_accel_max = 150.0
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+scale_amount_curve = SubResource("Curve_a78t7")
+color = Color(1.5720325, 1.5720325, 1.5720325, 1)
+color_ramp = SubResource("Gradient_4a683")
+
+[node name="SpawnShootParticles" type="CPUParticles2D" parent="." unique_id=979460075]
+unique_name_in_owner = true
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 2
+emission_sphere_radius = 10.0
+particle_flag_align_y = true
+gravity = Vector2(0, 0)
+orbit_velocity_min = 0.4
+orbit_velocity_max = 0.5
+radial_accel_min = 400.0
+radial_accel_max = 600.0
+radial_accel_curve = SubResource("Curve_ai3ju")
+damping_max = 200.0
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+scale_amount_curve = SubResource("Curve_a78t7")
+color = Color(1.5720325, 1.5720325, 1.5720325, 1)
+color_ramp = SubResource("Gradient_ai3ju")
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="." unique_id=947574151]
+unique_name_in_owner = true
+emitting = false
+amount = 16
+lifetime = 0.7
+local_coords = true
+emission_shape = 2
+emission_sphere_radius = 10.0
+particle_flag_align_y = true
+gravity = Vector2(0, -50)
+scale_amount_min = 1.5
+scale_amount_max = 2.5
+scale_amount_curve = SubResource("Curve_a78t7")
+color = Color(1.5720325, 1.5720325, 1.5720325, 1)
+color_ramp = SubResource("Gradient_4a683")
+
+[node name="RemoveParticles" type="CPUParticles2D" parent="." unique_id=478108296]
+unique_name_in_owner = true
+emitting = false
+amount = 24
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+emission_shape = 2
+emission_sphere_radius = 35.0
+particle_flag_align_y = true
+gravity = Vector2(0, 0)
+orbit_velocity_max = 1.0
+radial_accel_min = -1000.0
+radial_accel_max = -500.0
+damping_min = 200.0
+damping_max = 200.0
+scale_amount_min = 2.5
+scale_amount_max = 3.5
+scale_amount_curve = SubResource("Curve_a78t7")
+color = Color(1.5720325, 1.5720325, 1.5720325, 1)
+color_ramp = SubResource("Gradient_4a683")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=193993922]
+root_node = NodePath("../TeleportPoint")
 libraries/ = SubResource("AnimationLibrary_274v0")
 autoplay = &"spin"
 speed_scale = 0.6
