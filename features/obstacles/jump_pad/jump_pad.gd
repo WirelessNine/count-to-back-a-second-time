@@ -23,7 +23,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	player.velocity.x += directional_force.x
 	if abs(directional_force.y) > 0.1:
-		player.velocity.y = directional_force.y * player.gravity_direction
+		player.velocity.y = directional_force.y
 
 	sprite.play(&"launch")
 	touch_sfx.play()

@@ -1,8 +1,12 @@
+@tool
 extends Area2D
 
 @export var change_gravity: bool:
 	set(value):
 		change_gravity = value
+
+		if not sprite:
+			return
 
 		if Engine.is_editor_hint():
 			if value:

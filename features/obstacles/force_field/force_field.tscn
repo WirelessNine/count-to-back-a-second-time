@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dnjgejibkogt2"]
+
+[ext_resource type="Script" uid="uid://c8spj2hnpcn05" path="res://features/obstacles/force_field/force_field.gd" id="1_jkvdv"]
+[ext_resource type="SpriteFrames" uid="uid://cw27e1tasuj5p" path="res://features/obstacles/force_field/force_field.tres" id="1_vhpbt"]
+[ext_resource type="Texture2D" uid="uid://uxymx6sqbmik" path="res://assets/spritesheets/light/exit_light.png" id="2_y6bxj"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tl7ai"]
+blend_mode = 1
+
+[sub_resource type="Curve" id="Curve_y6bxj"]
+_data = [Vector2(0, 0.52808994), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Curve" id="Curve_jkvdv"]
+_limits = [0.0, 2.0, 0.0, 1.0]
+_data = [Vector2(0, 2), 0.0, 0.0, 0, 0]
+point_count = 1
+
+[sub_resource type="Gradient" id="Gradient_2reow"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vhpbt"]
+size = Vector2(32, 32)
+
+[node name="ForceField" type="Area2D" unique_id=813361564]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_jkvdv")
+
+[node name="Light" type="Sprite2D" parent="." unique_id=125370701]
+unique_name_in_owner = true
+modulate = Color(0.77184, 0.96, 0.48959997, 0.3647059)
+material = SubResource("CanvasItemMaterial_tl7ai")
+position = Vector2(-7.6293945e-06, 0)
+scale = Vector2(0.5, 0.062)
+texture = ExtResource("2_y6bxj")
+offset = Vector2(0, -128)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=147329709]
+modulate = Color(1.4369954, 1.4369954, 1.4369954, 1)
+position = Vector2(0, -8)
+sprite_frames = ExtResource("1_vhpbt")
+autoplay = "default"
+frame_progress = 0.16386499
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="." unique_id=1912515367]
+unique_name_in_owner = true
+z_index = -1
+position = Vector2(0, -2)
+amount = 16
+lifetime = 0.35000000000000003
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(15, 0)
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, -200)
+scale_amount_min = 1.2
+scale_amount_max = 1.2
+split_scale = true
+scale_curve_x = SubResource("Curve_y6bxj")
+scale_curve_y = SubResource("Curve_jkvdv")
+color = Color(1.1598095, 1.4369954, 0.74403065, 1)
+color_ramp = SubResource("Gradient_2reow")
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=693310552]
+unique_name_in_owner = true
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_vhpbt")

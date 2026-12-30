@@ -1,6 +1,6 @@
 [gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cemcwspy8smw2"]
 
-[ext_resource type="AudioStream" uid="uid://ccwr8gpo8iqtm" path="res://assets/audio/raw/other/select.wav" id="1_oms2c"]
+[ext_resource type="AudioStream" uid="uid://2aqkwce8cdk3" path="res://assets/audio/raw/other/select.wav" id="1_oms2c"]
 
 [resource]
 random_pitch = 1.0594631
