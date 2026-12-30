@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c0edq8pnkotr"]
+
+[ext_resource type="Script" uid="uid://cfw07jggtxg7" path="res://features/obstacles/jump_orb/jump_orb.gd" id="1_4n14l"]
+[ext_resource type="SpriteFrames" uid="uid://dqsc6wg46miel" path="res://features/obstacles/jump_orb/jump_orb.tres" id="1_6xk52"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7t0un"]
+radius = 24.020824
+
+[node name="JumpOrb" type="Area2D" unique_id=1716437396]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_4n14l")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1554672361]
+unique_name_in_owner = true
+sprite_frames = ExtResource("1_6xk52")
+animation = &"normal"
+autoplay = "normal"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=884676686]
+shape = SubResource("CircleShape2D_7t0un")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

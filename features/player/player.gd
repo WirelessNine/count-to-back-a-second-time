@@ -27,10 +27,14 @@ const AIR_FRICTION: float = 0.5
 
 const GRAVITY: float = 900.0
 
+var gravity_direction: float = 1.0
+
 var look_direction: float = 1.0
 var axis_direction: float = 0.0
 
-var is_jumping: bool = false
+var jump_orb_touching: Area2D
+
+var is_jump_buffered: bool = false
 var can_jump: bool = true
 
 var is_in_phase_mode: bool = false
@@ -57,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	_handle_visuals(delta)
 
 	var was_on_floor: bool = is_on_floor()
-	var fall_speed: float = velocity.y
+	var fall_speed: float = velocity.y * gravity_direction
 
 	move_and_slide()
 
@@ -99,6 +103,12 @@ func set_phase_visuals(enabled: bool) -> void:
 	sprite.set_instance_shader_parameter(&"invert", enabled)
 
 	modulate = Color(1.095, 1.095, 1.095, 1.0) if enabled else Color.WHITE
+
+
+func flip_gravity() -> void:
+	gravity_direction *= -1.0
+	up_direction = Vector2(0.0, -gravity_direction)
+	can_jump = false
 
 
 func _handle_movement(delta: float) -> void:
@@ -167,17 +177,20 @@ func _handle_jumping(delta: float) -> void:
 		if not coyote_timer.is_stopped():
 			coyote_timer.stop()
 
-	velocity.y += GRAVITY * delta
+	velocity.y += GRAVITY * gravity_direction * delta
 
-	is_jumping = Input.is_action_pressed(&"jump")
+	is_jump_buffered = Input.is_action_pressed(&"jump")
 
-	if is_jumping and can_jump:
+	if is_jump_buffered and can_jump:
 		can_jump = false
-		velocity.y = JUMP_FORCE
+		velocity.y = JUMP_FORCE * gravity_direction
 
 		jump_sfx.play()
 
-	if Input.is_action_just_released(&"jump") and velocity.y < 0.0:
+	elif Input.is_action_just_pressed(&"jump") and jump_orb_touching:
+		jump_orb_touching.activate(self)
+
+	if Input.is_action_just_released(&"jump") and (velocity.y * gravity_direction) < 0.0:
 		velocity.y *= JUMP_REDUCTION
 
 
@@ -191,7 +204,7 @@ func _handle_visuals(delta: float) -> void:
 
 	if not is_on_floor():
 		var rotation_weight: float = 1.0 - exp(-SPIN_SPEED * delta)
-		sprite.rotation += rotation_weight * look_direction
+		sprite.rotation += rotation_weight * look_direction * gravity_direction
 	else:
 		var floor_normal: Vector2 = get_floor_normal()
 		var half_pi: float = PI / 2.0

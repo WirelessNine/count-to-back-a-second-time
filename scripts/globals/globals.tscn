@@ -120,7 +120,7 @@ unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_8sdt8")
 
 [node name="ThunderSFX" type="AudioStreamPlayer" parent="ThunderLayer" unique_id=260070116]
-volume_db = -2.0
+volume_db = -5.0
 
 [node name="ThunderTimer" type="Timer" parent="ThunderLayer" unique_id=792051060]
 unique_name_in_owner = true
