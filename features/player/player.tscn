@@ -271,7 +271,7 @@ hue_variation_min = -0.010000022
 hue_variation_max = 0.009999977
 anim_offset_max = 1.0
 
-[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=888295832]
+[node name="AudioListener" type="AudioListener2D" parent="." unique_id=888295832]
 current = true
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=485832211]

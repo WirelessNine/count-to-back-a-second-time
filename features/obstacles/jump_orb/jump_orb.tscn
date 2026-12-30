@@ -2,9 +2,24 @@
 
 [ext_resource type="Script" uid="uid://cfw07jggtxg7" path="res://features/obstacles/jump_orb/jump_orb.gd" id="1_4n14l"]
 [ext_resource type="SpriteFrames" uid="uid://dqsc6wg46miel" path="res://features/obstacles/jump_orb/jump_orb.tres" id="1_6xk52"]
+[ext_resource type="AudioStream" uid="uid://c2qviotxkpw2v" path="res://assets/audio/synchronized/jump_pad.tres" id="3_7t0un"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7t0un"]
 radius = 24.020824
+
+[sub_resource type="Curve" id="Curve_cwkvp"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6340207, 0.77528095), -2.9724221, -2.9724221, 0, 0, Vector2(1, 0), -0.46709496, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_7t0un"]
+offsets = PackedFloat32Array(0, 0.1, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Curve" id="Curve_wkjpb"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, -1.7), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="JumpOrb" type="Area2D" unique_id=1716437396]
 collision_layer = 0
@@ -13,12 +28,49 @@ script = ExtResource("1_4n14l")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1554672361]
 unique_name_in_owner = true
+modulate = Color(1.1996135, 1.1996135, 1.1996135, 1)
 sprite_frames = ExtResource("1_6xk52")
 animation = &"normal"
 autoplay = "normal"
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=884676686]
 shape = SubResource("CircleShape2D_7t0un")
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="." unique_id=1493448171]
+unique_name_in_owner = true
+emitting = false
+amount = 16
+emission_shape = 1
+emission_sphere_radius = 7.75
+gravity = Vector2(0, -20)
+scale_amount_min = 0.8
+scale_amount_max = 1.7
+scale_amount_curve = SubResource("Curve_cwkvp")
+color = Color(1.1996135, 1.1996135, 1.1996135, 1)
+color_ramp = SubResource("Gradient_7t0un")
+
+[node name="ActivateParticles" type="CPUParticles2D" parent="." unique_id=364887951]
+unique_name_in_owner = true
+emitting = false
+amount = 16
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 7.75
+gravity = Vector2(0, 0)
+radial_accel_min = 300.0
+radial_accel_max = 600.0
+radial_accel_curve = SubResource("Curve_wkjpb")
+scale_amount_min = 1.2
+scale_amount_max = 2.3
+scale_amount_curve = SubResource("Curve_cwkvp")
+color = Color(1.1996135, 1.1996135, 1.1996135, 1)
+color_ramp = SubResource("Gradient_7t0un")
+
+[node name="ActivateSFX" type="AudioStreamPlayer" parent="." unique_id=1088064184]
+stream = ExtResource("3_7t0un")
+max_polyphony = 3
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

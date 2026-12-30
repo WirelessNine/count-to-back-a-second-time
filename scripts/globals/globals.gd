@@ -11,6 +11,9 @@ signal player_teleport_started
 ##Emitteed when the player stops teleporting.
 signal player_teleport_ended
 
+##Requests camera shake.
+signal shake_camera(strength: float)
+
 enum CompletionStatus {
 	UNCOMPLETED,
 	COMPLETED,
@@ -18,7 +21,7 @@ enum CompletionStatus {
 }
 
 const PITCH_MIN: float = 0.6
-const PITCH_MAX: float = 1.5
+const PITCH_MAX: float = 2.0
 
 const LEVELS: Array[PackedScene] = [
 	preload("uid://caa3dvbmg7v1a"),

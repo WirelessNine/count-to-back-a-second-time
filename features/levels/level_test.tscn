@@ -70,7 +70,11 @@ time = 2.0
 [node name="JumpOrb" parent="Obstacles" unique_id=1716437396 instance=ExtResource("10_wkjpb")]
 position = Vector2(-354, -47)
 change_gravity = true
-force = 400.0
+force = 200.0
+
+[node name="JumpOrb2" parent="Obstacles" unique_id=1525283096 instance=ExtResource("10_wkjpb")]
+position = Vector2(-280, -69)
+force = 200.0
 
 [node name="Components" type="Node2D" parent="." unique_id=779239381]
 

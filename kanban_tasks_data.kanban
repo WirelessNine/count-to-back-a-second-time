@@ -34,6 +34,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"0591e8c2-499c-4038-9fce-5b1f66c3788a",
 				"cb2f1267-5d23-48e9-8123-a942c2663282",
 				"43846857-e34d-4884-bc3f-2ee4c8dc1dec",
 				"00d68560-8430-4e94-ab38-93d2e592245f",
@@ -555,6 +556,13 @@
 		{
 			"uuid": "43846857-e34d-4884-bc3f-2ee4c8dc1dec",
 			"title": "Add Gate and Button SFX",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "0591e8c2-499c-4038-9fce-5b1f66c3788a",
+			"title": "Add Jump Orb Juice",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []
