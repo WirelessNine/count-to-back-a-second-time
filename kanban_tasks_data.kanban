@@ -33,6 +33,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"2681b10b-cc76-463e-9a12-9c9de3df3b80",
 				"76081042-cc79-45ac-8cea-6caec27fd58f",
 				"0591e8c2-499c-4038-9fce-5b1f66c3788a",
 				"cb2f1267-5d23-48e9-8123-a942c2663282",
@@ -563,6 +564,13 @@
 		{
 			"uuid": "0591e8c2-499c-4038-9fce-5b1f66c3788a",
 			"title": "Add Jump Orb Juice",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "2681b10b-cc76-463e-9a12-9c9de3df3b80",
+			"title": "Add button press sfx",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

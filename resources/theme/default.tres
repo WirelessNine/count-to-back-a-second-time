@@ -1,5 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://dks52fsv3f182"]
 
+[ext_resource type="AudioStream" uid="uid://cemcwspy8smw2" path="res://assets/audio/randomized/select.tres" id="1_072oc"]
 [ext_resource type="StyleBox" uid="uid://bsxl1drxklycv" path="res://resources/theme/styleboxes/button/focus.tres" id="2_q5x4v"]
 [ext_resource type="StyleBox" uid="uid://dxe2rbfbxbact" path="res://resources/theme/styleboxes/button/default_hover.tres" id="3_7eg7j"]
 [ext_resource type="StyleBox" uid="uid://vqpfskxk58dc" path="res://resources/theme/styleboxes/button/default_normal.tres" id="5_w3ltk"]
@@ -55,6 +56,7 @@ region_rect = Rect2(64, 0, 16, 16)
 [resource]
 default_font = ExtResource("44_xqx0x")
 Button/constants/outline_size = 4
+Button/sounds/pressed_sound = ExtResource("1_072oc")
 Button/styles/focus = ExtResource("2_q5x4v")
 Button/styles/hover = ExtResource("3_7eg7j")
 Button/styles/hover_pressed = ExtResource("3_7eg7j")
