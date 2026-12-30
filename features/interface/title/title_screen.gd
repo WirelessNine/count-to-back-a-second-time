@@ -11,6 +11,8 @@ var level_buttons: Array[Button]
 @onready var levels_grid: GridContainer = %LevelsGrid
 @onready var prompt_label: Label = %Prompt
 
+@onready var total_time_label: Label = %TotalTime
+
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -24,6 +26,7 @@ func _ready() -> void:
 
 	_connect_button_signals()
 	update_buttons_visuals()
+	calculate_total_time()
 
 	Globals.stop_level_time()
 	Transition.fade_out()
@@ -91,6 +94,23 @@ func update_buttons_visuals() -> void:
 				x.theme_type_variation = &"button_completed"
 			Globals.CompletionStatus.STAR:
 				x.theme_type_variation = &"button_star"
+
+
+func calculate_total_time() -> void:
+	var total_time: float = 0.0
+
+	for x: int in Globals.level_times:
+		var time: float = Globals.level_times[x]
+
+		if time < 0.1:
+			total_time = 0.0
+			break
+
+		total_time += time
+
+	total_time_label.visible = total_time > 0.0
+	if total_time > 0.0:
+		total_time_label.text = "Total Time: %.2fs" % total_time
 
 
 func _connect_button_signals() -> void:

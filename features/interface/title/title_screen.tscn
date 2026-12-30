@@ -63,7 +63,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 25)
+offset_transform_position = Vector2(0, 18)
 mouse_filter = 2
 texture = ExtResource("2_aqpy5")
 stretch_mode = 2
@@ -105,6 +105,12 @@ layout_mode = 2
 
 [node name="LevelButton6" parent="CanvasLayer/TitleScreen/LevelsVBox/LevelsGrid" unique_id=1721139442 instance=ExtResource("5_r23qo")]
 layout_mode = 2
+
+[node name="TotalTime" type="Label" parent="CanvasLayer/TitleScreen/LevelsVBox" unique_id=1960421150]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Total: "
+horizontal_alignment = 1
 
 [node name="Prompt" type="Label" parent="CanvasLayer/TitleScreen" unique_id=557628830]
 unique_name_in_owner = true
