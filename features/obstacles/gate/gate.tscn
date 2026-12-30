@@ -30,7 +30,7 @@ script = ExtResource("1_s23py")
 unique_name_in_owner = true
 sprite_frames = ExtResource("2_k458u")
 animation = &"closed"
-frame_progress = 0.52200246
+frame_progress = 0.70871985
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=2027440705]
 unique_name_in_owner = true
@@ -39,6 +39,7 @@ shape = SubResource("RectangleShape2D_k458u")
 [node name="ToggleSFX" type="AudioStreamPlayer2D" parent="." unique_id=480660124]
 unique_name_in_owner = true
 stream = SubResource("AudioStreamRandomizer_ybtf7")
+volume_db = -2.0
 max_distance = 250.0
 attenuation = 0.39229205
 max_polyphony = 3

@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dlwnb7sytelk" path="res://assets/audio/randomized/thunder.tres" id="4_s5dj3"]
 [ext_resource type="AudioStream" uid="uid://biho6ucsxjf0y" path="res://assets/audio/randomized/phase_start.tres" id="5_ybtf7"]
 [ext_resource type="AudioStream" uid="uid://dcuq3y0okinxw" path="res://assets/audio/randomized/phase_end.tres" id="6_evhe6"]
+[ext_resource type="AudioStream" uid="uid://c1uiai8iqa2k4" path="res://assets/audio/raw/other/level_complete.wav" id="7_evhe6"]
 
 [sub_resource type="Animation" id="Animation_s5dj3"]
 length = 0.001
@@ -94,6 +95,12 @@ bus = &"SFX"
 [node name="PhaseEndSFX" type="AudioStreamPlayer" parent="." unique_id=561592434]
 unique_name_in_owner = true
 stream = ExtResource("6_evhe6")
+max_polyphony = 5
+bus = &"SFX"
+
+[node name="LevelCompleteSFX" type="AudioStreamPlayer" parent="." unique_id=1030806157]
+unique_name_in_owner = true
+stream = ExtResource("7_evhe6")
 max_polyphony = 5
 bus = &"SFX"
 

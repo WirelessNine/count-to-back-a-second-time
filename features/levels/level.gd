@@ -82,6 +82,7 @@ func complete() -> void:
 	is_winning = true
 
 	player.set_physics_process(false)
+	Globals.level_complete_sfx.play()
 	Globals.stop_timer()
 	Globals.stop_level_time()
 

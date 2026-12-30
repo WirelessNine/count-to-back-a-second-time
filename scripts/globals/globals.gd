@@ -45,6 +45,7 @@ var has_title_screen_started: bool = false
 
 @onready var phase_start_sfx: AudioStreamPlayer = %PhaseStartSFX
 @onready var phase_end_sfx: AudioStreamPlayer = %PhaseEndSFX
+@onready var level_complete_sfx: AudioStreamPlayer = %LevelCompleteSFX
 
 @onready var thunder_player: AnimationPlayer = %ThunderPlayer
 @onready var thunder_timer: Timer = %ThunderTimer

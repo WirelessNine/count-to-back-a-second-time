@@ -62,7 +62,7 @@ position = Vector2(-280, -16)
 targets = [NodePath("../Gate")]
 
 [node name="Gate" parent="Obstacles" unique_id=1247423640 instance=ExtResource("9_h38n8")]
-position = Vector2(-392, -8)
+position = Vector2(56, -39)
 remain_open = false
 time = 2.0
 

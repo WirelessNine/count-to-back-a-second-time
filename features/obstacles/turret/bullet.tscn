@@ -124,6 +124,7 @@ hue_variation_max = 0.009999977
 [node name="ImpactSFX" type="AudioStreamPlayer2D" parent="." unique_id=1821318084]
 unique_name_in_owner = true
 stream = ExtResource("4_ghquw")
+volume_db = -7.0
 max_distance = 120.0
 attenuation = 0.35355335
 
