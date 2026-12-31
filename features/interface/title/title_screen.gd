@@ -33,7 +33,10 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and not Globals.has_title_screen_started:
+	if not (event is InputEventKey or event is InputEventScreenTouch):
+		return
+
+	if not Globals.has_title_screen_started:
 		Globals.has_title_screen_started = true
 		play_start_tween()
 

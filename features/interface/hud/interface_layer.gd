@@ -14,6 +14,8 @@ var distorting_tween: Tween
 
 
 func _ready() -> void:
+	visible = true
+
 	teleport_time_label.modulate.a = 0.0
 	teleport_time_label.offset_transform_scale.x = 0.0
 

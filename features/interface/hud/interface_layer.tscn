@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://cqv8avjxpwemn" path="res://resources/theme/panel/panel.tres" id="3_msdwt"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_qfdhy"]
 [ext_resource type="Material" uid="uid://6yejffsqkvbt" path="res://resources/materials/distortion_material.tres" id="4_jvgsg"]
+[ext_resource type="Texture2D" uid="uid://d1h1hw1xx0qq0" path="res://assets/spritesheets/ui/default_theme.png" id="6_3y40b"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1t3np"]
 outline_size = 9
@@ -13,6 +14,59 @@ outline_color = Color(0.078431375, 0.09411765, 0.18039216, 1)
 [sub_resource type="AtlasTexture" id="AtlasTexture_b2xcj"]
 atlas = ExtResource("3_qfdhy")
 region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dwgb2"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s58s"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(96, 160, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3y40b"]
+size = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmu14"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(128, 0, 64, 64)
+margin = Rect2(20, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivls8"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(128, 128, 64, 64)
+margin = Rect2(20, 0, 0, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ivls8"]
+size = Vector2(112, 144)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmucn"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(192, 0, 64, 64)
+margin = Rect2(-20, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3y40b"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(192, 128, 64, 64)
+margin = Rect2(-20, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6hpa"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehkcb"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(192, 192, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmu14"]
+size = Vector2(143, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0bjo"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_027pa"]
+atlas = ExtResource("6_3y40b")
+region = Rect2(128, 192, 64, 64)
 
 [node name="InterfaceLayer" type="CanvasLayer" unique_id=1322947695]
 layer = 2
@@ -29,6 +83,7 @@ theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
+metadata/_edit_lock_ = true
 
 [node name="TeleportTime" type="Label" parent="HUDMargin" unique_id=1422661357]
 layout_mode = 2
@@ -66,3 +121,67 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="BackButton" type="TouchScreenButton" parent="." unique_id=1355785310]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(8, 8)
+texture_normal = SubResource("AtlasTexture_dwgb2")
+texture_pressed = SubResource("AtlasTexture_0s58s")
+shape = SubResource("RectangleShape2D_3y40b")
+action = "back"
+visibility_mode = 1
+
+[node name="LeftAnchor" type="Control" parent="." unique_id=1423560554]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="LeftButton" type="TouchScreenButton" parent="LeftAnchor" unique_id=1302637271]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(24, -104)
+texture_normal = SubResource("AtlasTexture_dmu14")
+texture_pressed = SubResource("AtlasTexture_ivls8")
+shape = SubResource("RectangleShape2D_ivls8")
+passby_press = true
+action = "left"
+visibility_mode = 1
+
+[node name="RightButton" type="TouchScreenButton" parent="LeftAnchor" unique_id=950301113]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(136, -104)
+texture_normal = SubResource("AtlasTexture_wmucn")
+texture_pressed = SubResource("AtlasTexture_3y40b")
+shape = SubResource("RectangleShape2D_ivls8")
+passby_press = true
+action = "right"
+visibility_mode = 1
+
+[node name="RightAnchor" type="Control" parent="." unique_id=838899841]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="PhaseButton" type="TouchScreenButton" parent="RightAnchor" unique_id=408931380]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(-104, -216)
+texture_normal = SubResource("AtlasTexture_r6hpa")
+texture_pressed = SubResource("AtlasTexture_ehkcb")
+shape = SubResource("RectangleShape2D_dmu14")
+action = "teleport"
+visibility_mode = 1
+
+[node name="JumpButton" type="TouchScreenButton" parent="RightAnchor" unique_id=1170859707]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(-104, -96)
+texture_normal = SubResource("AtlasTexture_n0bjo")
+texture_pressed = SubResource("AtlasTexture_027pa")
+shape = SubResource("RectangleShape2D_dmu14")
+action = "jump"
+visibility_mode = 1

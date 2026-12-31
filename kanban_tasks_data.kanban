@@ -27,6 +27,7 @@
 			"uuid": "31e80607-dfce-4445-8e66-234291cbf789",
 			"title": "Done",
 			"tasks": [
+				"fc7e0f79-c68a-494d-bd72-c2565654fe28",
 				"5e768c44-a794-4a97-89c1-9424da730967",
 				"d1e0a658-5f0a-47e4-a29b-a416fe0b77bb",
 				"a9f172c9-6d26-4989-9600-38b408af925a",
@@ -562,6 +563,13 @@
 		{
 			"uuid": "2681b10b-cc76-463e-9a12-9c9de3df3b80",
 			"title": "Add button press sfx",
+			"description": "",
+			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
+			"steps": []
+		},
+		{
+			"uuid": "fc7e0f79-c68a-494d-bd72-c2565654fe28",
+			"title": "Add Mobile support",
 			"description": "",
 			"category": "70b24903-8abe-441b-82dd-f98a64ead72f",
 			"steps": []

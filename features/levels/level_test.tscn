@@ -120,5 +120,6 @@ position = Vector2(-440, 16)
 position = Vector2(-216, -80)
 
 [node name="InterfaceLayer" parent="." unique_id=1322947695 instance=ExtResource("9_43nb7")]
+visible = false
 
 [node name="Bloom" parent="." unique_id=188279457 instance=ExtResource("11_pswu7")]
