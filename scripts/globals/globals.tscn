@@ -101,7 +101,7 @@ bus = &"SFX"
 [node name="LevelCompleteSFX" type="AudioStreamPlayer" parent="." unique_id=1030806157]
 unique_name_in_owner = true
 stream = ExtResource("7_evhe6")
-max_polyphony = 5
+volume_db = 10.0
 bus = &"SFX"
 
 [node name="ThunderLayer" type="CanvasLayer" parent="." unique_id=926432374]

@@ -100,4 +100,3 @@ anim_offset_max = 1.0
 [node name="CollectSFX" type="AudioStreamPlayer" parent="." unique_id=1538479061]
 unique_name_in_owner = true
 stream = ExtResource("4_6wcfr")
-volume_db = -3.0
