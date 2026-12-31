@@ -35,6 +35,7 @@ func _ready() -> void:
 	if death_bounds:
 		death_bounds.body_entered.connect(_on_death_bounds_body_entered.unbind(1))
 
+	Globals.shake_camera.connect(shake_camera)
 	Globals.teleport_timer.timeout.connect(stop_teleporting)
 
 

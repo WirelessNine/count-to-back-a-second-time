@@ -46,6 +46,8 @@ var is_in_phase_mode: bool = false
 @onready var death_particles: CPUParticles2D = %DeathParticles
 @onready var death_phase_particles: CPUParticles2D = %DeathPhaseParticles
 @onready var phase_particles: CPUParticles2D = %PhaseParticles
+@onready var dust_particles: CPUParticles2D = %DustParticles
+@onready var ground_particles: CPUParticles2D = %GroundParticles
 
 @onready var coyote_timer: Timer = %CoyoteTimer
 @onready var reaction_timer: Timer = %ReactionTimer
@@ -228,8 +230,9 @@ func _handle_landing(fall_speed: float) -> void:
 		land_sfx.volume_db = 0.0
 
 	if fall_speed > 450.0:
-		var camera: FollowCamera2D = get_viewport().get_camera_2d()
-		camera.shake_strength = 5.0
+		Globals.shake_camera.emit(5.0)
+		dust_particles.emitting = true
+		ground_particles.emitting = true
 		land_heavy_sfx.play()
 
 	land_sfx.play()
