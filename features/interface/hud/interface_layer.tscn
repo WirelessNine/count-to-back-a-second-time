@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://dks52fsv3f182" path="res://resources/theme/default.tres" id="1_1t3np"]
 [ext_resource type="Script" uid="uid://bbd0hldvqtv58" path="res://features/interface/hud/interface_layer.gd" id="1_b2xcj"]
+[ext_resource type="StyleBox" uid="uid://cqv8avjxpwemn" path="res://resources/theme/panel/panel.tres" id="3_msdwt"]
 [ext_resource type="Texture2D" uid="uid://bfqt3pv6socnr" path="res://assets/spritesheets/interactible.png" id="3_qfdhy"]
 [ext_resource type="Material" uid="uid://6yejffsqkvbt" path="res://resources/materials/distortion_material.tres" id="4_jvgsg"]
 
@@ -41,6 +42,7 @@ label_settings = SubResource("LabelSettings_1t3np")
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+theme_override_styles/panel = ExtResource("3_msdwt")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HUDMargin/PanelContainer" unique_id=856000760]
 layout_mode = 2
